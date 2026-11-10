@@ -405,7 +405,7 @@ std::optional<std::string> groundFamily(const std::string& name, const std::stri
 
 std::string wallFamily(const std::string& swatchName) {
     const std::string n = lower(swatchName);
-    if (any(n, {"glass", "curtain", "glazing"})) return "concrete_panel";
+    if (any(n, {"glass", "curtain", "glazing"})) return "glazing";
     if (any(n, {"corrugated"})) return "corrugated";
     if (any(n, {"painted brick"})) return "render";
     if (any(n, {"brick", "brique"})) {
@@ -457,6 +457,7 @@ constexpr Variation kGroundVariation{kGroundWarp, 64.0, 0.30, 0.0};
 constexpr Variation kOpenStreetVariation{0.8, 24.0, 0.18, 0.0};
 constexpr Variation kJointedVariation{0.0, 24.0, 0.15, 0.0};
 constexpr Variation kRoofVariation{0.0, 8.0, 0.18, 0.0};
+constexpr Variation kMasonryVariation{0.0, 8.0, 0.10, 0.0};
 constexpr double kSheetMacroBays = 2.0, kSheetAlbedo = 0.10;
 
 bool jointed(const std::string& family) {
@@ -471,6 +472,7 @@ std::array<double, 4> variationOf(const std::string& family, const nlohmann::jso
     if (kind == "wall") return {0.0, 1.0 / kSheetMacroBays, kSheetAlbedo, 0.0};
     const Variation v = kind == "ground" ? kGroundVariation
                         : kind == "roof" ? kRoofVariation
+                        : kind == "masonry" ? kMasonryVariation
                         : jointed(family) ? kJointedVariation : kOpenStreetVariation;
     return {v.warp, uvSize / v.macroMetres, v.albedo, v.slope};
 }
@@ -492,6 +494,7 @@ Material surfaceMaterial(const std::string& name, std::array<double, 3> color, d
     m.name = name; m.roughness = roughness; m.doubleSided = doubleSided;
     m.color = {color[0], color[1], color[2], 1.0};
     if (!family) return m;
+    if(*family=="glazing") {m.roughness=.12;m.environmentReflection=.6;return m;}
     const auto& families = palette().surfaces.at("families");
     auto it = families.find(*family);
     if (it == families.end()) return m;
@@ -525,6 +528,19 @@ Material surfaceMaterial(const std::string& name, std::array<double, 3> color, d
     constexpr double kStreetSkyShare = 0.6;
     if (it->contains("window")) m.environmentReflection = kStreetSkyShare;
     return m;
+}
+
+Material solidWallMaterial(const Swatch& s, bool doubleSided) {
+    const std::string family=wallFamily(s.name);
+    return surfaceMaterial(s.name,s.color,s.roughness,family=="glazing"?family:family+"_solid",doubleSided);
+}
+
+Material closeRoofMaterial(const Swatch& s, bool doubleSided) {
+    std::string family=roofFamily(s.name);
+    const auto& entries=palette().surfaces.at("families");
+    const auto it=entries.find(family);
+    if(it!=entries.end()&&it->contains("nearFamily"))family=it->at("nearFamily").get<std::string>();
+    return surfaceMaterial(s.name,s.color,s.roughness,family,doubleSided);
 }
 
 }  // namespace r1

@@ -41,7 +41,7 @@ Les deux dispositions ZQSD et WASD sont prises en charge.
 | Maj | Courir | |
 | Espace | Sauter | Frein à main / frein arrière |
 | Souris | Orienter la caméra | Regarder autour |
-| F | Prendre le véhicule le plus proche | Sortir |
+| F | Caresser un chien proche ou prendre le véhicule le plus proche | Sortir |
 | M | Portfolio, argent, inventaire et munitions | Même menu |
 | Échap | Fermer le menu actif ou ouvrir la carte | Même action |
 | P | Sortir/ranger l'appareil photo | |
@@ -103,6 +103,23 @@ Les originaux sont dans `saves/photos/` et le profil dans `saves/player.json`.
 Ils survivent à la suppression du cache géographique. Un profil corrompu ou
 d'une version future est signalé et protégé contre l'écrasement. Conserver
 aussi `saves/online-identity.key`, l'identité multijoueur.
+
+## Chiens
+
+En solo, certains passants des quartiers habités promènent un chien en laisse.
+Les chiens errants restent rares et sont davantage présents dans les quartiers
+denses. Les chiens se laissent approcher sans fuir.
+Ils ralentissent dans les virages, s'arrêtent pour renifler et portent leur
+attention sur les passants proches. Leur maître les attend ; certains
+s'assoient pendant les pauses prolongées. Les caresses font réagir leur tête,
+leurs oreilles et leur queue avant qu'ils reprennent leur promenade.
+
+À pied, approchez-vous de sa tête et regardez-le : **F : caresser le chien**
+apparaît à portée. La caresse dure environ deux secondes ; son maître attend.
+Marcher, sauter ou utiliser une arme interrompt le geste. F choisit la cible
+accessible la plus proche si un véhicule se trouve à côté. Les chiens peuvent
+figurer dans les photos d'animaux. En multijoueur, les chiens errants restent
+locaux et les promeneurs suivent la règle existante d'absence de passants.
 
 ## Combat et police
 
@@ -170,6 +187,11 @@ Les préréglages **Standard** et **Toaster** règlent la qualité. L'illuminati
 globale dispose d'un sélecteur distinct : Off, Auto, Low, Medium, High et
 Ultra / Max. Toaster la coupe temporairement et Standard restaure le choix.
 High et Ultra sont plus coûteux ; Ultra sert à comparer le plafond de qualité.
+
+En Toaster, les bâtiments utilisent seulement les LOD1/Mid et LOD2/Far,
+même à proximité. Aucun LOD0/Near n'est envoyé au GPU ; ceux chargés en
+Standard sont retirés dès l'activation de Toaster. Standard rétablit leur
+chargement à la demande.
 
 **R** affiche les FPS et active les raccourcis de diagnostic : **V** trafic,
 **Y** herbe, **M** eau et **T** arbres. Dans ce mode, M et T remplacent leurs

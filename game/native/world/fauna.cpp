@@ -1,4 +1,7 @@
 #include "session.hpp"
+#include "dog_animation.hpp"
+#include "dog_pose.hpp"
+#include "dog_lead.hpp"
 
 namespace r1::world {
 void World::Impl::loadAnimals() {
@@ -115,6 +118,10 @@ bool World::Impl::makeBeast(saida::Node& parent,const std::string& model,double 
     root->transform().scale=glm::vec3(float(scale));
     beast.node=parent.addChild(std::move(root));
     beast.animator=animator;beast.model=model;beast.clip.clear();beast.playback=-1;beast.poseRate=-1;
+    beast.dogAnimation=nullptr;beast.dogPose=nullptr;
+    if((model=="wolfhound"||model=="mastiff"||model=="mastiff_coat2")&&!prepareDogAnimation(beast)) {
+        beast.node->queueFree();beast=Beast{};return false;
+    }
     beast.shown=false;
     return true;
 }
@@ -286,7 +293,8 @@ void World::Impl::updateFauna(float delta) {
     const double hour=localSolarHour();
     const int month=localMonth();
     const auto weather=effectiveWeather();
-    size_t remaining=kFaunaAnimals;
+    updateDogs(delta);
+    size_t remaining=kFaunaAnimals-dogs::kCompanions;
     const bool onFoot=!driving()&&!sailing()&&!piloting()&&!swimming();
     for(auto tile:ring) {
         auto found=loaded.find(tile.key());
@@ -363,6 +371,12 @@ void World::Impl::sayFauna(double dt) {
     saida::Log::info("[World fauna] around the player: ",groups," groups, ",out," out, ",spawned," spawned, ",live,
                      " animals alive, ",drawn," drawn; nearest home ",int(nearest)," m: ",what);
     saida::Log::info("[World birds] ",birds," alive, ",flying," flying, ",perched," perched; ",perches," bark support points on mounted trees");
+    if(smoke&&std::getenv("R1WORLD_DOG_SMOKE"))for(const auto& [key,t]:loaded)for(const auto& dog:t.dogs)
+        if(dog.placed&&dog.owner<t.crowd.walkers().size()) {
+            const auto& w=t.crowd.walkers()[dog.owner];
+            saida::Log::info("[World dogs E2E] owner=",dog.owner," activity=",int(w.activity)," timer=",w.timer,
+                " dog_speed=",dog.motion.speed," blocked=",dog.motion.blocked," gap=",std::hypot(w.x-dog.motion.position.x,w.z-dog.motion.position.y));
+        }
 }
 
 bool World::Impl::faunaShotWanted() const { return smoke&&std::getenv("R1WORLD_FAUNA_SHOT"); }
@@ -466,9 +480,34 @@ void World::Impl::syncBeasts(Loaded& tile,const glm::dvec3& eye,double dt) {
             if(!makeBeast(*tile.node,model,scale,b))continue;
         }
         AnimalKind& kind=animalKinds.at(model);
-        if(b.identity!=a.identity){b.identity=a.identity;b.shown=false;}
+        if(b.identity!=a.identity){
+            b.identity=a.identity;b.shown=false;
+            if(b.dogAnimation) {
+                b.dogMind.reset(a.identity);b.dogAnimation->reset(a.identity);b.dogPose->reset(a.identity);
+                b.dogMotion.position=a.position;b.dogMotion.heading=a.heading;b.dogMotion.speed=0;
+            }
+        }
         if(!b.node->enabled())b.node->setEnabled(true);
-        const double x=a.position.x,z=a.position.y;
+        if(b.dogAnimation) {
+            const auto me=tile.frame.local(ecef(lon,lat,alt));
+            b.dogMind.update(float(dt),b.dogMotion.speed,float(std::hypot(me.x-b.dogMotion.position.x,me.z-b.dogMotion.position.y)),
+                pettingDog(tile,i,false),a.speed>.1f,b.dogAnimation->canSit());
+            const bool waitingPose=b.dogMind.pauses()||b.dogAnimation->seated()>.15f;
+            if(waitingPose)tile.herds.hold(i,a.identity,.15f);
+            b.dogMotion.update(float(dt),a.position,float(std::max(2.,double(a.speed)*1.2)),waitingPose,[&](auto from,auto to) {
+                const int cell=tile.faunaGrid.index(to.x,to.y);
+                if(cell<0||r1::suitability(*kindOf.species,kindOf.range,tile.faunaGrid,cell)<=0)return false;
+                auto* physics=engine.sceneTree().world().physics();if(!physics)return false;
+                const auto matrix=dogs::currentMatrix(*tile.node);
+                const auto start=glm::vec3(matrix*glm::vec4(from.x,float(b.y+.35),from.y,1));
+                const auto end=glm::vec3(matrix*glm::vec4(to.x,float(b.y+.35),to.y,1));
+                const auto delta=end-start;const float distance=glm::length(delta);
+                if(distance<1e-4f)return true;
+                auto filter=obstacleFilter();if(b.body)filter.ignore=b.body->bodyId();
+                return !physics->raycast(start,delta/distance,distance+.12f,filter).hit;
+            },saida::wildlife::forward(a.heading)*a.speed);
+        }
+        const double x=b.dogAnimation?b.dogMotion.position.x:a.position.x,z=b.dogAnimation?b.dogMotion.position.y:a.position.y;
         const bool bird=kindOf.species->bird.enabled&&kindOf.species->bird.flies;
         // A bird in the add-on's flight already knows the ground under it
         // (setFlightGround): asking it again costs as much as its whole flight.
@@ -478,8 +517,9 @@ void World::Impl::syncBeasts(Loaded& tile,const glm::dvec3& eye,double dt) {
         b.node->transform().position=glm::vec3(float(x),float((bird&&a.flightInitialized?a.elevation:ground+a.height)-kind.ground*scale),float(z));
         // The plugin's heading is from +z toward +x, a model's head is at
         // `forward` in its own frame: turn by the difference, eased.
-        const double want=double(a.heading)-kind.forward;
+        const double want=double(b.dogAnimation?b.dogMotion.heading:a.heading)-kind.forward;
         if(!b.shown){b.yaw=want;b.shown=true;}
+        else if(b.dogAnimation)b.yaw=want;
         else b.yaw+=std::remainder(want-b.yaw,6.283185307179586)*(1-std::exp(-8.*dt));
         auto rotation=glm::angleAxis(float(b.yaw),glm::vec3(0,1,0));
         if(bird) {
@@ -488,6 +528,7 @@ void World::Impl::syncBeasts(Loaded& tile,const glm::dvec3& eye,double dt) {
             if(b.birdPose)b.birdPose->setFlight(aloft,a.flap,float(kindOf.species->bird.flapHz),a.speed,tile.herds.groups()[a.group].identity+a.member);
         }
         b.node->transform().rotation=rotation;
+        if(b.dogAnimation){animateDog(tile,b,b.dogMotion.speed,b.dogMotion.angularSpeed,eye,float(dt));continue;}
         auto [clip,rate]=beastClip(kind,a.state,a.speed,scale,a.identity,aloft);
         if(bird&&aloft&&a.flap<.5f&&kind.roles.count("glide"))clip=kind.roles.at("glide").front();
         const float bucket=std::round(rate*10.f)/10.f;

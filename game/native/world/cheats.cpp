@@ -21,6 +21,7 @@ double World::Impl::privateMegabytes() {
 }
 
 void World::Impl::openCheat() {
+    stopPetting();
     if(!smokeCheatCycles)saida::Log::info("[World cheat] line opened, private memory ",int(privateMegabytes())," MB");
     cheatOpen=true;
     field("cheat-input",std::string());

@@ -1,4 +1,5 @@
 #include "buildings.hpp"
+#include "building_appearance.hpp"
 #include "fuel.hpp"
 #include "clip.hpp"
 
@@ -403,7 +404,12 @@ Material flatMaterial(const Swatch& swatch, bool doubleSided = false) {
 
 void addOpenings(std::vector<MeshPart>& parts, Mesh trim, Mesh glass, const RegionProfile& profile) {
     if (!trim.empty()) parts.push_back({"Openings \xE2\x80\x94 reveals", std::move(trim), flatMaterial(profile.trim)});
-    if (!glass.empty()) parts.push_back({"Openings \xE2\x80\x94 glazing", std::move(glass), flatMaterial(profile.glass)});
+    if (!glass.empty()) {
+        auto material=flatMaterial(profile.glass,true);
+        material.roughness=.10;
+        material.environmentReflection=.6;
+        parts.push_back({"Openings \xE2\x80\x94 glazing",std::move(glass),std::move(material)});
+    }
 }
 
 // ── shopfronts: one part per material, not four per shop ────────────────────
@@ -439,6 +445,44 @@ std::optional<WallFrame> wallFrame(P2 p0, P2 p1, double ground) {
     return WallFrame{p0.x, p0.y, ground, ax, az, az, -ax, length};
 }
 
+// Small, layered clusters from the installed CC0 shrub scan. No wall-sized
+// transparent sheet: 96 cards maximum, with real separation from the masonry.
+// This is inferred climbing foliage, not a claimed observation of ivy species.
+void climbingFoliage(Mesh& leaves,const WallFrame& f,double height,PyRandom& rng,
+                     const Mesh& windows) {
+    struct Opening {double loS,hiS,loT,hiT;};
+    std::vector<Opening> openings;
+    for(size_t i=0;i+5<windows.indices.size();i+=6) {
+        Opening o{1e9,-1e9,1e9,-1e9};bool onWall=true;
+        for(size_t j=i;j<i+6;++j) {
+            const auto p=windows.positions[windows.indices[j]];const double x=p.x-f.ox,z=p.z-f.oz;
+            if(std::abs(x*f.nx+z*f.nz)>.8)onWall=false;
+            const double s=x*f.ax+z*f.az,t=p.y-f.ground;
+            o.loS=std::min(o.loS,s);o.hiS=std::max(o.hiS,s);o.loT=std::min(o.loT,t);o.hiT=std::max(o.hiT,t);
+        }
+        if(onWall)openings.push_back(o);
+    }
+    int emitted=0;
+    for(int i=0;i<256&&emitted<96;++i) {
+        const double t=.12+std::pow(rng.random(),1.25)*(height-.5);
+        const double branch=i%3==0?1.25:.48;
+        const double centre=branch+.22*std::sin(t*2.4)+(rng.random()-.5)*(1.25-.4*t/height);
+        const double width=.44+rng.random()*.32,high=.44+rng.random()*.30;
+        const double s0=std::max(.04,centre-width*.5),s1=std::min(f.length-.04,centre+width*.5);
+        const double t0=std::max(.04,t-high*.5),t1=t+high*.5;
+        if(s1<=s0||std::any_of(openings.begin(),openings.end(),[&](const Opening& o){
+            return s0<o.hiS+.12&&s1>o.loS-.12&&t0<o.hiT+.12&&t1>o.loT-.12;
+        }))continue;
+        const int cell=int(rng.random()*18); // 6 x 4 atlas; upper 3 rows are branching clusters
+        const double u=(cell%6)/6.,v=(cell/6)/4.;
+        const UV uv[4]={{u,v+.25},{u,v},{u+1./6,v},{u+1./6,v+.25}};
+        const double depth=-.05-rng.random()*.24;
+        leaves.addQuad(f.point(s0,t0,depth),f.point(s0,t1,depth-.03),
+                       f.point(s1,t1,depth+.025),f.point(s1,t0,depth),uv);
+        ++emitted;
+    }
+}
+
 void face(Mesh& mesh, const WallFrame& f, double s0, double t0, double s1, double t1, double depth = 0.0,
           const std::pair<double, double>* uvScale = nullptr) {
     if (s1 - s0 < 1e-4 || t1 - t0 < 1e-4) return;
@@ -451,12 +495,84 @@ void face(Mesh& mesh, const WallFrame& f, double s0, double t0, double s1, doubl
     mesh.addQuad(f.point(s0, t0, depth), f.point(s0, t1, depth), f.point(s1, t1, depth), f.point(s1, t0, depth));
 }
 
+// Static, local weathering reuses vertex colour and the scanned masonry draw.
+// A few cuts below sills/base bands keep the marks local instead of stretching
+// a colour gradient across an entire wall. Hard cap: 512 extra triangles/home.
+struct FacadeWear {double phase=0,strength=0,wet=0;int remaining=512,used=0;};
+void wornFace(Mesh& mesh,const WallFrame& f,double s0,double t0,double s1,double t1,
+              double windowLeft,double windowRight,double sill,FacadeWear& wear,int& wallBudget) {
+    if(s1-s0<1e-4||t1-t0<1e-4)return;
+    std::vector<double> xs{s0,s1},ys{t0,t1};
+    const bool below=sill>0&&t1<=sill+.001&&t1>sill-.8;
+    const bool windowWet=std::sin(windowLeft*7.3+sill*3.1+wear.phase)>-.25;
+    const double runoffEdge=std::cos(windowLeft*2.3+wear.phase)>0?windowLeft:windowRight;
+    auto cut=[](std::vector<double>& values,double value){if(value>values[0]+1e-4&&value<values[1]-1e-4)values.push_back(value);};
+    if(below&&windowWet) {
+        for(double x:{runoffEdge-.13,runoffEdge,runoffEdge+.16})cut(xs,x);
+        for(double y:{sill-.75,sill-.24})cut(ys,y);
+    } else {
+        if(t0<.8)for(double y:{.18,.65})cut(ys,y);
+        if(windowWet&&sill>0&&std::abs(t0-sill)<.001) {
+            cut(ys,sill+.06);cut(xs,windowLeft-.13);cut(xs,windowRight+.13);
+        }
+    }
+    std::sort(xs.begin(),xs.end());std::sort(ys.begin(),ys.end());
+    const int extra=int(2*(xs.size()-1)*(ys.size()-1))-2;
+    if(extra>wear.remaining||extra>wallBudget) {xs={s0,s1};ys={t0,t1};}
+    else {wear.remaining-=extra;wallBudget-=extra;wear.used+=extra;}
+    auto tint=[&](double s,double t) {
+        const double patch=.5+.25*std::sin(s*2.7+wear.phase)+.25*std::sin(s*7.1+t*1.3+wear.phase*.43);
+        const double damp=wear.wet*std::max(0.,1.-std::max(0.,t)/(.42+.5*patch))*(.55+.45*patch);
+        const double moss=wear.wet*std::max(0.,1.-std::max(0.,t)/.48)*std::clamp((patch-.4)*2.,0.,1.);
+        const double down=sill-t;
+        double drip=0;
+        if(windowWet&&down>=-.001&&down<.8) {
+            const double width=.095+.025*std::sin(down*13.+wear.phase);
+            const double edge=std::abs(s-runoffEdge);
+            drip=std::exp(-edge*edge/(width*width))*std::max(0.,1.-down/.8)*(.65+.35*patch);
+        }
+        return std::array<double,3>{1.-wear.strength*(.48*damp+.42*drip+.35*moss),
+            1.-wear.strength*(.44*damp+.43*drip+.20*moss),1.-wear.strength*(.50*damp+.46*drip+.47*moss)};
+    };
+    for(size_t y=1;y<ys.size();++y)for(size_t x=1;x<xs.size();++x) {
+        const size_t first=mesh.indices.size();
+        face(mesh,f,xs[x-1],ys[y-1],xs[x],ys[y]);
+        mesh.colors.resize(mesh.vertexCount(),{1.,1.,1.});
+        for(size_t i=first;i<mesh.indices.size();++i) {
+            const auto index=mesh.indices[i];const auto p=mesh.positions[index];
+            mesh.colors[index]=tint((p.x-f.ox)*f.ax+(p.z-f.oz)*f.az,p.y-f.ground);
+        }
+    }
+}
+
 void reveal(Mesh& mesh, const WallFrame& f, double s0, double t0, double s1, double t1, double depth) {
     if (depth <= 1e-4) return;
     mesh.addQuad(f.point(s0, t0), f.point(s0, t1), f.point(s0, t1, depth), f.point(s0, t0, depth));
     mesh.addQuad(f.point(s1, t0), f.point(s1, t0, depth), f.point(s1, t1, depth), f.point(s1, t1));
     mesh.addUpQuad(f.point(s0, t0), f.point(s1, t0), f.point(s1, t0, depth), f.point(s0, t0, depth));
     mesh.addQuad(f.point(s0, t1), f.point(s1, t1), f.point(s1, t1, depth), f.point(s0, t1, depth));
+}
+
+// Front-facing joinery and a projecting stone/timber sill: at most 18 triangles,
+// reusing the existing trim draw. Only Near's lowest floors receive them.
+void windowDetail(Mesh& trim,const WallFrame& f,double s0,double t0,double s1,double t1,double inset,bool scanned) {
+    const double border=std::min(.055,(s1-s0)*.055),depth=std::max(.015,inset*.45);
+    if(!scanned) {
+    face(trim,f,s0,t0,s0+border,t1,depth);
+    face(trim,f,s1-border,t0,s1,t1,depth);
+    face(trim,f,s0+border,t0,s1-border,t0+border,depth);
+    face(trim,f,s0+border,t1-border,s1-border,t1,depth);
+    const double mid=(s0+s1)*.5;
+    if(s1-s0>.85)face(trim,f,mid-.018,t0+border,mid+.018,t1-border,depth+.015);
+    }
+    const double low=t0-.06,front=-.11;
+    face(trim,f,s0-.06,low,s1+.06,t0,front);
+    trim.addUpQuad(f.point(s0-.06,t0,front),f.point(s1+.06,t0,front),
+                   f.point(s1+.06,t0,inset),f.point(s0-.06,t0,inset));
+    trim.addQuad(f.point(s0-.06,low,front),f.point(s0-.06,t0,front),
+                 f.point(s0-.06,t0,inset),f.point(s0-.06,low,inset));
+    trim.addQuad(f.point(s1+.06,low,inset),f.point(s1+.06,t0,inset),
+                 f.point(s1+.06,t0,front),f.point(s1+.06,low,front));
 }
 
 // ── roofs ───────────────────────────────────────────────────────────────────
@@ -478,6 +594,26 @@ void addSlab(Mesh& mesh, std::vector<P3> loop, double thickness) {
     for (size_t i = 0; i < loop.size(); ++i) {
         const size_t next = (i + 1) % loop.size();
         mesh.addQuad(loop[i], loop[next], under[next], under[i]);
+    }
+}
+
+// A small number of ridge tiles changes the silhouette without tessellating
+// every tile on the roof. At most 262 triangles per wing; no Mid/collision copy.
+// The cap fits BELOW the planned peak so surveyed total heights stay exact.
+void ridgeCap(Mesh& mesh,const OrientedBox& box,double halfLength,double top) {
+    const int count=std::min(32,std::max(1,int(std::ceil(2*halfLength/.4))));
+    const double cross[]={-.13,-.09,0,.09,.13};
+    const double drop[]={.105,.04,0,.04,.105};
+    auto point=[&](double along,int c,double lap) {
+        const auto p=box.point(along,cross[c]);return P3{p.x,top-drop[c]-lap,p.y};
+    };
+    for(int s=0;s<count;++s) {
+        const double a=-halfLength+2*halfLength*s/count,b=-halfLength+2*halfLength*(s+1)/count;
+        for(int c=0;c<4;++c)mesh.addUpQuad(point(a,c,.012),point(b,c,0),point(b,c+1,0),point(a,c+1,.012));
+    }
+    for(int c=1;c<4;++c) {
+        mesh.addTriangle(point(-halfLength,0,.012),point(-halfLength,c+1,.012),point(-halfLength,c,.012));
+        mesh.addTriangle(point(halfLength,0,0),point(halfLength,c,0),point(halfLength,c+1,0));
     }
 }
 
@@ -646,9 +782,28 @@ std::vector<std::pair<double, double>> floorLevels(double wallHeight, int storey
     return out;
 }
 
+struct FacadePortal {double s0,t0,s1,t1;};
+
 void emitFacade(Mesh& walls, Mesh& trim, Mesh& glass, const WallFrame& f,
                 const std::vector<std::pair<double, double>>& levels, double wallHeight,
-                const RegionProfile& profile, bool commercial) {
+                const RegionProfile& profile, bool commercial,int* detailBudget=nullptr,
+                const FacadePortal* portal=nullptr,const std::array<double,4>* windowUv=nullptr,
+                FacadeWear* weather=nullptr) {
+    double wearLeft=0,wearRight=0,wearSill=-1;
+    int wallBudget=128;
+    auto piece=[&](double s0,double t0,double s1,double t1) {
+        if(weather)wornFace(walls,f,s0,t0,s1,t1,wearLeft,wearRight,wearSill,*weather,wallBudget);
+        else face(walls,f,s0,t0,s1,t1);
+    };
+    auto panel=[&](double s0,double t0,double s1,double t1) {
+        if(!portal||portal->s0>=s1||portal->s1<=s0||portal->t0>=t1||portal->t1<=t0) {
+            piece(s0,t0,s1,t1);return;
+        }
+        const double a=std::max(s0,portal->s0),b=std::min(s1,portal->s1);
+        const double low=std::max(t0,portal->t0),high=std::min(t1,portal->t1);
+        piece(s0,t0,a,t1);piece(b,t0,s1,t1);
+        piece(a,t0,b,low);piece(a,high,b,t1);
+    };
     const int bays = std::max(1, int(pyround(f.length / profile.bayWidth)));
     const double bay = f.length / bays;
     for (size_t floor = 0; floor < levels.size(); ++floor) {
@@ -663,25 +818,68 @@ void emitFacade(Mesh& walls, Mesh& trim, Mesh& glass, const WallFrame& f,
         } else {
             pier = profile.pierMin; width = profile.windowWidth;
             openingHeight = profile.windowHeight; sill = profile.windowSill;
+            if(detailBudget) {
+                // Total height and storey count may both be observed, leaving
+                // shorter floors than the regional default. Fit inferred
+                // openings inside those floors rather than making a blind wall.
+                sill=std::min(sill,height*.32);
+                openingHeight=std::min(openingHeight,height-sill-profile.lintelMin-.01);
+                width=std::min(width,bay-2.*pier-.01);
+            }
         }
         const bool fits = width + 2.0 * pier <= bay && sill + openingHeight + profile.lintelMin <= height &&
                           openingHeight > 0.3 && width > 0.5;
-        if (!fits) { face(walls, f, 0.0, base, f.length, base + height); continue; }
+        if (!fits) { panel(0.0,base,f.length,base+height); continue; }
         const double top = base + height;
         for (int i = 0; i < bays; ++i) {
             const double centre = (i + 0.5) * bay, s0 = centre - width * 0.5, s1 = centre + width * 0.5;
             const double t0 = base + sill, t1 = base + sill + openingHeight;
-            face(walls, f, i * bay, base, (i + 1) * bay, t0);
-            face(walls, f, i * bay, t1, (i + 1) * bay, top);
-            face(walls, f, i * bay, t0, s0, t1);
-            face(walls, f, s1, t0, (i + 1) * bay, t1);
+            if(portal&&s0<portal->s1&&s1>portal->s0&&t0<portal->t1&&t1>portal->t0) {
+                wearSill=-1;
+                panel(i*bay,base,(i+1)*bay,top);continue;
+            }
+            wearLeft=s0;wearRight=s1;wearSill=t0;
+            panel(i * bay, base, (i + 1) * bay, t0);
+            panel(i * bay, t1, (i + 1) * bay, top);
+            panel(i * bay, t0, s0, t1);
+            panel(s1, t0, (i + 1) * bay, t1);
+            const size_t firstTrimVertex=trim.vertexCount();
             reveal(trim, f, s0, t0, s1, t1, profile.windowInset);
-            face(glass, f, s0, t0, s1, t1, profile.windowInset);
+            const size_t firstPaneVertex=glass.vertexCount();
+            if(windowUv) {
+                const auto& r=*windowUv;
+                const UV uv[4]={{r[0],r[3]},{r[0],r[1]},{r[2],r[1]},{r[2],r[3]}};
+                glass.addQuad(f.point(s0,t0,profile.windowInset),f.point(s0,t1,profile.windowInset),
+                              f.point(s1,t1,profile.windowInset),f.point(s1,t0,profile.windowInset),uv);
+            } else face(glass, f, s0, t0, s1, t1, profile.windowInset);
+            if(detailBudget) {
+                // Static room/curtain variation uses the vertex colour slot
+                // already present in every draw: no texture or shader work.
+                uint64_t hash=1469598103934665603ull;
+                for(double value:{f.ox,f.oz,centre,base})
+                    hash=(hash^uint64_t(std::llround(value*1000.)))*1099511628211ull;
+                const double shade=(windowUv?.85:.55)+(windowUv?.15:.45)*double(hash%7)/6.;
+                glass.colors.resize(glass.vertexCount(),{1.,1.,1.});
+                for(size_t v=firstPaneVertex;v<glass.vertexCount();++v)glass.colors[v]={shade,shade,shade};
+            }
+            if(detailBudget&&*detailBudget>0&&!shopfront&&base<12.) {
+                windowDetail(trim,f,s0,t0,s1,t1,profile.windowInset,windowUv!=nullptr);
+                --*detailBudget;
+            }
+            if(weather) {
+                trim.colors.resize(trim.vertexCount(),{1.,1.,1.});
+                for(size_t v=firstTrimVertex;v<trim.vertexCount();++v) {
+                    const auto p=trim.positions[v];
+                    const double dust=.5+.5*std::sin(p.x*8.1+p.y*5.7+p.z*6.3+weather->phase);
+                    const double shade=1.-weather->strength*(.08+.22*dust);
+                    trim.colors[v]={shade,shade*.99,shade*.96};
+                }
+            }
         }
     }
     if (!levels.empty()) {
         const double last = levels.back().first + levels.back().second;
-        if (wallHeight - last > 0.05) face(walls, f, 0.0, last, f.length, wallHeight);
+        if (wallHeight - last > 0.05) panel(0.0,last,f.length,wallHeight);
     }
 }
 
@@ -867,7 +1065,7 @@ nlohmann::json BuildingStats::json() const {
             {"steeples", steeples}, {"roofShapes", shapes}, {"busShelters",busShelters},
             {"heightFromLevels",heightFromLevels}, {"heightFromNeighbours",heightFromNeighbours},
             {"heightFromAtlas",heightFromAtlas}, {"neighbourHeights",neighbourHeights},
-            {"ruralGabarits",ruralGabarits}};
+            {"ruralGabarits",ruralGabarits},{"ruralDetails",ruralDetails},{"appearances",appearances}};
 }
 
 namespace {
@@ -992,7 +1190,8 @@ BuildingOutput buildBuildings(const std::vector<const OsmWay*>& ways,
                               const std::function<P3(double, double)>& groundOf, const RegionProfile& profile,
                               P2 detailCenter, double detailRadius, double roofThickness,
                               const MaterialFor& wallMaterials, const MaterialFor& roofMaterials, BuildingLod lod,
-                              const std::vector<const OsmWay*>& surroundings) {
+                              const std::vector<const OsmWay*>& surroundings,const MaterialFor& solidWallMaterials,
+                              const MaterialFor& closeRoofMaterials) {
     BuildingOutput out;
     BuildingStats& stats=out.stats;
     auto planned=planBuildings(ways,groundOf,profile,detailCenter,detailRadius,stats,surroundings);
@@ -1007,7 +1206,7 @@ BuildingOutput buildBuildings(const std::vector<const OsmWay*>& ways,
 
     MeshBook walls, foundations, roofs, ruralTrim;
     ShopfrontBook shopfronts;
-    roofs.mode = roofMaterials ? UvMode::Slope : UvMode::None;
+    roofs.mode = roofMaterials ? UvMode::Roof : UvMode::None;
     // What a wall is given without UVs -- a gable, a parapet, a steeple --
     // still shows its sheet at a bay and a storey, never one texel of it.
     if (wallMaterials) {
@@ -1081,7 +1280,12 @@ BuildingOutput buildBuildings(const std::vector<const OsmWay*>& ways,
             {"roofComponents",b.roofBoxes.empty()?1:b.roofBoxes.size()}});
         std::optional<RegionProfile> homeProfile;
         if(residential)homeProfile=residentialProfile(profile,*residential);
-        const RegionProfile& facadeProfile=homeProfile?*homeProfile:profile;
+        RegionProfile facadeProfile=homeProfile?*homeProfile:profile;
+        auto facadeRng=seeded(b.id,0x46414356);
+        // Regional proportions remain recognizable; differences between homes
+        // do not depend on iteration order or affect measured dimensions.
+        facadeProfile.windowWidth*=.96+facadeRng.random()*.08;
+        facadeProfile.windowInset*=.85+facadeRng.random()*.3;
         PyRandom homeWallRng=seeded(b.id,kSaltWall);
         const bool mappedWall=has(*b.tags,"building:material") || has(*b.tags,"building:colour") || has(*b.tags,"building:color");
         const Swatch& houseWall=residential && !residential->walls.empty() && !mappedWall ? RegionProfile::pick(residential->walls,homeWallRng) : regionalWall;
@@ -1089,8 +1293,18 @@ BuildingOutput buildBuildings(const std::vector<const OsmWay*>& ways,
         const Swatch& houseRoof=residential && !mappedRoof ? RegionProfile::pick(residential->roofs,homeRoofRng) : regionalRoof;
         const std::string aviation = aviationKind(*b.tags);
         const bool retailCladding=retailUse(*b.tags)&&tagOr(*b.tags,"building")=="retail"&&g.storeys<=2;
-        const Swatch& wallSwatch = aviation == "terminal" ? kTerminalWall : aviation == "hangar" ? kHangarWall : retailCladding?kRetailWall:houseWall;
-        const Swatch& roofSwatch = aviation.empty() ? (retailCladding&&g.roofShape=="flat"?kRetailRoof:houseRoof) : kAviationRoof;
+        const auto appearance=buildingAppearance(*b.tags,b.id,
+            aviation == "terminal" ? kTerminalWall : aviation == "hangar" ? kHangarWall : retailCladding?kRetailWall:houseWall,
+            aviation.empty() ? (retailCladding&&g.roofShape=="flat"?kRetailRoof:houseRoof) : kAviationRoof);
+        const Swatch& wallSwatch=appearance.wall;
+        const Swatch& roofSwatch=appearance.roof;
+        const bool curtainWall=appearance.curtainWall||aviation=="terminal";
+        std::optional<std::array<double,4>> windowUv;
+        const auto& surfaceFamilies=palette().surfaces.at("families");
+        if(const auto entry=surfaceFamilies.find(wallFamily(wallSwatch.name));
+           entry!=surfaceFamilies.end()&&entry->contains("windowRect"))
+            windowUv=entry->at("windowRect").get<std::array<double,4>>();
+        stats.appearances.push_back(appearance.json(b.id));
         const double yEave = b.ground + g.wallHeight;
         // A steeple rises to about 2.8 walls and its spire above that
         // (emitSteeple); an estimate that errs tall, since it is a clearance.
@@ -1139,11 +1353,23 @@ BuildingOutput buildBuildings(const std::vector<const OsmWay*>& ways,
             {"id",b.id},{"reason",raised?"raised-building":yEave-b.interiorFloor<2.2?"insufficient-headroom":"no-exposed-door-edge"}});
         // Render from this single plan: no second portal choice, gabarit draw,
         // or isolated party-wall index may change a building between levels.
+        const auto buildingKind=tagOr(*b.tags,"building");
+        const bool weatherHome=(residential||buildingKind=="house"||buildingKind=="detached"||buildingKind=="cabin"||buildingKind=="yes")&&
+            !b.commercial&&!curtainWall&&g.storeys<=3&&b.box.area()<=300;
+        auto wearRng=seeded(b.id,0x57454152);
+        FacadeWear facadeWear;facadeWear.phase=wearRng.random()*100.;
+        facadeWear.strength=.75+.25*wearRng.random();
+        facadeWear.wet=profile.climate=="arid"?.08:profile.climate=="mediterranean"?.45:.9;
         auto render = [&](MeshBook& walls, MeshBook& foundations, MeshBook& roofs, MeshBook& ruralTrim,
                           Mesh& trim, Mesh& glass, bool detailed, BuildingLod geometryLod,
-                          double slabThickness, bool countStats) {
+                          double slabThickness, bool countStats,MeshBook* solidWalls=nullptr,Mesh* scannedWindows=nullptr) {
         Mesh& wallMesh = walls.mesh(wallSwatch);
+        Mesh& masonry=solidWalls?solidWalls->mesh(wallSwatch):wallMesh;
         Mesh& roofMesh = roofs.mesh(roofSwatch);
+        int detailBudget=96;
+        Mesh& panes=scannedWindows?*scannedWindows:glass;
+        const auto* paneUv=scannedWindows&&windowUv?&*windowUv:nullptr;
+        auto* wear=solidWalls&&weatherHome?&facadeWear:nullptr;
         const size_t count = b.ring.size();
         const bool simpleFlat=g.roofShape=="flat" && geometryLod==BuildingLod::SimpleRoofline;
         const double shellHeight=g.wallHeight+(simpleFlat?g.parapetHeight:0);
@@ -1169,7 +1395,15 @@ BuildingOutput buildBuildings(const std::vector<const OsmWay*>& ways,
                 // Above the shop, the storeys the building has, windows and all.
                 const double bays=std::max(1.0,double(pyround(frame->length/profile.bayWidth)));
                 const std::pair<double,double> scale{bays/frame->length,g.storeys/std::max(1e-3,g.wallHeight)};
-                if(g.wallHeight>low)face(wallMesh,*frame,0.,low,frame->length,g.wallHeight,0.,&scale);
+                if(g.wallHeight>low) {
+                    if(solidWalls&&!curtainWall&&!levels.empty()) {
+                        std::vector<std::pair<double,double>> upper;
+                        for(const auto& level:levels)if(level.first+level.second>low)
+                            upper.push_back({std::max(low,level.first),level.first+level.second-std::max(low,level.first)});
+                        Mesh& joinery=residential&&residential->trim?ruralTrim.mesh(facadeProfile.trim):trim;
+                        emitFacade(masonry,joinery,panes,*frame,upper,shellHeight,facadeProfile,false,&detailBudget,nullptr,paneUv,wear);
+                    } else face(wallMesh,*frame,0.,low,frame->length,g.wallHeight,0.,&scale);
+                }
                 continue;
             }
             if(interior&&e==interior->edge) {
@@ -1177,6 +1411,12 @@ BuildingOutput buildBuildings(const std::vector<const OsmWay*>& ways,
                 if(!unifiedBase)foundation();
                 const double middle=dist(p0,interior->door),half=interior->width/2;
                 const double threshold=interior->floor-b.ground;
+                if(solidWalls&&!curtainWall&&!levels.empty()) {
+                    const FacadePortal portal{middle-half,threshold,middle+half,threshold+2.15};
+                    Mesh& joinery=residential&&residential->trim?ruralTrim.mesh(facadeProfile.trim):trim;
+                    emitFacade(masonry,joinery,panes,*frame,levels,shellHeight,facadeProfile,b.commercial,&detailBudget,&portal,paneUv,wear);
+                    continue;
+                }
                 const std::pair<double,double> scale{1./profile.bayWidth,1./profile.storeyHeight};
                 // Eight welded corners cover a facade with a rectangular
                 // doorway. Four overlapping strips need extra T-junctions
@@ -1195,9 +1435,12 @@ BuildingOutput buildBuildings(const std::vector<const OsmWay*>& ways,
                 face(foundations.mesh(wallSwatch), *frame, 0.0, b.foundation - b.ground, frame->length, 0.0);
             const bool shared = party.isParty(int(owner), p0, p1);
             if (shared && countStats) ++stats.partyWalls;
-            if (detailed && !shared && frame->length >= 2.0 && !levels.empty()) {
+            if (detailed && !shared && !curtainWall && frame->length >= 2.0 && !levels.empty()) {
                 Mesh& reveals=residential && residential->trim ? ruralTrim.mesh(facadeProfile.trim) : trim;
-                emitFacade(wallMesh, reveals, glass, *frame, levels, shellHeight, facadeProfile, b.commercial);
+                emitFacade(masonry, reveals, panes, *frame, levels, shellHeight, facadeProfile, b.commercial,
+                           solidWalls?&detailBudget:nullptr,nullptr,paneUv,wear);
+            } else if(solidWalls&&shared) {
+                face(masonry,*frame,0.,base,frame->length,shellHeight);
             } else if (wallMaterials) {
                 const double bays = std::max(1.0, double(pyround(frame->length / profile.bayWidth)));
                 const std::pair<double, double> scale{bays / frame->length, g.storeys / std::max(1e-3, g.wallHeight)};
@@ -1217,7 +1460,7 @@ BuildingOutput buildBuildings(const std::vector<const OsmWay*>& ways,
         const bool worship = inferSteeple;
         if (g.roofShape == "flat") {
             if (geometryLod != BuildingLod::SimpleRoofline)
-                emitParapet(wallMesh, b.ring, yEave, g.parapetHeight);
+                emitParapet(masonry, b.ring, yEave, g.parapetHeight);
             if (worship) {
                 emitSteeple(wallMesh, roofMesh, b.box, b.ground, g.wallHeight, steepleStyle(*b.tags));
                 if (countStats) ++stats.steeples;
@@ -1231,11 +1474,20 @@ BuildingOutput buildBuildings(const std::vector<const OsmWay*>& ways,
         const double sign = slopeSign(tagOr(*b.tags, "roof:direction"));
         const double yRidge = yEave + g.roofHeight;
         auto roof=[&](const OrientedBox& box,double ridge) {
-            for(auto& loop:roofLoops(box,g.roofShape,facadeProfile.eaveOverhang,yEave,ridge,sign))addSlab(roofMesh,loop,slabThickness);
-            for(const auto& gable:gableWalls(box,g.roofShape,yEave,ridge,sign))wallMesh.addTriangle(gable[0],gable[1],gable[2]);
+            const auto family=roofFamily(roofSwatch.name);
+            const bool laid=family=="slate"||family=="tile_flat"||family=="tile_canal"||family=="tile_grey"||family=="concrete_tile";
+            const double halfRidge=g.roofShape=="gabled"?box.halfU+facadeProfile.eaveOverhang:
+                                   g.roofShape=="hipped"?box.halfU-box.halfV:0;
+            const auto kind=tagOr(*b.tags,"building");
+            const bool house=homeProfile||kind=="house"||kind=="detached"||kind=="bungalow";
+            const bool cap=solidWalls&&house&&laid&&halfRidge>.2&&g.roofHeight>.3;
+            const double planePeak=ridge-(cap?.07:0.);
+            for(auto& loop:roofLoops(box,g.roofShape,facadeProfile.eaveOverhang,yEave,planePeak,sign))addSlab(roofMesh,loop,slabThickness);
+            for(const auto& gable:gableWalls(box,g.roofShape,yEave,planePeak,sign))masonry.addTriangle(gable[0],gable[1],gable[2]);
+            if(cap)ridgeCap(roofMesh,box,halfRidge,ridge);
         };
         if(b.roofBoxes.empty() && homeProfile && std::abs(polygonArea(b.ring))/b.box.area()<.98)
-            footprintRoof(roofMesh,wallMesh,b.ring,b.box,g.roofShape,facadeProfile.eaveOverhang,yEave,yRidge,sign,slabThickness);
+            footprintRoof(roofMesh,masonry,b.ring,b.box,g.roofShape,facadeProfile.eaveOverhang,yEave,yRidge,sign,slabThickness);
         else if(b.roofBoxes.empty())roof(b.box,yRidge);
         else for(const auto& wing:b.roofBoxes)roof(wing,yEave+g.roofHeight*wing.halfV/roofPlanBox(b.box,b.roofBoxes).halfV);
         };
@@ -1252,18 +1504,73 @@ BuildingOutput buildBuildings(const std::vector<const OsmWay*>& ways,
         ruralTrim.capture(visual.reducedNear, ruralMark, "Rural opening reveals", false, nullptr);
         addOpenings(visual.reducedNear, slice(trim, trimMark), slice(glass, glassMark), profile);
 
-        MeshBook nearWalls, nearFoundations, nearRoofs, nearRural;
+        MeshBook nearWalls, nearFoundations, nearRoofs, nearRural,nearSolid;
+        nearSolid.mode=UvMode::Slope;
         nearWalls.mode = walls.mode; nearWalls.repeat = walls.repeat; nearRoofs.mode = roofs.mode;
-        Mesh nearTrim, nearGlass;
+        Mesh nearTrim, nearGlass,nearWindows;
         const double nearThickness = std::max(0.15, roofThickness);
         render(nearWalls, nearFoundations, nearRoofs, nearRural, nearTrim, nearGlass, true,
-               BuildingLod::Full, nearThickness, false);
+               BuildingLod::Full, nearThickness, false,&nearSolid,wallMaterials&&windowUv?&nearWindows:nullptr);
+        if(weatherHome)stats.appearances.back()["weathering"]={{"source","inferred:exposure-and-runoff"},
+            {"lod","near-only"},{"extraTriangles",facadeWear.used},{"dampExposure",facadeWear.wet}};
+        // Regional enrichment is explicitly inferred, independently seeded,
+        // and only exists in the optional Near visuals. No gameplay collision.
+        bool chimney=false,climber=false;
+        Mesh climbing;
+        const bool ruralHome=residential&&!b.commercial&&!curtainWall&&g.storeys<=2&&
+            b.box.area()>=45&&b.box.area()<=300&&g.wallHeight<=8;
+        if(ruralHome) {
+            auto rng=seeded(b.id,0x52444554);
+            const bool chimneyRegion=residential->country=="FR"||residential->country=="US"||residential->country=="RU";
+            const bool leafyRegion=chimneyRegion||residential->country=="JP";
+            const double chimneyDraw=rng.random(),leafDraw=rng.random();
+            if(chimneyRegion&&chimneyDraw<.55&&g.roofHeight>=1.5&&
+               (g.roofShape=="gabled"||g.roofShape=="hipped")&&
+               std::abs(polygonArea(b.ring))/b.box.area()>.98&&b.roofBoxes.empty()) {
+                const auto& box=b.box;const double u=-box.halfU*.38,v=box.halfV*.35;
+                const auto at=box.point(u,v);
+                const double peak=yEave+g.roofHeight,base=peak-g.roofHeight*.35-.28;
+                const double cap=std::min(peak-.06,base+1.25);
+                if(cap-base>.65) {
+                    const auto family=wallFamily(wallSwatch.name);
+                    const Swatch brick{"Brick, chimney masonry",{.19,.11,.075},.92,1};
+                    Mesh& stack=nearSolid.mesh(family=="timber"||family=="siding"||family=="glazing"?brick:wallSwatch);
+                    stack.addBox({at.x,(base+cap)*.5,at.y},{.58,cap-base,.64},std::atan2(-box.uz,box.ux));
+                    stack.addBox({at.x,cap-.06,at.y},{.68,.12,.74},std::atan2(-box.uz,box.ux));
+                    nearRoofs.mesh(roofSwatch).addBox({at.x,cap+.025,at.y},{.78,.05,.84},std::atan2(-box.uz,box.ux));
+                    chimney=true;
+                }
+            }
+            if(leafyRegion&&leafDraw<.22&&profile.climate!="arid"&&g.wallHeight>2.) {
+                for(size_t e=0;e<b.ring.size();++e) {
+                    if(interior&&interior->edge==e)continue;
+                    const auto a=b.ring[e],z=b.ring[(e+1)%b.ring.size()];
+                    if(party.isParty(int(owner),a,z))continue;
+                    if(const auto frame=wallFrame(a,z,b.ground);frame&&frame->length>=3.) {
+                        climbingFoliage(climbing,*frame,std::min(g.wallHeight-.15,3.6),rng,
+                                        nearWindows.empty()?nearGlass:nearWindows);
+                        climber=!climbing.empty();break;
+                    }
+                }
+            }
+            stats.ruralDetails.push_back({{"building",b.id},{"source","inferred:regional-enrichment"},
+                {"chimney",chimney},{"climbingFoliage",climber},{"lod","near-only"}});
+        }
         visual.levels[0] = std::move(shop);
+        if(climber) {
+            Material leaf;leaf.name="Inferred climbing foliage";leaf.color={.58,.65,.42,1};
+            leaf.roughness=.95;leaf.doubleSided=true;leaf.alphaCutoff=.5;
+            leaf.baseColorTexture="assets/models/external/understory/shrub_01_albedo.png";
+            leaf.normalTexture="assets/models/external/understory/shrub_01_normal.png";
+            visual.levels[0].push_back({"Rural climbing foliage",std::move(climbing),std::move(leaf)});
+        }
         nearWalls.parts(visual.levels[0], "Walls", true, wallMaterials);
+        nearSolid.parts(visual.levels[0],"Masonry",true,solidWallMaterials);
         nearFoundations.parts(visual.levels[0], "Foundations", true, nullptr);
-        nearRoofs.parts(visual.levels[0], "Roofs", false, roofMaterials);
+        nearRoofs.parts(visual.levels[0], "Roofs", false, closeRoofMaterials?closeRoofMaterials:roofMaterials);
         nearRural.parts(visual.levels[0], "Rural opening reveals", false, nullptr);
         addOpenings(visual.levels[0], std::move(nearTrim), std::move(nearGlass), profile);
+        if(!nearWindows.empty())visual.levels[0].push_back({"Openings — glazing modules",std::move(nearWindows),wallMaterials(wallSwatch,false)});
 
         visual.low = {1e300, 1e300, 1e300}; visual.high = {-1e300, -1e300, -1e300};
         for (const auto& part : visual.levels[0]) for (const auto& p : part.mesh.positions) {
@@ -1347,16 +1654,7 @@ BuildingOutput buildBuildings(const std::vector<const OsmWay*>& ways,
         out.parts.push_back({"Bus shelter frame",std::move(shelterFrame),frame});
         out.staticParts.push_back(out.parts.back());
     }
-    if (!trim.empty()) {
-        Material m; m.name = profile.trim.name; m.roughness = profile.trim.roughness;
-        m.color = {profile.trim.color[0], profile.trim.color[1], profile.trim.color[2], 1.0};
-        out.parts.push_back({"Openings \xE2\x80\x94 reveals", std::move(trim), m});
-    }
-    if (!glass.empty()) {
-        Material m; m.name = profile.glass.name; m.roughness = profile.glass.roughness;
-        m.color = {profile.glass.color[0], profile.glass.color[1], profile.glass.color[2], 1.0};
-        out.parts.push_back({"Openings \xE2\x80\x94 glazing", std::move(glass), m});
-    }
+    addOpenings(out.parts,std::move(trim),std::move(glass),profile);
     for (auto& part : canopies.parts()) {
         out.parts.push_back(std::move(part));
         out.staticParts.push_back(out.parts.back());

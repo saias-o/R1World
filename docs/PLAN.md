@@ -315,6 +315,27 @@ une cible de contenu à construire progressivement.
   un budget local de population et aucune simulation détaillée hors du rayon
   utile. Les 5 000 animaux du catalogue ne sont pas simultanément chargés.
 
+### Dogs update — qualification restante
+
+Le suivi en laisse, les errants rares et la caresse avec F sont décrits dans
+WORLD.md. Les smokes hors ligne passent sur des résidents réels à Paris en
+Standard et Toaster ; les captures vérifient la main, la laisse et les appuis.
+
+- Qualifier les promenades prolongées, les changements de tuiles et les coûts
+  CPU/GPU/RAM/VRAM sur la MX450, sans extrapoler le profil du poste de développement.
+- Le deuxième passage ajoute poursuite courbe, cycles continus, appuis IK,
+  attention/reniflement/repos et laisse dynamique. Les tests de glissement
+  quantifient les appuis, pas le réalisme global. Le mastiff n'a toujours pas
+  de marche lente dédiée ; reniflement et transitions assis/debout sont des
+  corrections/blends des clips présents. Des animations canines dédiées et une
+  qualification en mouvement restent nécessaires pour un niveau production
+  haut de gamme ; ne pas annoncer ce niveau sur la seule base des tests CPU.
+- Isoler le refus de géométrie observé pendant un autre parcours Standard à
+  Paris (`v67_27770_23995`) : 1 046 331 sommets sur 1 048 576, plus grande plage
+  libre 1 788, uploads de 3 002 et 4 226 sommets refusés. Un autre point de départ
+  passe en Standard. L'origine par rapport aux autres modifications locales
+  n'a pas été isolée ; ne pas annoncer une qualification globale du quartier.
+
 ### MULTIPLAYER UPDATE — pair à pair, sans serveur
 
 **Objectif : rencontrer les autres joueurs là où l'on se trouve, en P2P direct
@@ -395,6 +416,38 @@ lecture des journaux sont dans `docs/QUALIFICATION_MULTIJOUEUR.md`.
   avions et hélicoptères des tuiles (un joueur à leur bord n'est pas dessiné
   chez les autres), animaux, météo. Les partager comme les voitures, ou les
   retirer du monde partagé.
+
+### Buildings update — qualification et fidélité architecturale
+
+Le socle livré (finitions observées, variation déterministe, maçonnerie et
+modules de fenêtres séparés, détails Near bornés) est décrit dans WORLD.md.
+Les LOD Mid et Far conservent leurs nombres de triangles, Far restant à douze.
+
+  Le lot toiture ajoute scans proches 1K, relief des recouvrements et faîtages.
+  Les maisons rurales éligibles reçoivent aussi des cheminées et plantes
+  grimpantes inférées, uniquement en Near (WORLD.md). Restent les lucarnes,
+  volets, maçonneries irrégulières et détails propres aux maisons observées.
+  L'absence de régression FPS sur la machine cible reste à qualifier ; les
+  trois familles de toiture proches peuvent ajouter jusqu'à 40 Mio avec mips.
+
+  Le lot d'usure ajoute coulures, soubassements humides et mousses, appuis salis
+  et feuillage grimpant plus couvrant. L'effet reste inféré et borné au Near,
+  avec au plus 512 triangles d'usure par petit bâtiment et 192 pour le feuillage.
+  Les teintes et formes des salissures restent à confronter aux références
+  photographiques ; cette couche ne remplace pas les familles architecturales.
+
+- Qualifier les temps CPU/GPU, les distributions de frames, RAM/VRAM et le
+  streaming à pied/en véhicule sur la MX450, à 1080p. Les captures RTX 4070
+  ne qualifient pas cette cible ; les nouvelles familles de maçonnerie
+  occupent environ 48 Mio GPU avec mipmaps si les douze sont résidentes.
+- Comparer les façades et gabarits à des photographies régionales : les
+  styles sans observation restent des inférences, les valeurs de couleur
+  OSM ne sont pas des mesures radiométriques.
+- Étendre les familles architecturales sourcées (menuiseries, encadrements,
+  corniches, mansardes et balcons) sans modifier les emprises et dimensions
+  observées ni imposer un détail uniforme à toutes les régions.
+- Les reflets de bâtiments voisins et le verre transparent restent un
+  chantier du moteur générique, avec un budget mesuré.
 
 ### Detail update — couche de détails manuels
 

@@ -192,603 +192,6 @@
       ]
     },
     {
-      "name": "Grass001 (surface material)",
-      "author": "ambientCG (Lennart Demes)",
-      "source": "https://ambientcg.com/view?id=Grass001",
-      "license": "CC0 1.0",
-      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window (r1/surfaces.py)",
-      "files": [
-        "assets/textures/surfaces/grass_lush_albedo.jpg",
-        "assets/textures/surfaces/grass_lush_mr.jpg",
-        "assets/textures/surfaces/grass_lush_normal.jpg"
-      ]
-    },
-    {
-      "name": "Grass004 (surface material)",
-      "author": "ambientCG (Lennart Demes)",
-      "source": "https://ambientcg.com/view?id=Grass004",
-      "license": "CC0 1.0",
-      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window (r1/surfaces.py)",
-      "files": [
-        "assets/textures/surfaces/grass_albedo.jpg",
-        "assets/textures/surfaces/grass_mr.jpg",
-        "assets/textures/surfaces/grass_normal.jpg"
-      ]
-    },
-    {
-      "name": "Snow014 (surface material)",
-      "author": "ambientCG (Lennart Demes)",
-      "source": "https://ambientcg.com/view?id=Snow014",
-      "license": "CC0 1.0",
-      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window (r1/surfaces.py). snow_clean: grass tips filled from the snow around them, roughness raised to 0.85; sea_ice: a third of the contrast, softened relief, glazed roughness (r1/sea_ice_textures.py)",
-      "files": [
-        "assets/textures/surfaces/snow_albedo.jpg",
-        "assets/textures/surfaces/snow_mr.jpg",
-        "assets/textures/surfaces/snow_normal.jpg",
-        "assets/textures/surfaces/snow_clean_albedo.jpg",
-        "assets/textures/surfaces/snow_clean_mr.jpg",
-        "assets/textures/surfaces/snow_clean_normal.jpg",
-        "assets/textures/surfaces/sea_ice_albedo.jpg",
-        "assets/textures/surfaces/sea_ice_mr.jpg",
-        "assets/textures/surfaces/sea_ice_normal.jpg"
-      ]
-    },
-    {
-      "name": "Snow015 (surface material)",
-      "author": "ambientCG (Lennart Demes)",
-      "source": "https://ambientcg.com/view?id=Snow015",
-      "license": "CC0 1.0",
-      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window (r1/surfaces.py)",
-      "files": [
-        "assets/textures/surfaces/frost_albedo.jpg",
-        "assets/textures/surfaces/frost_mr.jpg",
-        "assets/textures/surfaces/frost_normal.jpg"
-      ]
-    },
-    {
-      "name": "WoodSiding009 (surface material)",
-      "author": "ambientCG (Lennart Demes)",
-      "source": "https://ambientcg.com/view?id=WoodSiding009",
-      "license": "CC0 1.0",
-      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window of the facade kit, and a height map for parallax (r1/surfaces.py). Also clean retail cladding at native 1K: colour normalised to 0.5 linear per channel, original NormalGL and roughness packed in the green channel with zero metalness (r1/retail_materials.py).",
-      "files": [
-        "assets/textures/facades/siding_and_window_albedo.jpg",
-        "assets/textures/facades/siding_and_window_mr.jpg",
-        "assets/textures/facades/siding_and_window_normal.jpg",
-        "assets/textures/facades/siding_and_window_height.jpg",
-        "assets/textures/interiors/wood_albedo.jpg",
-        "assets/textures/interiors/wood_normal.jpg",
-        "assets/textures/interiors/wood_mr.png"
-      ]
-    },
-    {
-      "name": "asphalt_01 (surface material)",
-      "author": "Poly Haven",
-      "source": "https://polyhaven.com/a/asphalt_01",
-      "license": "CC0 1.0",
-      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window (r1/surfaces.py)",
-      "files": [
-        "assets/textures/surfaces/asphalt_albedo.jpg",
-        "assets/textures/surfaces/asphalt_mr.jpg",
-        "assets/textures/surfaces/asphalt_normal.jpg"
-      ]
-    },
-    {
-      "name": "bitumen (surface material)",
-      "author": "Poly Haven",
-      "source": "https://polyhaven.com/a/bitumen",
-      "license": "CC0 1.0",
-      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window (r1/surfaces.py)",
-      "files": [
-        "assets/textures/surfaces/membrane_albedo.jpg",
-        "assets/textures/surfaces/membrane_mr.jpg",
-        "assets/textures/surfaces/membrane_normal.jpg"
-      ]
-    },
-    {
-      "name": "brick_wall_02 (surface material)",
-      "author": "Poly Haven",
-      "source": "https://polyhaven.com/a/brick_wall_02",
-      "license": "CC0 1.0",
-      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window of the facade kit, and a height map for parallax, and kept at a brick's size for monuments (r1/surfaces.py)",
-      "files": [
-        "assets/textures/facades/brick_red_and_window_albedo.jpg",
-        "assets/textures/facades/brick_red_and_window_mr.jpg",
-        "assets/textures/facades/brick_red_and_window_normal.jpg",
-        "assets/textures/surfaces/brick_bond_albedo.jpg",
-        "assets/textures/surfaces/brick_bond_mr.jpg",
-        "assets/textures/surfaces/brick_bond_normal.jpg",
-        "assets/textures/facades/brick_red_and_window_height.jpg"
-      ]
-    },
-    {
-      "name": "brown_mud_02 (surface material)",
-      "author": "Poly Haven",
-      "source": "https://polyhaven.com/a/brown_mud_02",
-      "license": "CC0 1.0",
-      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window (r1/surfaces.py)",
-      "files": [
-        "assets/textures/surfaces/mud_albedo.jpg",
-        "assets/textures/surfaces/mud_mr.jpg",
-        "assets/textures/surfaces/mud_normal.jpg"
-      ]
-    },
-    {
-      "name": "brown_mud_leaves_01 (surface material)",
-      "author": "Poly Haven",
-      "source": "https://polyhaven.com/a/brown_mud_leaves_01",
-      "license": "CC0 1.0",
-      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window (r1/surfaces.py)",
-      "files": [
-        "assets/textures/surfaces/tropical_ground_albedo.jpg",
-        "assets/textures/surfaces/tropical_ground_mr.jpg",
-        "assets/textures/surfaces/tropical_ground_normal.jpg"
-      ]
-    },
-    {
-      "name": "clay_plaster (surface material)",
-      "author": "Poly Haven",
-      "source": "https://polyhaven.com/a/clay_plaster",
-      "license": "CC0 1.0",
-      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window of the facade kit, and a height map for parallax (r1/surfaces.py)",
-      "files": [
-        "assets/textures/facades/earth_and_window_albedo.jpg",
-        "assets/textures/facades/earth_and_window_mr.jpg",
-        "assets/textures/facades/earth_and_window_normal.jpg",
-        "assets/textures/facades/earth_and_window_height.jpg"
-      ]
-    },
-    {
-      "name": "clay_roof_tiles_02 (surface material)",
-      "author": "Poly Haven",
-      "source": "https://polyhaven.com/a/clay_roof_tiles_02",
-      "license": "CC0 1.0",
-      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window (r1/surfaces.py)",
-      "files": [
-        "assets/textures/surfaces/tile_canal_albedo.jpg",
-        "assets/textures/surfaces/tile_canal_mr.jpg",
-        "assets/textures/surfaces/tile_canal_normal.jpg"
-      ]
-    },
-    {
-      "name": "coast_sand_01 (surface material)",
-      "author": "Poly Haven",
-      "source": "https://polyhaven.com/a/coast_sand_01",
-      "license": "CC0 1.0",
-      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window (r1/surfaces.py)",
-      "files": [
-        "assets/textures/surfaces/sand_beach_albedo.jpg",
-        "assets/textures/surfaces/sand_beach_mr.jpg",
-        "assets/textures/surfaces/sand_beach_normal.jpg"
-      ]
-    },
-    {
-      "name": "concrete (surface material)",
-      "author": "Poly Haven",
-      "source": "https://polyhaven.com/a/concrete",
-      "license": "CC0 1.0",
-      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window of the facade kit, and a height map for parallax, and at its real size for quays and monuments (r1/surfaces.py)",
-      "files": [
-        "assets/textures/facades/concrete_and_window_albedo.jpg",
-        "assets/textures/facades/concrete_and_window_mr.jpg",
-        "assets/textures/facades/concrete_and_window_normal.jpg",
-        "assets/textures/surfaces/quay_albedo.jpg",
-        "assets/textures/surfaces/quay_mr.jpg",
-        "assets/textures/surfaces/quay_normal.jpg",
-        "assets/textures/facades/concrete_and_window_height.jpg"
-      ]
-    },
-    {
-      "name": "concrete_pavement (surface material)",
-      "author": "Poly Haven",
-      "source": "https://polyhaven.com/a/concrete_pavement",
-      "license": "CC0 1.0",
-      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window (r1/surfaces.py); a height map integrated from its normal map, for parallax (r1/surfaces.py)",
-      "files": [
-        "assets/textures/surfaces/pavement_albedo.jpg",
-        "assets/textures/surfaces/pavement_mr.jpg",
-        "assets/textures/surfaces/pavement_normal.jpg",
-        "assets/textures/surfaces/pavement_height.jpg"
-      ]
-    },
-    {
-      "name": "concrete_wall_004 (surface material)",
-      "author": "Poly Haven",
-      "source": "https://polyhaven.com/a/concrete_wall_004",
-      "license": "CC0 1.0",
-      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window of the facade kit, and a height map for parallax (r1/surfaces.py)",
-      "files": [
-        "assets/textures/facades/concrete_panel_and_window_albedo.jpg",
-        "assets/textures/facades/concrete_panel_and_window_mr.jpg",
-        "assets/textures/facades/concrete_panel_and_window_normal.jpg",
-        "assets/textures/facades/concrete_panel_and_window_height.jpg"
-      ]
-    },
-    {
-      "name": "corrugated_iron (surface material)",
-      "author": "Poly Haven",
-      "source": "https://polyhaven.com/a/corrugated_iron",
-      "license": "CC0 1.0",
-      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window (r1/surfaces.py)",
-      "files": [
-        "assets/textures/surfaces/corrugated_albedo.jpg",
-        "assets/textures/surfaces/corrugated_mr.jpg",
-        "assets/textures/surfaces/corrugated_normal.jpg"
-      ]
-    },
-    {
-      "name": "corrugated_iron_02 (surface material)",
-      "author": "Poly Haven",
-      "source": "https://polyhaven.com/a/corrugated_iron_02",
-      "license": "CC0 1.0",
-      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window (r1/surfaces.py)",
-      "files": [
-        "assets/textures/surfaces/metal_seam_albedo.jpg",
-        "assets/textures/surfaces/metal_seam_mr.jpg",
-        "assets/textures/surfaces/metal_seam_normal.jpg"
-      ]
-    },
-    {
-      "name": "dry_ground_rocks (surface material)",
-      "author": "Poly Haven",
-      "source": "https://polyhaven.com/a/dry_ground_rocks",
-      "license": "CC0 1.0",
-      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window (r1/surfaces.py)",
-      "files": [
-        "assets/textures/surfaces/soil_arid_albedo.jpg",
-        "assets/textures/surfaces/soil_arid_mr.jpg",
-        "assets/textures/surfaces/soil_arid_normal.jpg"
-      ]
-    },
-    {
-      "name": "farm_soil (surface material)",
-      "author": "Poly Haven",
-      "source": "https://polyhaven.com/a/farm_soil",
-      "license": "CC0 1.0",
-      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window (r1/surfaces.py)",
-      "files": [
-        "assets/textures/surfaces/farmland_albedo.jpg",
-        "assets/textures/surfaces/farmland_mr.jpg",
-        "assets/textures/surfaces/farmland_normal.jpg"
-      ]
-    },
-    {
-      "name": "forest_leaves_02 (surface material)",
-      "author": "Poly Haven",
-      "source": "https://polyhaven.com/a/forest_leaves_02",
-      "license": "CC0 1.0",
-      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window (r1/surfaces.py)",
-      "files": [
-        "assets/textures/surfaces/forest_boreal_albedo.jpg",
-        "assets/textures/surfaces/forest_boreal_mr.jpg",
-        "assets/textures/surfaces/forest_boreal_normal.jpg"
-      ]
-    },
-    {
-      "name": "forrest_ground_01 (surface material)",
-      "author": "Poly Haven",
-      "source": "https://polyhaven.com/a/forrest_ground_01",
-      "license": "CC0 1.0",
-      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window (r1/surfaces.py)",
-      "files": [
-        "assets/textures/surfaces/forest_temperate_albedo.jpg",
-        "assets/textures/surfaces/forest_temperate_mr.jpg",
-        "assets/textures/surfaces/forest_temperate_normal.jpg"
-      ]
-    },
-    {
-      "name": "gravel_concrete (surface material)",
-      "author": "Poly Haven",
-      "source": "https://polyhaven.com/a/gravel_concrete",
-      "license": "CC0 1.0",
-      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window (r1/surfaces.py)",
-      "files": [
-        "assets/textures/surfaces/made_ground_albedo.jpg",
-        "assets/textures/surfaces/made_ground_mr.jpg",
-        "assets/textures/surfaces/made_ground_normal.jpg",
-        "assets/textures/surfaces/terrace_albedo.jpg",
-        "assets/textures/surfaces/terrace_mr.jpg",
-        "assets/textures/surfaces/terrace_normal.jpg"
-      ]
-    },
-    {
-      "name": "grey_roof_01 (surface material)",
-      "author": "Poly Haven",
-      "source": "https://polyhaven.com/a/grey_roof_01",
-      "license": "CC0 1.0",
-      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window (r1/surfaces.py)",
-      "files": [
-        "assets/textures/surfaces/shingle_albedo.jpg",
-        "assets/textures/surfaces/shingle_mr.jpg",
-        "assets/textures/surfaces/shingle_normal.jpg"
-      ]
-    },
-    {
-      "name": "grey_roof_tiles (surface material)",
-      "author": "Poly Haven",
-      "source": "https://polyhaven.com/a/grey_roof_tiles",
-      "license": "CC0 1.0",
-      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window (r1/surfaces.py)",
-      "files": [
-        "assets/textures/surfaces/tile_grey_albedo.jpg",
-        "assets/textures/surfaces/tile_grey_mr.jpg",
-        "assets/textures/surfaces/tile_grey_normal.jpg"
-      ]
-    },
-    {
-      "name": "mud_cracked_dry_03 (surface material)",
-      "author": "Poly Haven",
-      "source": "https://polyhaven.com/a/mud_cracked_dry_03",
-      "license": "CC0 1.0",
-      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window (r1/surfaces.py)",
-      "files": [
-        "assets/textures/surfaces/cracked_earth_albedo.jpg",
-        "assets/textures/surfaces/cracked_earth_mr.jpg",
-        "assets/textures/surfaces/cracked_earth_normal.jpg"
-      ]
-    },
-    {
-      "name": "mud_forest (surface material)",
-      "author": "Poly Haven",
-      "source": "https://polyhaven.com/a/mud_forest",
-      "license": "CC0 1.0",
-      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window (r1/surfaces.py)",
-      "files": [
-        "assets/textures/surfaces/forest_tropical_albedo.jpg",
-        "assets/textures/surfaces/forest_tropical_mr.jpg",
-        "assets/textures/surfaces/forest_tropical_normal.jpg"
-      ]
-    },
-    {
-      "name": "painted_plaster_wall (surface material)",
-      "author": "Poly Haven",
-      "source": "https://polyhaven.com/a/painted_plaster_wall",
-      "license": "CC0 1.0",
-      "modified": "Colour normalised to the palette albedo; facade bay sheets (r1/surfaces.py); native 1K mineral finish with subdued variation for shop floors and cladding (r1/retail_materials.py)",
-      "files": [
-        "assets/textures/facades/render_and_window_albedo.jpg",
-        "assets/textures/interiors/mineral_albedo.jpg",
-        "assets/textures/facades/render_and_window_mr.jpg",
-        "assets/textures/facades/render_and_window_normal.jpg",
-        "assets/textures/facades/render_and_window_height.jpg"
-      ]
-    },
-    {
-      "name": "patterned_cobblestone (surface material)",
-      "author": "Poly Haven",
-      "source": "https://polyhaven.com/a/patterned_cobblestone",
-      "license": "CC0 1.0",
-      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window (r1/surfaces.py); a height map integrated from its normal map, for parallax (r1/surfaces.py)",
-      "files": [
-        "assets/textures/surfaces/cobbles_albedo.jpg",
-        "assets/textures/surfaces/cobbles_mr.jpg",
-        "assets/textures/surfaces/cobbles_normal.jpg",
-        "assets/textures/surfaces/cobbles_height.jpg"
-      ]
-    },
-    {
-      "name": "red_brick_03 (surface material)",
-      "author": "Poly Haven",
-      "source": "https://polyhaven.com/a/red_brick_03",
-      "license": "CC0 1.0",
-      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window of the facade kit, and a height map for parallax (r1/surfaces.py)",
-      "files": [
-        "assets/textures/facades/brick_dark_and_window_albedo.jpg",
-        "assets/textures/facades/brick_dark_and_window_mr.jpg",
-        "assets/textures/facades/brick_dark_and_window_normal.jpg",
-        "assets/textures/facades/brick_dark_and_window_height.jpg"
-      ]
-    },
-    {
-      "name": "red_laterite_soil_stones (surface material)",
-      "author": "Poly Haven",
-      "source": "https://polyhaven.com/a/red_laterite_soil_stones",
-      "license": "CC0 1.0",
-      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window (r1/surfaces.py)",
-      "files": [
-        "assets/textures/surfaces/savanna_albedo.jpg",
-        "assets/textures/surfaces/savanna_mr.jpg",
-        "assets/textures/surfaces/savanna_normal.jpg"
-      ]
-    },
-    {
-      "name": "red_sand (surface material)",
-      "author": "Poly Haven",
-      "source": "https://polyhaven.com/a/red_sand",
-      "license": "CC0 1.0",
-      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window (r1/surfaces.py)",
-      "files": [
-        "assets/textures/surfaces/sand_red_albedo.jpg",
-        "assets/textures/surfaces/sand_red_mr.jpg",
-        "assets/textures/surfaces/sand_red_normal.jpg"
-      ]
-    },
-    {
-      "name": "rock_ground (surface material)",
-      "author": "Poly Haven",
-      "source": "https://polyhaven.com/a/rock_ground",
-      "license": "CC0 1.0",
-      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window (r1/surfaces.py)",
-      "files": [
-        "assets/textures/surfaces/bare_albedo.jpg",
-        "assets/textures/surfaces/bare_mr.jpg",
-        "assets/textures/surfaces/bare_normal.jpg"
-      ]
-    },
-    {
-      "name": "rocks_ground_02 (surface material)",
-      "author": "Poly Haven",
-      "source": "https://polyhaven.com/a/rocks_ground_02",
-      "license": "CC0 1.0",
-      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window (r1/surfaces.py)",
-      "files": [
-        "assets/textures/surfaces/rock_albedo.jpg",
-        "assets/textures/surfaces/rock_mr.jpg",
-        "assets/textures/surfaces/rock_normal.jpg"
-      ]
-    },
-    {
-      "name": "roof_07 (surface material)",
-      "author": "Poly Haven",
-      "source": "https://polyhaven.com/a/roof_07",
-      "license": "CC0 1.0",
-      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window (r1/surfaces.py)",
-      "files": [
-        "assets/textures/surfaces/concrete_tile_albedo.jpg",
-        "assets/textures/surfaces/concrete_tile_mr.jpg",
-        "assets/textures/surfaces/concrete_tile_normal.jpg"
-      ]
-    },
-    {
-      "name": "roof_09 (surface material)",
-      "author": "Poly Haven",
-      "source": "https://polyhaven.com/a/roof_09",
-      "license": "CC0 1.0",
-      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window (r1/surfaces.py)",
-      "files": [
-        "assets/textures/surfaces/tile_flat_albedo.jpg",
-        "assets/textures/surfaces/tile_flat_mr.jpg",
-        "assets/textures/surfaces/tile_flat_normal.jpg"
-      ]
-    },
-    {
-      "name": "roof_slates_03 (surface material)",
-      "author": "Poly Haven",
-      "source": "https://polyhaven.com/a/roof_slates_03",
-      "license": "CC0 1.0",
-      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window (r1/surfaces.py)",
-      "files": [
-        "assets/textures/surfaces/slate_albedo.jpg",
-        "assets/textures/surfaces/slate_mr.jpg",
-        "assets/textures/surfaces/slate_normal.jpg"
-      ]
-    },
-    {
-      "name": "sand_01 (surface material)",
-      "author": "Poly Haven",
-      "source": "https://polyhaven.com/a/sand_01",
-      "license": "CC0 1.0",
-      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window (r1/surfaces.py)",
-      "files": [
-        "assets/textures/surfaces/sand_desert_albedo.jpg",
-        "assets/textures/surfaces/sand_desert_mr.jpg",
-        "assets/textures/surfaces/sand_desert_normal.jpg"
-      ]
-    },
-    {
-      "name": "weathered_plank_siding (surface material)",
-      "author": "Poly Haven",
-      "source": "https://polyhaven.com/a/weathered_plank_siding",
-      "license": "CC0 1.0",
-      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window of the facade kit, and a height map for parallax (r1/surfaces.py)",
-      "files": [
-        "assets/textures/facades/timber_and_window_albedo.jpg",
-        "assets/textures/facades/timber_and_window_mr.jpg",
-        "assets/textures/facades/timber_and_window_normal.jpg",
-        "assets/textures/facades/timber_and_window_height.jpg"
-      ]
-    },
-    {
-      "name": "white_plaster_02 (surface material)",
-      "author": "Poly Haven",
-      "source": "https://polyhaven.com/a/white_plaster_02",
-      "license": "CC0 1.0",
-      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window of the facade kit, and a height map for parallax (r1/surfaces.py)",
-      "files": [
-        "assets/textures/facades/render_rough_and_window_albedo.jpg",
-        "assets/textures/facades/render_rough_and_window_mr.jpg",
-        "assets/textures/facades/render_rough_and_window_normal.jpg",
-        "assets/textures/facades/render_rough_and_window_height.jpg"
-      ]
-    },
-    {
-      "name": "white_sandstone_blocks_02 (surface material)",
-      "author": "Poly Haven",
-      "source": "https://polyhaven.com/a/white_sandstone_blocks_02",
-      "license": "CC0 1.0",
-      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window of the facade kit, and a height map for parallax (r1/surfaces.py)",
-      "files": [
-        "assets/textures/facades/stone_and_window_albedo.jpg",
-        "assets/textures/facades/stone_and_window_mr.jpg",
-        "assets/textures/facades/stone_and_window_normal.jpg",
-        "assets/textures/facades/stone_and_window_height.jpg"
-      ]
-    },
-    {
-      "name": "sandstone_blocks_08 (surface material)",
-      "author": "Poly Haven",
-      "source": "https://polyhaven.com/a/sandstone_blocks_08",
-      "license": "CC0 1.0",
-      "modified": "Colour normalised to the palette albedo, resized; shown at its real size on landmarks as sawn ashlar (r1/surfaces.py)",
-      "files": [
-        "assets/textures/surfaces/ashlar_albedo.jpg",
-        "assets/textures/surfaces/ashlar_mr.jpg",
-        "assets/textures/surfaces/ashlar_normal.jpg"
-      ]
-    },
-    {
-      "name": "sandstone_blocks_05 (surface material)",
-      "author": "Poly Haven",
-      "source": "https://polyhaven.com/a/sandstone_blocks_05",
-      "license": "CC0 1.0",
-      "modified": "Colour normalised to the palette albedo, resized; shown at its real size on landmarks as rock-faced ashlar (r1/surfaces.py)",
-      "files": [
-        "assets/textures/surfaces/ashlar_rough_albedo.jpg",
-        "assets/textures/surfaces/ashlar_rough_mr.jpg",
-        "assets/textures/surfaces/ashlar_rough_normal.jpg"
-      ]
-    },
-    {
-      "name": "large_sandstone_blocks_01 (surface material)",
-      "author": "Poly Haven",
-      "source": "https://polyhaven.com/a/large_sandstone_blocks_01",
-      "license": "CC0 1.0",
-      "modified": "Colour normalised to the palette albedo, resized; shown at its real size on landmarks as a pyramid's core courses (r1/surfaces.py)",
-      "files": [
-        "assets/textures/surfaces/ashlar_large_albedo.jpg",
-        "assets/textures/surfaces/ashlar_large_mr.jpg",
-        "assets/textures/surfaces/ashlar_large_normal.jpg"
-      ]
-    },
-    {
-      "name": "marble_rock_02 (surface material)",
-      "author": "Poly Haven",
-      "source": "https://polyhaven.com/a/marble_rock_02",
-      "license": "CC0 1.0",
-      "modified": "Colour normalised to the palette albedo, resized (r1/surfaces.py); worn by entrance steps and the marble of monuments; a height map integrated from its normal map, for parallax (r1/surfaces.py)",
-      "files": [
-        "assets/textures/surfaces/step_stone_albedo.jpg",
-        "assets/textures/surfaces/step_stone_mr.jpg",
-        "assets/textures/surfaces/step_stone_normal.jpg",
-        "assets/textures/surfaces/step_stone_height.jpg"
-      ]
-    },
-    {
-      "name": "withered_grass (surface material)",
-      "author": "Poly Haven",
-      "source": "https://polyhaven.com/a/withered_grass",
-      "license": "CC0 1.0",
-      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window (r1/surfaces.py)",
-      "files": [
-        "assets/textures/surfaces/grass_dry_albedo.jpg",
-        "assets/textures/surfaces/grass_dry_mr.jpg",
-        "assets/textures/surfaces/grass_dry_normal.jpg"
-      ]
-    },
-    {
-      "name": "yellow_bricks (surface material)",
-      "author": "Poly Haven",
-      "source": "https://polyhaven.com/a/yellow_bricks",
-      "license": "CC0 1.0",
-      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window of the facade kit, and a height map for parallax (r1/surfaces.py)",
-      "files": [
-        "assets/textures/facades/brick_buff_and_window_albedo.jpg",
-        "assets/textures/facades/brick_buff_and_window_mr.jpg",
-        "assets/textures/facades/brick_buff_and_window_normal.jpg",
-        "assets/textures/facades/brick_buff_and_window_height.jpg"
-      ]
-    },
-    {
       "name": "Road vehicles — Ruff",
       "author": "Ruff",
       "source": "https://www.blendswap.com/blends/view/76275",
@@ -876,23 +279,6 @@
         "assets/models/humans/pilot_female_02.glb",
         "assets/models/humans/player.glb"
       ]
-    },
-    {
-      "name": "rock_face_03 (cliff surface material)",
-      "author": "Poly Haven; Dario Barresi (photography), Rico Cilliers (processing)",
-      "source": "https://polyhaven.com/a/rock_face_03",
-      "license": "CC0 1.0",
-      "modified": "Colour normalised per channel to measured palette albedo; 27 m scan at 1024 px, normal and roughness at 512 px (r1/surfaces.py). Existing ground-rock material preserved.",
-      "files": [
-        "assets/textures/surfaces/cliff_albedo.jpg",
-        "assets/textures/surfaces/cliff_normal.jpg",
-        "assets/textures/surfaces/cliff_mr.jpg"
-      ],
-      "sha256": {
-        "assets/textures/surfaces/cliff_albedo.jpg": "f62a639eb79f247c9bbf8c847863897589a9615fb18578aad91811a2aea4a63e",
-        "assets/textures/surfaces/cliff_normal.jpg": "41d28a5390dbb8fe76eba399df52f68f8cfd04122258e8a4ecdf940531b6e58c",
-        "assets/textures/surfaces/cliff_mr.jpg": "348a0664ee1586c3a3bcee7f445b0753579ff8e958d93094da8fc84c73b32a0c"
-      }
     },
     {
       "name": "Modular Urban Apartments Facade (window modules)",
@@ -1183,7 +569,7 @@
     {
       "name": "Animals — Wildfire Games (CC-BY-SA-3.0)",
       "author": "Wildfire Games",
-      "source": "https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/arctic_wolf.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/bear_black.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/bear_brown.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/bear_white.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/boar.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/bull.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/camel.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/cow.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/crocodile.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/crow.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/donkey.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/elephant_african_baby.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/elephant_african_bush.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/elephant_african_forest.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/elephant_asian.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/fox_arctic.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/fox_red.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/gazelle.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/giraffe_adult.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/giraffe_baby.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/goat.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/hawk.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/hippopotamus.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/horse.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/horse_brown_spotted_01.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/horse_chestnut_01.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/horse_chestnut_02.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/horse_cream_spotted_01.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/horse_dark_chestnut.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/horse_fading_black.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/horse_lusitano.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/horse_marwari.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/horse_palomino_01.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/horse_persian.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/horse_skewbald.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/horse_tessalian.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/lion.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/lioness.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/peacock.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/pig1.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/piglet.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/pony.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/rhino.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/sanga_cattle.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/seagull.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/sheep1.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/sheep3.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/tiger.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/wildebeest.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/wolf.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/zebra.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/zebu.xml",
+      "source": "https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/arctic_wolf.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/bear_black.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/bear_brown.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/bear_white.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/boar.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/bull.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/camel.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/cow.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/crocodile.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/crow.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/donkey.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/elephant_african_baby.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/elephant_african_bush.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/elephant_african_forest.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/elephant_asian.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/fox_arctic.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/fox_red.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/gazelle.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/giraffe_adult.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/giraffe_baby.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/goat.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/hawk.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/hippopotamus.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/horse.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/horse_brown_spotted_01.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/horse_chestnut_01.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/horse_chestnut_02.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/horse_cream_spotted_01.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/horse_dark_chestnut.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/horse_fading_black.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/horse_lusitano.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/horse_marwari.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/horse_palomino_01.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/horse_persian.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/horse_skewbald.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/horse_tessalian.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/lion.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/lioness.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/mastiff.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/peacock.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/pig1.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/piglet.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/pony.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/rhino.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/sanga_cattle.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/seagull.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/sheep1.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/sheep3.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/tiger.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/wildebeest.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/wolf.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/zebra.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/fauna/zebu.xml; https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/units/britons/wolfhound.xml",
       "license": "CC BY-SA 3.0",
       "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
       "modified": "Prepared by data/animal-pipeline (GLB, approximate species scale, LOD1, rigs where noted in assets/animals/manifest.json); clips retargeted onto each model's own skeleton by tools/r1/animals.py. Attribution in assets/animals/ATTRIBUTION.md and in game.",
@@ -1332,6 +718,10 @@
         "assets/animals/lion-lod1.glb",
         "assets/animals/lioness.glb",
         "assets/animals/lioness-lod1.glb",
+        "assets/animals/mastiff.glb",
+        "assets/animals/mastiff-lod1.glb",
+        "assets/animals/mastiff_coat2.glb",
+        "assets/animals/mastiff_coat2-lod1.glb",
         "assets/animals/peacock.glb",
         "assets/animals/peacock-lod1.glb",
         "assets/animals/pig1.glb",
@@ -1390,6 +780,8 @@
         "assets/animals/wolf-lod1.glb",
         "assets/animals/wolf_coat2.glb",
         "assets/animals/wolf_coat2-lod1.glb",
+        "assets/animals/wolfhound.glb",
+        "assets/animals/wolfhound-lod1.glb",
         "assets/animals/zebra.glb",
         "assets/animals/zebra-lod1.glb",
         "assets/animals/zebu.glb",
@@ -1452,6 +844,683 @@
         "assets/models/humans/impostors/SOURCES.json",
         "assets/models/humans/impostors/male_adult_08_idle.glb",
         "assets/models/humans/impostors/male_adult_08_walk.glb"
+      ]
+    },
+    {
+      "name": "Grass001 (surface material)",
+      "author": "ambientCG (Lennart Demes)",
+      "source": "https://ambientcg.com/view?id=Grass001",
+      "license": "CC0 1.0",
+      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window and windowless physical-scale masonry for modelled openings; Near roofs preserve 1K colour/normal scans, with localized runoff staining, biological deposits, roughness and normal-integrated overlap relief (r1/surfaces.py). Source downloads pinned in data/source-assets/textures/pins.json.",
+      "files": [
+        "assets/textures/surfaces/grass_lush_albedo.jpg",
+        "assets/textures/surfaces/grass_lush_mr.jpg",
+        "assets/textures/surfaces/grass_lush_normal.jpg"
+      ]
+    },
+    {
+      "name": "Grass004 (surface material)",
+      "author": "ambientCG (Lennart Demes)",
+      "source": "https://ambientcg.com/view?id=Grass004",
+      "license": "CC0 1.0",
+      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window and windowless physical-scale masonry for modelled openings; Near roofs preserve 1K colour/normal scans, with localized runoff staining, biological deposits, roughness and normal-integrated overlap relief (r1/surfaces.py). Source downloads pinned in data/source-assets/textures/pins.json.",
+      "files": [
+        "assets/textures/surfaces/grass_albedo.jpg",
+        "assets/textures/surfaces/grass_mr.jpg",
+        "assets/textures/surfaces/grass_normal.jpg"
+      ]
+    },
+    {
+      "name": "Snow014 (surface material)",
+      "author": "ambientCG (Lennart Demes)",
+      "source": "https://ambientcg.com/view?id=Snow014",
+      "license": "CC0 1.0",
+      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window and windowless physical-scale masonry for modelled openings; Near roofs preserve 1K colour/normal scans, with localized runoff staining, biological deposits, roughness and normal-integrated overlap relief (r1/surfaces.py). Source downloads pinned in data/source-assets/textures/pins.json.",
+      "files": [
+        "assets/textures/surfaces/sea_ice_albedo.jpg",
+        "assets/textures/surfaces/sea_ice_mr.jpg",
+        "assets/textures/surfaces/sea_ice_normal.jpg",
+        "assets/textures/surfaces/snow_albedo.jpg",
+        "assets/textures/surfaces/snow_clean_albedo.jpg",
+        "assets/textures/surfaces/snow_clean_mr.jpg",
+        "assets/textures/surfaces/snow_clean_normal.jpg",
+        "assets/textures/surfaces/snow_mr.jpg",
+        "assets/textures/surfaces/snow_normal.jpg"
+      ]
+    },
+    {
+      "name": "Snow015 (surface material)",
+      "author": "ambientCG (Lennart Demes)",
+      "source": "https://ambientcg.com/view?id=Snow015",
+      "license": "CC0 1.0",
+      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window and windowless physical-scale masonry for modelled openings; Near roofs preserve 1K colour/normal scans, with localized runoff staining, biological deposits, roughness and normal-integrated overlap relief (r1/surfaces.py). Source downloads pinned in data/source-assets/textures/pins.json.",
+      "files": [
+        "assets/textures/surfaces/frost_albedo.jpg",
+        "assets/textures/surfaces/frost_mr.jpg",
+        "assets/textures/surfaces/frost_normal.jpg"
+      ]
+    },
+    {
+      "name": "WoodSiding009 (surface material)",
+      "author": "ambientCG (Lennart Demes)",
+      "source": "https://ambientcg.com/view?id=WoodSiding009",
+      "license": "CC0 1.0",
+      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window and windowless physical-scale masonry for modelled openings; Near roofs preserve 1K colour/normal scans, with localized runoff staining, biological deposits, roughness and normal-integrated overlap relief (r1/surfaces.py). Source downloads pinned in data/source-assets/textures/pins.json.",
+      "files": [
+        "assets/textures/facades/siding_and_window_albedo.jpg",
+        "assets/textures/facades/siding_and_window_height.jpg",
+        "assets/textures/facades/siding_and_window_mr.jpg",
+        "assets/textures/facades/siding_and_window_normal.jpg",
+        "assets/textures/surfaces/siding_solid_albedo.jpg",
+        "assets/textures/surfaces/siding_solid_mr.jpg",
+        "assets/textures/surfaces/siding_solid_normal.jpg"
+      ]
+    },
+    {
+      "name": "asphalt_01 (surface material)",
+      "author": "Poly Haven",
+      "source": "https://polyhaven.com/a/asphalt_01",
+      "license": "CC0 1.0",
+      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window and windowless physical-scale masonry for modelled openings; Near roofs preserve 1K colour/normal scans, with localized runoff staining, biological deposits, roughness and normal-integrated overlap relief (r1/surfaces.py). Source downloads pinned in data/source-assets/textures/pins.json.",
+      "files": [
+        "assets/textures/surfaces/asphalt_albedo.jpg",
+        "assets/textures/surfaces/asphalt_mr.jpg",
+        "assets/textures/surfaces/asphalt_normal.jpg"
+      ]
+    },
+    {
+      "name": "bitumen (surface material)",
+      "author": "Poly Haven",
+      "source": "https://polyhaven.com/a/bitumen",
+      "license": "CC0 1.0",
+      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window and windowless physical-scale masonry for modelled openings; Near roofs preserve 1K colour/normal scans, with localized runoff staining, biological deposits, roughness and normal-integrated overlap relief (r1/surfaces.py). Source downloads pinned in data/source-assets/textures/pins.json.",
+      "files": [
+        "assets/textures/surfaces/membrane_albedo.jpg",
+        "assets/textures/surfaces/membrane_mr.jpg",
+        "assets/textures/surfaces/membrane_normal.jpg"
+      ]
+    },
+    {
+      "name": "brick_wall_02 (surface material)",
+      "author": "Poly Haven",
+      "source": "https://polyhaven.com/a/brick_wall_02",
+      "license": "CC0 1.0",
+      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window and windowless physical-scale masonry for modelled openings; Near roofs preserve 1K colour/normal scans, with localized runoff staining, biological deposits, roughness and normal-integrated overlap relief (r1/surfaces.py). Source downloads pinned in data/source-assets/textures/pins.json.",
+      "files": [
+        "assets/textures/facades/brick_red_and_window_albedo.jpg",
+        "assets/textures/facades/brick_red_and_window_height.jpg",
+        "assets/textures/facades/brick_red_and_window_mr.jpg",
+        "assets/textures/facades/brick_red_and_window_normal.jpg",
+        "assets/textures/surfaces/brick_bond_albedo.jpg",
+        "assets/textures/surfaces/brick_bond_mr.jpg",
+        "assets/textures/surfaces/brick_bond_normal.jpg",
+        "assets/textures/surfaces/brick_red_solid_albedo.jpg",
+        "assets/textures/surfaces/brick_red_solid_mr.jpg",
+        "assets/textures/surfaces/brick_red_solid_normal.jpg"
+      ]
+    },
+    {
+      "name": "brown_mud_02 (surface material)",
+      "author": "Poly Haven",
+      "source": "https://polyhaven.com/a/brown_mud_02",
+      "license": "CC0 1.0",
+      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window and windowless physical-scale masonry for modelled openings; Near roofs preserve 1K colour/normal scans, with localized runoff staining, biological deposits, roughness and normal-integrated overlap relief (r1/surfaces.py). Source downloads pinned in data/source-assets/textures/pins.json.",
+      "files": [
+        "assets/textures/surfaces/mud_albedo.jpg",
+        "assets/textures/surfaces/mud_mr.jpg",
+        "assets/textures/surfaces/mud_normal.jpg"
+      ]
+    },
+    {
+      "name": "brown_mud_leaves_01 (surface material)",
+      "author": "Poly Haven",
+      "source": "https://polyhaven.com/a/brown_mud_leaves_01",
+      "license": "CC0 1.0",
+      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window and windowless physical-scale masonry for modelled openings; Near roofs preserve 1K colour/normal scans, with localized runoff staining, biological deposits, roughness and normal-integrated overlap relief (r1/surfaces.py). Source downloads pinned in data/source-assets/textures/pins.json.",
+      "files": [
+        "assets/textures/surfaces/tropical_ground_albedo.jpg",
+        "assets/textures/surfaces/tropical_ground_mr.jpg",
+        "assets/textures/surfaces/tropical_ground_normal.jpg"
+      ]
+    },
+    {
+      "name": "clay_plaster (surface material)",
+      "author": "Poly Haven",
+      "source": "https://polyhaven.com/a/clay_plaster",
+      "license": "CC0 1.0",
+      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window and windowless physical-scale masonry for modelled openings; Near roofs preserve 1K colour/normal scans, with localized runoff staining, biological deposits, roughness and normal-integrated overlap relief (r1/surfaces.py). Source downloads pinned in data/source-assets/textures/pins.json.",
+      "files": [
+        "assets/textures/facades/earth_and_window_albedo.jpg",
+        "assets/textures/facades/earth_and_window_height.jpg",
+        "assets/textures/facades/earth_and_window_mr.jpg",
+        "assets/textures/facades/earth_and_window_normal.jpg",
+        "assets/textures/surfaces/earth_solid_albedo.jpg",
+        "assets/textures/surfaces/earth_solid_mr.jpg",
+        "assets/textures/surfaces/earth_solid_normal.jpg"
+      ]
+    },
+    {
+      "name": "clay_roof_tiles_02 (surface material)",
+      "author": "Poly Haven",
+      "source": "https://polyhaven.com/a/clay_roof_tiles_02",
+      "license": "CC0 1.0",
+      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window and windowless physical-scale masonry for modelled openings; Near roofs preserve 1K colour/normal scans, with localized runoff staining, biological deposits, roughness and normal-integrated overlap relief (r1/surfaces.py). Source downloads pinned in data/source-assets/textures/pins.json.",
+      "files": [
+        "assets/textures/surfaces/tile_canal_albedo.jpg",
+        "assets/textures/surfaces/tile_canal_close_albedo.jpg",
+        "assets/textures/surfaces/tile_canal_close_height.jpg",
+        "assets/textures/surfaces/tile_canal_close_mr.jpg",
+        "assets/textures/surfaces/tile_canal_close_normal.jpg",
+        "assets/textures/surfaces/tile_canal_mr.jpg",
+        "assets/textures/surfaces/tile_canal_normal.jpg"
+      ]
+    },
+    {
+      "name": "coast_sand_01 (surface material)",
+      "author": "Poly Haven",
+      "source": "https://polyhaven.com/a/coast_sand_01",
+      "license": "CC0 1.0",
+      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window and windowless physical-scale masonry for modelled openings; Near roofs preserve 1K colour/normal scans, with localized runoff staining, biological deposits, roughness and normal-integrated overlap relief (r1/surfaces.py). Source downloads pinned in data/source-assets/textures/pins.json.",
+      "files": [
+        "assets/textures/surfaces/sand_beach_albedo.jpg",
+        "assets/textures/surfaces/sand_beach_mr.jpg",
+        "assets/textures/surfaces/sand_beach_normal.jpg"
+      ]
+    },
+    {
+      "name": "concrete (surface material)",
+      "author": "Poly Haven",
+      "source": "https://polyhaven.com/a/concrete",
+      "license": "CC0 1.0",
+      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window and windowless physical-scale masonry for modelled openings; Near roofs preserve 1K colour/normal scans, with localized runoff staining, biological deposits, roughness and normal-integrated overlap relief (r1/surfaces.py). Source downloads pinned in data/source-assets/textures/pins.json.",
+      "files": [
+        "assets/textures/facades/concrete_and_window_albedo.jpg",
+        "assets/textures/facades/concrete_and_window_height.jpg",
+        "assets/textures/facades/concrete_and_window_mr.jpg",
+        "assets/textures/facades/concrete_and_window_normal.jpg",
+        "assets/textures/surfaces/concrete_solid_albedo.jpg",
+        "assets/textures/surfaces/concrete_solid_mr.jpg",
+        "assets/textures/surfaces/concrete_solid_normal.jpg",
+        "assets/textures/surfaces/quay_albedo.jpg",
+        "assets/textures/surfaces/quay_mr.jpg",
+        "assets/textures/surfaces/quay_normal.jpg"
+      ]
+    },
+    {
+      "name": "concrete_pavement (surface material)",
+      "author": "Poly Haven",
+      "source": "https://polyhaven.com/a/concrete_pavement",
+      "license": "CC0 1.0",
+      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window and windowless physical-scale masonry for modelled openings; Near roofs preserve 1K colour/normal scans, with localized runoff staining, biological deposits, roughness and normal-integrated overlap relief (r1/surfaces.py). Source downloads pinned in data/source-assets/textures/pins.json.",
+      "files": [
+        "assets/textures/surfaces/pavement_albedo.jpg",
+        "assets/textures/surfaces/pavement_height.jpg",
+        "assets/textures/surfaces/pavement_mr.jpg",
+        "assets/textures/surfaces/pavement_normal.jpg"
+      ]
+    },
+    {
+      "name": "concrete_wall_004 (surface material)",
+      "author": "Poly Haven",
+      "source": "https://polyhaven.com/a/concrete_wall_004",
+      "license": "CC0 1.0",
+      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window and windowless physical-scale masonry for modelled openings; Near roofs preserve 1K colour/normal scans, with localized runoff staining, biological deposits, roughness and normal-integrated overlap relief (r1/surfaces.py). Source downloads pinned in data/source-assets/textures/pins.json.",
+      "files": [
+        "assets/textures/facades/concrete_panel_and_window_albedo.jpg",
+        "assets/textures/facades/concrete_panel_and_window_height.jpg",
+        "assets/textures/facades/concrete_panel_and_window_mr.jpg",
+        "assets/textures/facades/concrete_panel_and_window_normal.jpg",
+        "assets/textures/surfaces/concrete_panel_solid_albedo.jpg",
+        "assets/textures/surfaces/concrete_panel_solid_mr.jpg",
+        "assets/textures/surfaces/concrete_panel_solid_normal.jpg"
+      ]
+    },
+    {
+      "name": "corrugated_iron (surface material)",
+      "author": "Poly Haven",
+      "source": "https://polyhaven.com/a/corrugated_iron",
+      "license": "CC0 1.0",
+      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window and windowless physical-scale masonry for modelled openings; Near roofs preserve 1K colour/normal scans, with localized runoff staining, biological deposits, roughness and normal-integrated overlap relief (r1/surfaces.py). Source downloads pinned in data/source-assets/textures/pins.json.",
+      "files": [
+        "assets/textures/surfaces/corrugated_albedo.jpg",
+        "assets/textures/surfaces/corrugated_mr.jpg",
+        "assets/textures/surfaces/corrugated_normal.jpg",
+        "assets/textures/surfaces/corrugated_solid_albedo.jpg",
+        "assets/textures/surfaces/corrugated_solid_mr.jpg",
+        "assets/textures/surfaces/corrugated_solid_normal.jpg"
+      ]
+    },
+    {
+      "name": "corrugated_iron_02 (surface material)",
+      "author": "Poly Haven",
+      "source": "https://polyhaven.com/a/corrugated_iron_02",
+      "license": "CC0 1.0",
+      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window and windowless physical-scale masonry for modelled openings; Near roofs preserve 1K colour/normal scans, with localized runoff staining, biological deposits, roughness and normal-integrated overlap relief (r1/surfaces.py). Source downloads pinned in data/source-assets/textures/pins.json.",
+      "files": [
+        "assets/textures/surfaces/metal_seam_albedo.jpg",
+        "assets/textures/surfaces/metal_seam_mr.jpg",
+        "assets/textures/surfaces/metal_seam_normal.jpg"
+      ]
+    },
+    {
+      "name": "dry_ground_rocks (surface material)",
+      "author": "Poly Haven",
+      "source": "https://polyhaven.com/a/dry_ground_rocks",
+      "license": "CC0 1.0",
+      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window and windowless physical-scale masonry for modelled openings; Near roofs preserve 1K colour/normal scans, with localized runoff staining, biological deposits, roughness and normal-integrated overlap relief (r1/surfaces.py). Source downloads pinned in data/source-assets/textures/pins.json.",
+      "files": [
+        "assets/textures/surfaces/soil_arid_albedo.jpg",
+        "assets/textures/surfaces/soil_arid_mr.jpg",
+        "assets/textures/surfaces/soil_arid_normal.jpg"
+      ]
+    },
+    {
+      "name": "farm_soil (surface material)",
+      "author": "Poly Haven",
+      "source": "https://polyhaven.com/a/farm_soil",
+      "license": "CC0 1.0",
+      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window and windowless physical-scale masonry for modelled openings; Near roofs preserve 1K colour/normal scans, with localized runoff staining, biological deposits, roughness and normal-integrated overlap relief (r1/surfaces.py). Source downloads pinned in data/source-assets/textures/pins.json.",
+      "files": [
+        "assets/textures/surfaces/farmland_albedo.jpg",
+        "assets/textures/surfaces/farmland_mr.jpg",
+        "assets/textures/surfaces/farmland_normal.jpg"
+      ]
+    },
+    {
+      "name": "forest_leaves_02 (surface material)",
+      "author": "Poly Haven",
+      "source": "https://polyhaven.com/a/forest_leaves_02",
+      "license": "CC0 1.0",
+      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window and windowless physical-scale masonry for modelled openings; Near roofs preserve 1K colour/normal scans, with localized runoff staining, biological deposits, roughness and normal-integrated overlap relief (r1/surfaces.py). Source downloads pinned in data/source-assets/textures/pins.json.",
+      "files": [
+        "assets/textures/surfaces/forest_boreal_albedo.jpg",
+        "assets/textures/surfaces/forest_boreal_mr.jpg",
+        "assets/textures/surfaces/forest_boreal_normal.jpg"
+      ]
+    },
+    {
+      "name": "forrest_ground_01 (surface material)",
+      "author": "Poly Haven",
+      "source": "https://polyhaven.com/a/forrest_ground_01",
+      "license": "CC0 1.0",
+      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window and windowless physical-scale masonry for modelled openings; Near roofs preserve 1K colour/normal scans, with localized runoff staining, biological deposits, roughness and normal-integrated overlap relief (r1/surfaces.py). Source downloads pinned in data/source-assets/textures/pins.json.",
+      "files": [
+        "assets/textures/surfaces/forest_temperate_albedo.jpg",
+        "assets/textures/surfaces/forest_temperate_mr.jpg",
+        "assets/textures/surfaces/forest_temperate_normal.jpg"
+      ]
+    },
+    {
+      "name": "gravel_concrete (surface material)",
+      "author": "Poly Haven",
+      "source": "https://polyhaven.com/a/gravel_concrete",
+      "license": "CC0 1.0",
+      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window and windowless physical-scale masonry for modelled openings; Near roofs preserve 1K colour/normal scans, with localized runoff staining, biological deposits, roughness and normal-integrated overlap relief (r1/surfaces.py). Source downloads pinned in data/source-assets/textures/pins.json.",
+      "files": [
+        "assets/textures/surfaces/made_ground_albedo.jpg",
+        "assets/textures/surfaces/made_ground_mr.jpg",
+        "assets/textures/surfaces/made_ground_normal.jpg",
+        "assets/textures/surfaces/terrace_albedo.jpg",
+        "assets/textures/surfaces/terrace_mr.jpg",
+        "assets/textures/surfaces/terrace_normal.jpg"
+      ]
+    },
+    {
+      "name": "grey_roof_01 (surface material)",
+      "author": "Poly Haven",
+      "source": "https://polyhaven.com/a/grey_roof_01",
+      "license": "CC0 1.0",
+      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window and windowless physical-scale masonry for modelled openings; Near roofs preserve 1K colour/normal scans, with localized runoff staining, biological deposits, roughness and normal-integrated overlap relief (r1/surfaces.py). Source downloads pinned in data/source-assets/textures/pins.json.",
+      "files": [
+        "assets/textures/surfaces/shingle_albedo.jpg",
+        "assets/textures/surfaces/shingle_mr.jpg",
+        "assets/textures/surfaces/shingle_normal.jpg"
+      ]
+    },
+    {
+      "name": "grey_roof_tiles (surface material)",
+      "author": "Poly Haven",
+      "source": "https://polyhaven.com/a/grey_roof_tiles",
+      "license": "CC0 1.0",
+      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window and windowless physical-scale masonry for modelled openings; Near roofs preserve 1K colour/normal scans, with localized runoff staining, biological deposits, roughness and normal-integrated overlap relief (r1/surfaces.py). Source downloads pinned in data/source-assets/textures/pins.json.",
+      "files": [
+        "assets/textures/surfaces/tile_grey_albedo.jpg",
+        "assets/textures/surfaces/tile_grey_mr.jpg",
+        "assets/textures/surfaces/tile_grey_normal.jpg"
+      ]
+    },
+    {
+      "name": "large_sandstone_blocks_01 (surface material)",
+      "author": "Poly Haven",
+      "source": "https://polyhaven.com/a/large_sandstone_blocks_01",
+      "license": "CC0 1.0",
+      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window and windowless physical-scale masonry for modelled openings; Near roofs preserve 1K colour/normal scans, with localized runoff staining, biological deposits, roughness and normal-integrated overlap relief (r1/surfaces.py). Source downloads pinned in data/source-assets/textures/pins.json.",
+      "files": [
+        "assets/textures/surfaces/ashlar_large_albedo.jpg",
+        "assets/textures/surfaces/ashlar_large_mr.jpg",
+        "assets/textures/surfaces/ashlar_large_normal.jpg"
+      ]
+    },
+    {
+      "name": "marble_rock_02 (surface material)",
+      "author": "Poly Haven",
+      "source": "https://polyhaven.com/a/marble_rock_02",
+      "license": "CC0 1.0",
+      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window and windowless physical-scale masonry for modelled openings; Near roofs preserve 1K colour/normal scans, with localized runoff staining, biological deposits, roughness and normal-integrated overlap relief (r1/surfaces.py). Source downloads pinned in data/source-assets/textures/pins.json.",
+      "files": [
+        "assets/textures/surfaces/step_stone_albedo.jpg",
+        "assets/textures/surfaces/step_stone_height.jpg",
+        "assets/textures/surfaces/step_stone_mr.jpg",
+        "assets/textures/surfaces/step_stone_normal.jpg"
+      ]
+    },
+    {
+      "name": "mud_cracked_dry_03 (surface material)",
+      "author": "Poly Haven",
+      "source": "https://polyhaven.com/a/mud_cracked_dry_03",
+      "license": "CC0 1.0",
+      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window and windowless physical-scale masonry for modelled openings; Near roofs preserve 1K colour/normal scans, with localized runoff staining, biological deposits, roughness and normal-integrated overlap relief (r1/surfaces.py). Source downloads pinned in data/source-assets/textures/pins.json.",
+      "files": [
+        "assets/textures/surfaces/cracked_earth_albedo.jpg",
+        "assets/textures/surfaces/cracked_earth_mr.jpg",
+        "assets/textures/surfaces/cracked_earth_normal.jpg"
+      ]
+    },
+    {
+      "name": "mud_forest (surface material)",
+      "author": "Poly Haven",
+      "source": "https://polyhaven.com/a/mud_forest",
+      "license": "CC0 1.0",
+      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window and windowless physical-scale masonry for modelled openings; Near roofs preserve 1K colour/normal scans, with localized runoff staining, biological deposits, roughness and normal-integrated overlap relief (r1/surfaces.py). Source downloads pinned in data/source-assets/textures/pins.json.",
+      "files": [
+        "assets/textures/surfaces/forest_tropical_albedo.jpg",
+        "assets/textures/surfaces/forest_tropical_mr.jpg",
+        "assets/textures/surfaces/forest_tropical_normal.jpg"
+      ]
+    },
+    {
+      "name": "painted_plaster_wall (surface material)",
+      "author": "Poly Haven",
+      "source": "https://polyhaven.com/a/painted_plaster_wall",
+      "license": "CC0 1.0",
+      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window and windowless physical-scale masonry for modelled openings; Near roofs preserve 1K colour/normal scans, with localized runoff staining, biological deposits, roughness and normal-integrated overlap relief (r1/surfaces.py). Source downloads pinned in data/source-assets/textures/pins.json.",
+      "files": [
+        "assets/textures/facades/render_and_window_albedo.jpg",
+        "assets/textures/facades/render_and_window_height.jpg",
+        "assets/textures/facades/render_and_window_mr.jpg",
+        "assets/textures/facades/render_and_window_normal.jpg",
+        "assets/textures/surfaces/render_solid_albedo.jpg",
+        "assets/textures/surfaces/render_solid_mr.jpg",
+        "assets/textures/surfaces/render_solid_normal.jpg"
+      ]
+    },
+    {
+      "name": "patterned_cobblestone (surface material)",
+      "author": "Poly Haven",
+      "source": "https://polyhaven.com/a/patterned_cobblestone",
+      "license": "CC0 1.0",
+      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window and windowless physical-scale masonry for modelled openings; Near roofs preserve 1K colour/normal scans, with localized runoff staining, biological deposits, roughness and normal-integrated overlap relief (r1/surfaces.py). Source downloads pinned in data/source-assets/textures/pins.json.",
+      "files": [
+        "assets/textures/surfaces/cobbles_albedo.jpg",
+        "assets/textures/surfaces/cobbles_height.jpg",
+        "assets/textures/surfaces/cobbles_mr.jpg",
+        "assets/textures/surfaces/cobbles_normal.jpg"
+      ]
+    },
+    {
+      "name": "red_brick_03 (surface material)",
+      "author": "Poly Haven",
+      "source": "https://polyhaven.com/a/red_brick_03",
+      "license": "CC0 1.0",
+      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window and windowless physical-scale masonry for modelled openings; Near roofs preserve 1K colour/normal scans, with localized runoff staining, biological deposits, roughness and normal-integrated overlap relief (r1/surfaces.py). Source downloads pinned in data/source-assets/textures/pins.json.",
+      "files": [
+        "assets/textures/facades/brick_dark_and_window_albedo.jpg",
+        "assets/textures/facades/brick_dark_and_window_height.jpg",
+        "assets/textures/facades/brick_dark_and_window_mr.jpg",
+        "assets/textures/facades/brick_dark_and_window_normal.jpg",
+        "assets/textures/surfaces/brick_dark_solid_albedo.jpg",
+        "assets/textures/surfaces/brick_dark_solid_mr.jpg",
+        "assets/textures/surfaces/brick_dark_solid_normal.jpg"
+      ]
+    },
+    {
+      "name": "red_laterite_soil_stones (surface material)",
+      "author": "Poly Haven",
+      "source": "https://polyhaven.com/a/red_laterite_soil_stones",
+      "license": "CC0 1.0",
+      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window and windowless physical-scale masonry for modelled openings; Near roofs preserve 1K colour/normal scans, with localized runoff staining, biological deposits, roughness and normal-integrated overlap relief (r1/surfaces.py). Source downloads pinned in data/source-assets/textures/pins.json.",
+      "files": [
+        "assets/textures/surfaces/savanna_albedo.jpg",
+        "assets/textures/surfaces/savanna_mr.jpg",
+        "assets/textures/surfaces/savanna_normal.jpg"
+      ]
+    },
+    {
+      "name": "red_sand (surface material)",
+      "author": "Poly Haven",
+      "source": "https://polyhaven.com/a/red_sand",
+      "license": "CC0 1.0",
+      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window and windowless physical-scale masonry for modelled openings; Near roofs preserve 1K colour/normal scans, with localized runoff staining, biological deposits, roughness and normal-integrated overlap relief (r1/surfaces.py). Source downloads pinned in data/source-assets/textures/pins.json.",
+      "files": [
+        "assets/textures/surfaces/sand_red_albedo.jpg",
+        "assets/textures/surfaces/sand_red_mr.jpg",
+        "assets/textures/surfaces/sand_red_normal.jpg"
+      ]
+    },
+    {
+      "name": "rock_boulder_dry (surface material)",
+      "author": "Poly Haven",
+      "source": "https://polyhaven.com/a/rock_boulder_dry",
+      "license": "CC0 1.0",
+      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window and windowless physical-scale masonry for modelled openings; Near roofs preserve 1K colour/normal scans, with localized runoff staining, biological deposits, roughness and normal-integrated overlap relief (r1/surfaces.py). Source downloads pinned in data/source-assets/textures/pins.json.",
+      "files": [
+        "assets/textures/surfaces/riprap_albedo.jpg",
+        "assets/textures/surfaces/riprap_mr.jpg",
+        "assets/textures/surfaces/riprap_normal.jpg"
+      ]
+    },
+    {
+      "name": "rock_face_03 (surface material)",
+      "author": "Poly Haven",
+      "source": "https://polyhaven.com/a/rock_face_03",
+      "license": "CC0 1.0",
+      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window and windowless physical-scale masonry for modelled openings; Near roofs preserve 1K colour/normal scans, with localized runoff staining, biological deposits, roughness and normal-integrated overlap relief (r1/surfaces.py). Source downloads pinned in data/source-assets/textures/pins.json.",
+      "files": [
+        "assets/textures/surfaces/cliff_albedo.jpg",
+        "assets/textures/surfaces/cliff_mr.jpg",
+        "assets/textures/surfaces/cliff_normal.jpg"
+      ]
+    },
+    {
+      "name": "rock_ground (surface material)",
+      "author": "Poly Haven",
+      "source": "https://polyhaven.com/a/rock_ground",
+      "license": "CC0 1.0",
+      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window and windowless physical-scale masonry for modelled openings; Near roofs preserve 1K colour/normal scans, with localized runoff staining, biological deposits, roughness and normal-integrated overlap relief (r1/surfaces.py). Source downloads pinned in data/source-assets/textures/pins.json.",
+      "files": [
+        "assets/textures/surfaces/bare_albedo.jpg",
+        "assets/textures/surfaces/bare_mr.jpg",
+        "assets/textures/surfaces/bare_normal.jpg"
+      ]
+    },
+    {
+      "name": "rocks_ground_02 (surface material)",
+      "author": "Poly Haven",
+      "source": "https://polyhaven.com/a/rocks_ground_02",
+      "license": "CC0 1.0",
+      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window and windowless physical-scale masonry for modelled openings; Near roofs preserve 1K colour/normal scans, with localized runoff staining, biological deposits, roughness and normal-integrated overlap relief (r1/surfaces.py). Source downloads pinned in data/source-assets/textures/pins.json.",
+      "files": [
+        "assets/textures/surfaces/rock_albedo.jpg",
+        "assets/textures/surfaces/rock_mr.jpg",
+        "assets/textures/surfaces/rock_normal.jpg"
+      ]
+    },
+    {
+      "name": "roof_07 (surface material)",
+      "author": "Poly Haven",
+      "source": "https://polyhaven.com/a/roof_07",
+      "license": "CC0 1.0",
+      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window and windowless physical-scale masonry for modelled openings; Near roofs preserve 1K colour/normal scans, with localized runoff staining, biological deposits, roughness and normal-integrated overlap relief (r1/surfaces.py). Source downloads pinned in data/source-assets/textures/pins.json.",
+      "files": [
+        "assets/textures/surfaces/concrete_tile_albedo.jpg",
+        "assets/textures/surfaces/concrete_tile_mr.jpg",
+        "assets/textures/surfaces/concrete_tile_normal.jpg"
+      ]
+    },
+    {
+      "name": "roof_09 (surface material)",
+      "author": "Poly Haven",
+      "source": "https://polyhaven.com/a/roof_09",
+      "license": "CC0 1.0",
+      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window and windowless physical-scale masonry for modelled openings; Near roofs preserve 1K colour/normal scans, with localized runoff staining, biological deposits, roughness and normal-integrated overlap relief (r1/surfaces.py). Source downloads pinned in data/source-assets/textures/pins.json.",
+      "files": [
+        "assets/textures/surfaces/tile_flat_albedo.jpg",
+        "assets/textures/surfaces/tile_flat_close_albedo.jpg",
+        "assets/textures/surfaces/tile_flat_close_height.jpg",
+        "assets/textures/surfaces/tile_flat_close_mr.jpg",
+        "assets/textures/surfaces/tile_flat_close_normal.jpg",
+        "assets/textures/surfaces/tile_flat_mr.jpg",
+        "assets/textures/surfaces/tile_flat_normal.jpg"
+      ]
+    },
+    {
+      "name": "roof_slates_03 (surface material)",
+      "author": "Poly Haven",
+      "source": "https://polyhaven.com/a/roof_slates_03",
+      "license": "CC0 1.0",
+      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window and windowless physical-scale masonry for modelled openings; Near roofs preserve 1K colour/normal scans, with localized runoff staining, biological deposits, roughness and normal-integrated overlap relief (r1/surfaces.py). Source downloads pinned in data/source-assets/textures/pins.json.",
+      "files": [
+        "assets/textures/surfaces/slate_albedo.jpg",
+        "assets/textures/surfaces/slate_close_albedo.jpg",
+        "assets/textures/surfaces/slate_close_height.jpg",
+        "assets/textures/surfaces/slate_close_mr.jpg",
+        "assets/textures/surfaces/slate_close_normal.jpg",
+        "assets/textures/surfaces/slate_mr.jpg",
+        "assets/textures/surfaces/slate_normal.jpg"
+      ]
+    },
+    {
+      "name": "sand_01 (surface material)",
+      "author": "Poly Haven",
+      "source": "https://polyhaven.com/a/sand_01",
+      "license": "CC0 1.0",
+      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window and windowless physical-scale masonry for modelled openings; Near roofs preserve 1K colour/normal scans, with localized runoff staining, biological deposits, roughness and normal-integrated overlap relief (r1/surfaces.py). Source downloads pinned in data/source-assets/textures/pins.json.",
+      "files": [
+        "assets/textures/surfaces/sand_desert_albedo.jpg",
+        "assets/textures/surfaces/sand_desert_mr.jpg",
+        "assets/textures/surfaces/sand_desert_normal.jpg"
+      ]
+    },
+    {
+      "name": "sandstone_blocks_05 (surface material)",
+      "author": "Poly Haven",
+      "source": "https://polyhaven.com/a/sandstone_blocks_05",
+      "license": "CC0 1.0",
+      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window and windowless physical-scale masonry for modelled openings; Near roofs preserve 1K colour/normal scans, with localized runoff staining, biological deposits, roughness and normal-integrated overlap relief (r1/surfaces.py). Source downloads pinned in data/source-assets/textures/pins.json.",
+      "files": [
+        "assets/textures/surfaces/ashlar_rough_albedo.jpg",
+        "assets/textures/surfaces/ashlar_rough_mr.jpg",
+        "assets/textures/surfaces/ashlar_rough_normal.jpg"
+      ]
+    },
+    {
+      "name": "sandstone_blocks_08 (surface material)",
+      "author": "Poly Haven",
+      "source": "https://polyhaven.com/a/sandstone_blocks_08",
+      "license": "CC0 1.0",
+      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window and windowless physical-scale masonry for modelled openings; Near roofs preserve 1K colour/normal scans, with localized runoff staining, biological deposits, roughness and normal-integrated overlap relief (r1/surfaces.py). Source downloads pinned in data/source-assets/textures/pins.json.",
+      "files": [
+        "assets/textures/surfaces/ashlar_albedo.jpg",
+        "assets/textures/surfaces/ashlar_mr.jpg",
+        "assets/textures/surfaces/ashlar_normal.jpg"
+      ]
+    },
+    {
+      "name": "weathered_plank_siding (surface material)",
+      "author": "Poly Haven",
+      "source": "https://polyhaven.com/a/weathered_plank_siding",
+      "license": "CC0 1.0",
+      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window and windowless physical-scale masonry for modelled openings; Near roofs preserve 1K colour/normal scans, with localized runoff staining, biological deposits, roughness and normal-integrated overlap relief (r1/surfaces.py). Source downloads pinned in data/source-assets/textures/pins.json.",
+      "files": [
+        "assets/textures/facades/timber_and_window_albedo.jpg",
+        "assets/textures/facades/timber_and_window_height.jpg",
+        "assets/textures/facades/timber_and_window_mr.jpg",
+        "assets/textures/facades/timber_and_window_normal.jpg",
+        "assets/textures/surfaces/timber_solid_albedo.jpg",
+        "assets/textures/surfaces/timber_solid_mr.jpg",
+        "assets/textures/surfaces/timber_solid_normal.jpg"
+      ]
+    },
+    {
+      "name": "weathered_planks (surface material)",
+      "author": "Poly Haven",
+      "source": "https://polyhaven.com/a/weathered_planks",
+      "license": "CC0 1.0",
+      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window and windowless physical-scale masonry for modelled openings; Near roofs preserve 1K colour/normal scans, with localized runoff staining, biological deposits, roughness and normal-integrated overlap relief (r1/surfaces.py). Source downloads pinned in data/source-assets/textures/pins.json.",
+      "files": [
+        "assets/textures/surfaces/deck_albedo.jpg",
+        "assets/textures/surfaces/deck_mr.jpg",
+        "assets/textures/surfaces/deck_normal.jpg"
+      ]
+    },
+    {
+      "name": "white_plaster_02 (surface material)",
+      "author": "Poly Haven",
+      "source": "https://polyhaven.com/a/white_plaster_02",
+      "license": "CC0 1.0",
+      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window and windowless physical-scale masonry for modelled openings; Near roofs preserve 1K colour/normal scans, with localized runoff staining, biological deposits, roughness and normal-integrated overlap relief (r1/surfaces.py). Source downloads pinned in data/source-assets/textures/pins.json.",
+      "files": [
+        "assets/textures/facades/render_rough_and_window_albedo.jpg",
+        "assets/textures/facades/render_rough_and_window_height.jpg",
+        "assets/textures/facades/render_rough_and_window_mr.jpg",
+        "assets/textures/facades/render_rough_and_window_normal.jpg",
+        "assets/textures/surfaces/render_rough_solid_albedo.jpg",
+        "assets/textures/surfaces/render_rough_solid_mr.jpg",
+        "assets/textures/surfaces/render_rough_solid_normal.jpg"
+      ]
+    },
+    {
+      "name": "white_sandstone_blocks_02 (surface material)",
+      "author": "Poly Haven",
+      "source": "https://polyhaven.com/a/white_sandstone_blocks_02",
+      "license": "CC0 1.0",
+      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window and windowless physical-scale masonry for modelled openings; Near roofs preserve 1K colour/normal scans, with localized runoff staining, biological deposits, roughness and normal-integrated overlap relief (r1/surfaces.py). Source downloads pinned in data/source-assets/textures/pins.json.",
+      "files": [
+        "assets/textures/facades/stone_and_window_albedo.jpg",
+        "assets/textures/facades/stone_and_window_height.jpg",
+        "assets/textures/facades/stone_and_window_mr.jpg",
+        "assets/textures/facades/stone_and_window_normal.jpg",
+        "assets/textures/surfaces/stone_solid_albedo.jpg",
+        "assets/textures/surfaces/stone_solid_mr.jpg",
+        "assets/textures/surfaces/stone_solid_normal.jpg"
+      ]
+    },
+    {
+      "name": "withered_grass (surface material)",
+      "author": "Poly Haven",
+      "source": "https://polyhaven.com/a/withered_grass",
+      "license": "CC0 1.0",
+      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window and windowless physical-scale masonry for modelled openings; Near roofs preserve 1K colour/normal scans, with localized runoff staining, biological deposits, roughness and normal-integrated overlap relief (r1/surfaces.py). Source downloads pinned in data/source-assets/textures/pins.json.",
+      "files": [
+        "assets/textures/surfaces/grass_dry_albedo.jpg",
+        "assets/textures/surfaces/grass_dry_mr.jpg",
+        "assets/textures/surfaces/grass_dry_normal.jpg"
+      ]
+    },
+    {
+      "name": "yellow_bricks (surface material)",
+      "author": "Poly Haven",
+      "source": "https://polyhaven.com/a/yellow_bricks",
+      "license": "CC0 1.0",
+      "modified": "Colour normalised to the palette albedo, resized; walls baked into bay sheets with a window and windowless physical-scale masonry for modelled openings; Near roofs preserve 1K colour/normal scans, with localized runoff staining, biological deposits, roughness and normal-integrated overlap relief (r1/surfaces.py). Source downloads pinned in data/source-assets/textures/pins.json.",
+      "files": [
+        "assets/textures/facades/brick_buff_and_window_albedo.jpg",
+        "assets/textures/facades/brick_buff_and_window_height.jpg",
+        "assets/textures/facades/brick_buff_and_window_mr.jpg",
+        "assets/textures/facades/brick_buff_and_window_normal.jpg",
+        "assets/textures/surfaces/brick_buff_solid_albedo.jpg",
+        "assets/textures/surfaces/brick_buff_solid_mr.jpg",
+        "assets/textures/surfaces/brick_buff_solid_normal.jpg"
       ]
     }
   ]

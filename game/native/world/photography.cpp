@@ -29,6 +29,7 @@ void World::Impl::photoNotice(const std::string& message) {
 }
 
 void World::Impl::showPlayerMenu(bool show) {
+    if(show)stopPetting();
     if(show&&(!playing||menu||drop.phase!=Drop::None||photoResult))return;
     if(show) {
         if(cheatOpen)closeCheat();setPhotoMode(false);setAiming(false);
@@ -51,6 +52,7 @@ void World::Impl::showPlayerMenu(bool show) {
 }
 
 bool World::Impl::setPhotoMode(bool show) {
+    if(show)stopPetting();
     if(show&&(!playing||menu||playerMenu||cheatOpen||playerDown||driving()||sailing()||piloting()||swimming()||
               drop.phase!=Drop::None||jumpOffset>.01||vr||photoResult)) {
         photoNotice("Posez-vous à pied pour sortir l’appareil photo.");return false;

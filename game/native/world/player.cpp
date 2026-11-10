@@ -77,7 +77,9 @@ double World::Impl::updatePlayer(float delta, bool sampleMouse) {
     if(retailTest())f=r=0;
     if(performanceSmoke){f=r=0;smokeStarted=false;}
     if(trafficValidation_){f=r=0;smokeStarted=false;}
-    if(policeSmoke||rocketSmoke||(smoke&&std::getenv("R1WORLD_PHOTO_SMOKE"))){f=r=0;smokeStarted=false;}
+    if(policeSmoke||rocketSmoke||(smoke&&(std::getenv("R1WORLD_PHOTO_SMOKE")||std::getenv("R1WORLD_DOG_SMOKE")))){f=r=0;smokeStarted=false;}
+    if(petting.active&&(f!=0||r!=0||held(GLFW_KEY_SPACE)||clicked(GLFW_MOUSE_BUTTON_LEFT)||
+       clicked(GLFW_MOUSE_BUTTON_RIGHT)||held(GLFW_KEY_1)||held(GLFW_KEY_2)||held(GLFW_KEY_3)))stopPetting();
     if(smokeApproach) {
         auto to=origin.local(ecef(carLon,carLat,carAlt))-origin.local(ecef(lon,lat,alt));
         yaw=std::atan2(to.x,-to.z)/rad;f=1;r=0;
@@ -105,24 +107,10 @@ double World::Impl::updatePlayer(float delta, bool sampleMouse) {
         else if(swimming()){
             if(!enterBoat()&&!enterAircraft())text("stream-status","No boat in reach — swim to one.");
         }
-        else {
-            // The nearest of a car, a boat and an aircraft: one key for every vehicle.
-            Reach carReach;BoatReach boatReach;PlaneReach planeReach;double carAway=0,boatAway=0,planeAway=0;
-            const bool car=nearestCar(carReach,carAway),vessel=nearestBoat(boatReach,boatAway);
-            const bool aircraft=nearestAircraft(planeReach,planeAway);
-            if(aircraft&&(!car||planeAway<carAway)&&(!vessel||planeAway<boatAway))enterAircraft();
-            else if(vessel&&(!car||boatAway<carAway))enterBoat();
-            else if(!enterCar()) {
-                // Pressing the door key from across the street is a question,
-                // and it gets an answer rather than silence.
-                if(carParked||!parked.empty()||trafficLive()>0)
-                    text("stream-status",car
-                         ?"Door blocked."
-                         :"No vehicle in reach — get closer.");
-            }
-        }
+        else interactOnFoot();
     }
     wasEnterKey=doorKey;
+    if(petting.active){f=r=length=0;}
     bool moving=false;
     footEast=footNorth=0;
     stagger=std::max(0.,stagger-dt);

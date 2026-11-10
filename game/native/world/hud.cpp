@@ -27,6 +27,11 @@ bool World::Impl::updateHud(float delta) {
             :nearestBoat(moored,boatFar)?" · F: take the boat"
             :(nearestCar(within,howFar)?" · F: get in the vehicle":performanceDebug?" · Esc: map":" · P: photo · M: portfolio / inventory");
         const auto* currentTile=tile(lon,lat);
+        DogReach dog;double dogAway=0;
+        if(petting.active)mode=" · Vous caressez le chien";
+        else if(nearestDog(dog,dogAway)&&(!nearestCar(within,howFar)||dogAway<howFar)&&
+                (!nearestBoat(moored,boatFar)||dogAway<boatFar)&&(!nearestAircraft(standing,planeFar)||dogAway<planeFar))
+            mode=" · F : caresser le chien";
         // A cook that ran out of memory is said where the player looks,
         // and fails the smoke on that reason (World service, OUT-OF-MEMORY).
         const auto serviceStatus=service->status();

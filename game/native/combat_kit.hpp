@@ -154,11 +154,12 @@ inline saida::Transform rocketboxBarGrip(const saida::Rig& rig,bool right) {
     result.rotation=glm::normalize(glm::quat_cast(target*glm::transpose(source)*glm::mat3(h)));
     return result;
 }
-class RocketboxRidingHands final : public saida::PoseModifier {
+class RocketboxGrip final : public saida::PoseModifier {
 public:
-    explicit RocketboxRidingHands(const saida::Rig& rig) {
+    explicit RocketboxGrip(const saida::Rig& rig,unsigned handMask=3) {
         auto bind=[&](int b){return glm::inverse(rig.bones()[size_t(b)].inverseBindMatrix);};
         for(int h=0;h<2;++h) {
+            if(!(handMask&(1u<<h)))continue;
             const std::string prefix=h?"Bip01 R ":"Bip01 L ";
             const int hand=rig.findBoneIndex(prefix+"Hand"),thumb=rig.findBoneIndex(prefix+"Finger0"),middle=rig.findBoneIndex(prefix+"Finger2");
             if(hand<0||thumb<0||middle<0)continue;

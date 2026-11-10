@@ -86,6 +86,32 @@ double nearestLink(const WalkGraph& g, double x, double z) {
 }
 }  // namespace
 
+TEST(Crowd, interaction_wait_keeps_the_route_and_yields_to_danger) {
+    WalkGraph graph;
+    graph.nodes={{-90,0,0,{0}},{90,0,0,{0}}};
+    graph.links={{0,1,false,180,1}};graph.people=1;
+    Crowd crowd;crowd.reset(&graph,5,{{1,3}});crowd.setPopulation(1);
+    Crowd::Scene scene;scene.faceZ=1;
+    size_t slot=0;bool found=false;
+    for(int step=0;step<1000&&!found;++step) {
+        crowd.update(.05,scene);
+        for(size_t i=0;i<crowd.walkers().size();++i)
+            if(crowd.walkers()[i].alive&&crowd.walkers()[i].activity==Activity::Walk){slot=i;found=true;break;}
+    }
+    CHECK(found);
+    const auto before=crowd.walkers()[slot];
+    scene.waiting=[slot](size_t i){return i==slot;};
+    for(int step=0;step<40;++step)crowd.update(.05,scene);
+    const auto& w=crowd.walkers()[slot];
+    NEAR(w.x,before.x,1e-9);NEAR(w.z,before.z,1e-9);CHECK(w.link==before.link);
+    scene.waiting={};crowd.update(.1,scene);
+    CHECK(std::hypot(w.x-before.x,w.z-before.z)>.05);
+    scene.waiting=[](size_t){return true;};
+    crowd.scare(w.x+1,w.z,10,5);const double x=w.x;
+    crowd.update(.1,scene);
+    CHECK(w.activity==Activity::Panic);CHECK(std::abs(w.x-x)>.05);
+}
+
 TEST(Crowd, people_walk_the_sidewalks_never_the_carriageway) {
     Street s;
     const auto doc = s.cook();

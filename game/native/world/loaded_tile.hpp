@@ -10,6 +10,8 @@
 #include "parking_rules.hpp"
 #include "saida/traffic/Traffic.hpp"
 #include "saida/wildlife/Wildlife.hpp"
+#include "saida/wildlife/Companion.hpp"
+#include "dog_behavior.hpp"
 #include "nodes/GrassNode.hpp"
 #include "nodes/WaterNode.hpp"
 #include "behaviours/LODGroupBehaviour.hpp"
@@ -23,6 +25,7 @@ class RigidBodyNode;
 class MeshNode;
 class Material;
 }
+namespace r1 { class RocketboxGrip; class DogAnimation; class DogPose; struct DogContacts; }
 
 namespace r1::world {
 using json = nlohmann::json;
@@ -41,6 +44,9 @@ struct Beast {
     saida::Node* node=nullptr; saida::Node* visual=nullptr;
     saida::Animator* animator=nullptr; saida::RigidBodyNode* body=nullptr;
     r1::BirdPose* birdPose=nullptr;
+    r1::DogAnimation* dogAnimation=nullptr; r1::DogPose* dogPose=nullptr;
+    r1::dogs::Mind dogMind;
+    saida::wildlife::Companion dogMotion;
     std::string model,clip; float playback=-1.f,poseRate=-1.f;
     uint64_t identity=0; double yaw=0,y=0; bool shown=false;
 };
@@ -126,6 +132,18 @@ struct BeachVisitor {
 };
 struct BeachSpot { r1::P3 towel,water; bool parasol=false; };
 
+struct WalkingDog {
+    Beast beast;
+    saida::wildlife::Companion motion;
+    saida::Node* lead=nullptr;
+    r1::RocketboxGrip* grip=nullptr;
+    size_t owner=0;
+    uint64_t resident=0;
+    bool placed=false,released=false;
+    saida::wildlife::Vec2 previousOwner;
+    bool ownerPrimed=false,waiting=false;
+};
+
 struct Loaded {
     saida::Node* node=nullptr;
     // The cooked tile this was mounted from. Its manifest and its prop list
@@ -199,6 +217,8 @@ struct Loaded {
     std::vector<BeachVisitor> beachVisitors;
     std::vector<Person> people;           // keyed by walker slot, pooled
     std::vector<size_t> humanKinds;       // stable avatar per slot in this country
+    uint64_t dogSeed=0;
+    std::vector<WalkingDog> dogs;
     // Its animals (gen/fauna.hpp): the ground they live on, who lives here,
     // and the engine's wildlife add-on living their lives. The add-on keeps
     // a pointer to this tile for its habitat, which std::map never moves.

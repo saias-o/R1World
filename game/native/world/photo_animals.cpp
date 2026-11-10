@@ -33,6 +33,7 @@ std::vector<PhotoAnimal> World::Impl::photographedAnimals() {
         collect(*beast.visual);
     };
     for(const auto& [key,tile]:loaded) {
+        for(const auto& dog:tile.dogs)if(dog.placed)add(dog.beast,r1::speciesById(dogs::kSpecies));
         const auto& animals=tile.herds.animals();
         for(size_t i=0;i<animals.size()&&i<tile.beasts.size();++i) {
             const auto& animal=animals[i];const auto& beast=tile.beasts[i];

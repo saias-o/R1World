@@ -36,7 +36,7 @@ void derivedUvs(UvMode mode, P3 n, const P3 p[3], UV out[3], UV repeat) {
         return;
     }
     for (int i = 0; i < 3; ++i)
-        out[i] = {pyround(p[i].x * tx + p[i].z * tz, 5), pyround(p[i].x * bx + p[i].y * by + p[i].z * bz, 5)};
+        out[i] = {pyround(p[i].x * tx + p[i].z * tz, 5), pyround((mode==UvMode::Roof?-1.:1.)*(p[i].x * bx + p[i].y * by + p[i].z * bz), 5)};
 }
 }  // namespace
 
@@ -50,6 +50,7 @@ uint32_t Mesh::vertex(const P3& position, const P3& normal, UV uv) {
         positions.push_back(position);
         normals.push_back(normal);
         texcoords.push_back(uv);
+        if(!colors.empty())colors.push_back({1.,1.,1.});
     }
     return it->second;
 }
@@ -246,6 +247,11 @@ std::vector<uint8_t> writeGlb(const std::vector<MeshPart>& parts) {
         accessors.back()["max"] = {float(hi.x), float(hi.y), float(hi.z)};
         attributes["NORMAL"] = accessor(view(nrm, 34962), 5126, m.positions.size(), "VEC3");
         attributes["TEXCOORD_0"] = accessor(view(uv, 34962), 5126, m.positions.size(), "VEC2");
+        if(!m.colors.empty()) {
+            std::vector<uint8_t> colour;
+            for(const auto& rgb:m.colors)for(double c:rgb)put(colour,float(c));
+            attributes["COLOR_0"]=accessor(view(colour,34962),5126,m.positions.size(),"VEC3");
+        }
         const int indexAccessor = accessor(view(idx, 34963), 5125, m.indices.size(), "SCALAR");
         if (!part.material.normalTexture.empty()) {
             std::vector<uint8_t> tan;
@@ -259,6 +265,7 @@ std::vector<uint8_t> writeGlb(const std::vector<MeshPart>& parts) {
             pbr["metallicRoughnessTexture"] = {{"index", texture(mat.metallicRoughnessTexture)}};
         json material = {{"name", mat.name}, {"doubleSided", mat.doubleSided}, {"pbrMetallicRoughness", pbr}};
         if (!mat.normalTexture.empty()) material["normalTexture"] = {{"index", texture(mat.normalTexture)}};
+        if(mat.alphaCutoff>0.) {material["alphaMode"]="MASK";material["alphaCutoff"]=mat.alphaCutoff;}
         materials.push_back(material);
         meshes.push_back({{"name", part.name},
                           {"primitives", {{{"attributes", attributes}, {"indices", indexAccessor},

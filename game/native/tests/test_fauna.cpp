@@ -77,6 +77,19 @@ TEST(Fauna, every_country_named_exists_and_every_model_has_both_levels) {
     }
 }
 
+TEST(Fauna, street_dogs_are_sparse_urban_residents_and_never_flee) {
+    const auto* dog=speciesById("domestic_dog");CHECK(dog);
+    CHECK(dog->domestic);CHECK(dog->flee==0);CHECK(!dog->dart);
+    CHECK(dog->groupMin==1&&dog->groupMax==1);
+    CHECK(dog->density*dog->detectability<=3.);
+    CHECK(settlementFactor(*dog,0)==0);
+    CHECK(settlementFactor(*dog,.05)<settlementFactor(*dog,.65)*.1);
+    CHECK(lives("domestic_dog","FR",2.35,48.85));
+    CHECK(lives("domestic_dog","BF",-1.52,12.37));
+    CHECK(!lives("domestic_dog","AQ",0,-85));
+    CHECK(dog->habitats[size_t(Habitat::Forest)]==0);
+}
+
 TEST(Fauna, no_elephant_in_paris_and_no_wolf_in_broceliande) {
     const double parisLon = 2.3522, parisLat = 48.8566, brocLon = -2.18, brocLat = 48.02;
     for (const char* id : {"african_bush_elephant", "asian_elephant", "lion", "giraffe", "tiger", "polar_bear",
@@ -113,8 +126,9 @@ TEST(Fauna, paris_streets_hold_rats_and_cats_not_deer) {
     std::map<std::string, int> total;
     for (int d = 0; d < 30; ++d)
         for (const auto& [id, n] : speciesOf(cookAt(2.3522, 48.8566, "FR", "urban", 14, d / 6, d % 6))) total[id] += n;
-    for (const auto& [id, n] : total) CHECK_MSG(id == "brown_rat" || id == "domestic_cat" || id=="rock_pigeon" || id=="crow", id << " in central Paris");
+    for (const auto& [id, n] : total) CHECK_MSG(id == "brown_rat" || id == "domestic_cat" || id=="domestic_dog" || id=="rock_pigeon" || id=="crow", id << " in central Paris");
     CHECK(total["brown_rat"] + total["domestic_cat"] > 0);
+    CHECK(total["domestic_dog"] > 0 && total["domestic_dog"] < 30);
 }
 
 TEST(Fauna, a_kenyan_savanna_holds_its_own_animals) {

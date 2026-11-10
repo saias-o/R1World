@@ -4,6 +4,7 @@
 namespace r1::world {
 
 void World::Impl::updateCamera(double dt) {
+    if(smoke&&captureQueued&&std::getenv("R1WORLD_DOG_SHOT"))return;
     if(photoMode) {
         if(!photoResult)camera->fovDegrees=zoomPhotoFov(sceneFov,camera->fovDegrees,saida::Input::scrollDelta().y);
         text("photo-zoom",number(photoZoom(sceneFov,camera->fovDegrees),1)+"×");

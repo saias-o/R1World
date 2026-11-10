@@ -51,6 +51,17 @@ int main() {
     assert(w::prepareTile(cooked).footprints[0].top == 1e30);
     cooked.manifest = manifest;
 
+    auto second=part;
+    second.material.name="another observed facade colour";
+    for(auto& point:second.mesh.positions)point.x+=20.;
+    cooked.buildingCollisions.push_back(second);
+    const auto merged=w::prepareTile(cooked);
+    assert(merged.buildingCollisions.size()==1);
+    assert(merged.buildingCollisions[0]->positions.size()==6);
+    assert(merged.buildingCollisions[0]->indices==std::vector<uint32_t>({0,1,2,3,4,5}));
+    assert(merged.buildingCollisions[0]->positions[3]==glm::vec3(20.f,0.f,0.f));
+    assert(merged.buildingCollisions[0]->positions[5]==glm::vec3(21.f,0.f,0.f));
+
     w::releaseCookedGeometry(cooked);
     assert(cooked.parts[0].mesh.empty() && cooked.buildingCollisions[0].mesh.empty());
     for (const auto& level : cooked.buildings[0].levels) assert(level[0].mesh.empty());

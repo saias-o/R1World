@@ -361,7 +361,8 @@
    "albedo": "assets/textures/surfaces/tile_canal_albedo.jpg",
    "normal": "assets/textures/surfaces/tile_canal_normal.jpg",
    "mr": "assets/textures/surfaces/tile_canal_mr.jpg",
-   "clipped": 0.0087
+   "clipped": 0.0087,
+   "nearFamily": "tile_canal_close"
   },
   "tile_flat": {
    "kind": "roof",
@@ -374,7 +375,8 @@
    "albedo": "assets/textures/surfaces/tile_flat_albedo.jpg",
    "normal": "assets/textures/surfaces/tile_flat_normal.jpg",
    "mr": "assets/textures/surfaces/tile_flat_mr.jpg",
-   "clipped": 0.009
+   "clipped": 0.009,
+   "nearFamily": "tile_flat_close"
   },
   "slate": {
    "kind": "roof",
@@ -383,11 +385,12 @@
    "size": 3.0,
    "sizeMeasured": true,
    "uvSize": 3.0,
-   "level": 0.39,
+   "level": 0.5,
    "albedo": "assets/textures/surfaces/slate_albedo.jpg",
    "normal": "assets/textures/surfaces/slate_normal.jpg",
    "mr": "assets/textures/surfaces/slate_mr.jpg",
-   "clipped": 0.0099
+   "clipped": 0.0062,
+   "nearFamily": "slate_close"
   },
   "tile_grey": {
    "kind": "roof",
@@ -498,6 +501,12 @@
    "repeats": [
     2,
     2
+   ],
+   "windowRect": [
+    0.3125,
+    0.232421875,
+    0.6875,
+    0.8984375
    ]
   },
   "brick_dark": {
@@ -518,6 +527,12 @@
    "repeats": [
     3,
     3
+   ],
+   "windowRect": [
+    0.3125,
+    0.232421875,
+    0.6875,
+    0.8984375
    ]
   },
   "brick_buff": {
@@ -538,6 +553,12 @@
    "repeats": [
     2,
     2
+   ],
+   "windowRect": [
+    0.3125,
+    0.232421875,
+    0.6875,
+    0.8984375
    ]
   },
   "stone": {
@@ -558,6 +579,12 @@
    "repeats": [
     2,
     2
+   ],
+   "windowRect": [
+    0.3125,
+    0.232421875,
+    0.6875,
+    0.8984375
    ]
   },
   "render": {
@@ -578,6 +605,12 @@
    "repeats": [
     2,
     2
+   ],
+   "windowRect": [
+    0.3125,
+    0.232421875,
+    0.6875,
+    0.8984375
    ]
   },
   "render_rough": {
@@ -598,6 +631,12 @@
    "repeats": [
     3,
     3
+   ],
+   "windowRect": [
+    0.3125,
+    0.232421875,
+    0.6875,
+    0.8984375
    ]
   },
   "earth": {
@@ -618,6 +657,12 @@
    "repeats": [
     2,
     2
+   ],
+   "windowRect": [
+    0.361328125,
+    0.2890625,
+    0.638671875,
+    0.84765625
    ]
   },
   "concrete": {
@@ -638,6 +683,12 @@
    "repeats": [
     1,
     1
+   ],
+   "windowRect": [
+    0.2109375,
+    0.2890625,
+    0.7890625,
+    0.84765625
    ]
   },
   "concrete_panel": {
@@ -658,6 +709,12 @@
    "repeats": [
     2,
     2
+   ],
+   "windowRect": [
+    0.2109375,
+    0.2890625,
+    0.7890625,
+    0.84765625
    ]
   },
   "siding": {
@@ -678,6 +735,12 @@
    "repeats": [
     2,
     2
+   ],
+   "windowRect": [
+    0.361328125,
+    0.291015625,
+    0.638671875,
+    0.84765625
    ]
   },
   "timber": {
@@ -698,6 +761,12 @@
    "repeats": [
     2,
     2
+   ],
+   "windowRect": [
+    0.361328125,
+    0.291015625,
+    0.638671875,
+    0.84765625
    ]
   },
   "snow_clean": {
@@ -808,6 +877,207 @@
    "normal": "assets/textures/surfaces/brick_bond_normal.jpg",
    "mr": "assets/textures/surfaces/brick_bond_mr.jpg",
    "clipped": 0.0086
+  },
+  "brick_red_solid": {
+   "kind": "masonry",
+   "source": "polyhaven",
+   "asset": "brick_wall_02",
+   "size": 2.0,
+   "sizeMeasured": true,
+   "uvSize": 2.0,
+   "level": 0.4477,
+   "albedo": "assets/textures/surfaces/brick_red_solid_albedo.jpg",
+   "normal": "assets/textures/surfaces/brick_red_solid_normal.jpg",
+   "mr": "assets/textures/surfaces/brick_red_solid_mr.jpg",
+   "clipped": 0.0089
+  },
+  "brick_dark_solid": {
+   "kind": "masonry",
+   "source": "polyhaven",
+   "asset": "red_brick_03",
+   "size": 1.0,
+   "sizeMeasured": true,
+   "uvSize": 1.0,
+   "level": 0.2529,
+   "albedo": "assets/textures/surfaces/brick_dark_solid_albedo.jpg",
+   "normal": "assets/textures/surfaces/brick_dark_solid_normal.jpg",
+   "mr": "assets/textures/surfaces/brick_dark_solid_mr.jpg",
+   "clipped": 0.0097
+  },
+  "brick_buff_solid": {
+   "kind": "masonry",
+   "source": "polyhaven",
+   "asset": "yellow_bricks",
+   "size": 2.0,
+   "sizeMeasured": true,
+   "uvSize": 2.0,
+   "level": 0.377,
+   "albedo": "assets/textures/surfaces/brick_buff_solid_albedo.jpg",
+   "normal": "assets/textures/surfaces/brick_buff_solid_normal.jpg",
+   "mr": "assets/textures/surfaces/brick_buff_solid_mr.jpg",
+   "clipped": 0.0096
+  },
+  "stone_solid": {
+   "kind": "masonry",
+   "source": "polyhaven",
+   "asset": "white_sandstone_blocks_02",
+   "size": 2.0,
+   "sizeMeasured": true,
+   "uvSize": 2.0,
+   "level": 0.5,
+   "albedo": "assets/textures/surfaces/stone_solid_albedo.jpg",
+   "normal": "assets/textures/surfaces/stone_solid_normal.jpg",
+   "mr": "assets/textures/surfaces/stone_solid_mr.jpg",
+   "clipped": 0.0029
+  },
+  "render_solid": {
+   "kind": "masonry",
+   "source": "polyhaven",
+   "asset": "painted_plaster_wall",
+   "size": 2.0,
+   "sizeMeasured": true,
+   "uvSize": 2.0,
+   "level": 0.5,
+   "albedo": "assets/textures/surfaces/render_solid_albedo.jpg",
+   "normal": "assets/textures/surfaces/render_solid_normal.jpg",
+   "mr": "assets/textures/surfaces/render_solid_mr.jpg",
+   "clipped": 0.0
+  },
+  "render_rough_solid": {
+   "kind": "masonry",
+   "source": "polyhaven",
+   "asset": "white_plaster_02",
+   "size": 1.0,
+   "sizeMeasured": true,
+   "uvSize": 1.0,
+   "level": 0.5,
+   "albedo": "assets/textures/surfaces/render_rough_solid_albedo.jpg",
+   "normal": "assets/textures/surfaces/render_rough_solid_normal.jpg",
+   "mr": "assets/textures/surfaces/render_rough_solid_mr.jpg",
+   "clipped": 0.0
+  },
+  "earth_solid": {
+   "kind": "masonry",
+   "source": "polyhaven",
+   "asset": "clay_plaster",
+   "size": 2.0,
+   "sizeMeasured": true,
+   "uvSize": 2.0,
+   "level": 0.5,
+   "albedo": "assets/textures/surfaces/earth_solid_albedo.jpg",
+   "normal": "assets/textures/surfaces/earth_solid_normal.jpg",
+   "mr": "assets/textures/surfaces/earth_solid_mr.jpg",
+   "clipped": 0.0
+  },
+  "concrete_solid": {
+   "kind": "masonry",
+   "source": "polyhaven",
+   "asset": "concrete",
+   "size": 4.0,
+   "sizeMeasured": true,
+   "uvSize": 4.0,
+   "level": 0.5,
+   "albedo": "assets/textures/surfaces/concrete_solid_albedo.jpg",
+   "normal": "assets/textures/surfaces/concrete_solid_normal.jpg",
+   "mr": "assets/textures/surfaces/concrete_solid_mr.jpg",
+   "clipped": 0.0071
+  },
+  "concrete_panel_solid": {
+   "kind": "masonry",
+   "source": "polyhaven",
+   "asset": "concrete_wall_004",
+   "size": 2.0,
+   "sizeMeasured": true,
+   "uvSize": 2.0,
+   "level": 0.5,
+   "albedo": "assets/textures/surfaces/concrete_panel_solid_albedo.jpg",
+   "normal": "assets/textures/surfaces/concrete_panel_solid_normal.jpg",
+   "mr": "assets/textures/surfaces/concrete_panel_solid_mr.jpg",
+   "clipped": 0.0
+  },
+  "siding_solid": {
+   "kind": "masonry",
+   "source": "ambientcg",
+   "asset": "WoodSiding009",
+   "size": 1.2,
+   "sizeMeasured": false,
+   "uvSize": 1.2,
+   "level": 0.5,
+   "albedo": "assets/textures/surfaces/siding_solid_albedo.jpg",
+   "normal": "assets/textures/surfaces/siding_solid_normal.jpg",
+   "mr": "assets/textures/surfaces/siding_solid_mr.jpg",
+   "clipped": 0.0001
+  },
+  "timber_solid": {
+   "kind": "masonry",
+   "source": "polyhaven",
+   "asset": "weathered_plank_siding",
+   "size": 1.57,
+   "sizeMeasured": true,
+   "uvSize": 1.57,
+   "level": 0.5,
+   "albedo": "assets/textures/surfaces/timber_solid_albedo.jpg",
+   "normal": "assets/textures/surfaces/timber_solid_normal.jpg",
+   "mr": "assets/textures/surfaces/timber_solid_mr.jpg",
+   "clipped": 0.0003
+  },
+  "corrugated_solid": {
+   "kind": "masonry",
+   "source": "polyhaven",
+   "asset": "corrugated_iron",
+   "size": 1.12,
+   "sizeMeasured": true,
+   "uvSize": 1.12,
+   "level": 0.5,
+   "albedo": "assets/textures/surfaces/corrugated_solid_albedo.jpg",
+   "normal": "assets/textures/surfaces/corrugated_solid_normal.jpg",
+   "mr": "assets/textures/surfaces/corrugated_solid_mr.jpg",
+   "clipped": 0.0
+  },
+  "tile_canal_close": {
+   "kind": "roof",
+   "source": "polyhaven",
+   "asset": "clay_roof_tiles_02",
+   "size": 2.5,
+   "sizeMeasured": true,
+   "uvSize": 2.5,
+   "level": 0.3545,
+   "albedo": "assets/textures/surfaces/tile_canal_close_albedo.jpg",
+   "normal": "assets/textures/surfaces/tile_canal_close_normal.jpg",
+   "mr": "assets/textures/surfaces/tile_canal_close_mr.jpg",
+   "clipped": 0.0092,
+   "height": "assets/textures/surfaces/tile_canal_close_height.jpg",
+   "depth": 0.045
+  },
+  "tile_flat_close": {
+   "kind": "roof",
+   "source": "polyhaven",
+   "asset": "roof_09",
+   "size": 4.0,
+   "sizeMeasured": true,
+   "uvSize": 4.0,
+   "level": 0.3571,
+   "albedo": "assets/textures/surfaces/tile_flat_close_albedo.jpg",
+   "normal": "assets/textures/surfaces/tile_flat_close_normal.jpg",
+   "mr": "assets/textures/surfaces/tile_flat_close_mr.jpg",
+   "clipped": 0.0097,
+   "height": "assets/textures/surfaces/tile_flat_close_height.jpg",
+   "depth": 0.035
+  },
+  "slate_close": {
+   "kind": "roof",
+   "source": "polyhaven",
+   "asset": "roof_slates_03",
+   "size": 3.0,
+   "sizeMeasured": true,
+   "uvSize": 3.0,
+   "level": 0.5,
+   "albedo": "assets/textures/surfaces/slate_close_albedo.jpg",
+   "normal": "assets/textures/surfaces/slate_close_normal.jpg",
+   "mr": "assets/textures/surfaces/slate_close_mr.jpg",
+   "clipped": 0.0088,
+   "height": "assets/textures/surfaces/slate_close_height.jpg",
+   "depth": 0.012
   }
  }
 }

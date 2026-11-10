@@ -84,6 +84,12 @@ std::string roofFamily(const std::string& swatchName);
 Material surfaceMaterial(const std::string& name, std::array<double, 3> color, double roughness,
                          const std::optional<std::string>& family, bool doubleSided = false);
 
+// The same photographed wall without a baked window, in physical metres.
+// Used for modelled openings, party walls, gables and parapets.
+Material solidWallMaterial(const Swatch& swatch, bool doubleSided = false);
+// Fine roof scans and overlap relief, referenced exclusively by building Near.
+Material closeRoofMaterial(const Swatch& swatch, bool doubleSided = false);
+
 // ── the data files ──────────────────────────────────────────────────────────
 struct PropKind {
     std::string name;

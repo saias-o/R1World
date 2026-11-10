@@ -3,6 +3,7 @@
 #include "travel_state.hpp"
 #include "remains_store.hpp"
 #include "player_profile.hpp"
+#include "dog_rules.hpp"
 // Game-side integration with Saida's public C++ API.
 #ifndef NOMINMAX
 #define NOMINMAX
@@ -423,6 +424,7 @@ class World::Impl : public Rml::EventListener {
         std::vector<std::pair<std::string,const saida::AnimationClip*>> clips;
         bool ready=false,failed=false,bird=false;
         std::string refusal;
+        std::shared_ptr<const r1::DogContacts> dogContacts;
     };
     std::map<std::string,AnimalKind> animalKinds;
     std::set<std::string> animalRefusalsSaid;
@@ -517,6 +519,41 @@ class World::Impl : public Rml::EventListener {
     bool faunaShotWanted() const;
     void faunaShot(double dt);
     void syncBeasts(Loaded& tile,const glm::dvec3& eye,double dt);
+    size_t walkingDogs=0;
+    struct DogReach {
+        std::string tile;
+        size_t slot=0;
+        uint64_t identity=0;
+        bool companion=false;
+    };
+    struct Petting {
+        DogReach dog;
+        double age=0;
+        std::array<glm::dvec3,2> plantedFeet{}; // ECEF, independent of origin rebases
+        bool active=false;
+    } petting;
+    void readDogs(Loaded& tile);
+    bool dogOwnerWaiting(const Loaded& tile,size_t slot) const;
+    void updateDogs(float delta);
+    bool dogStepClear(const Loaded& tile,glm::vec3 from,glm::vec3 to,const WalkingDog& dog) const;
+    void showWalkingDog(Loaded& tile,WalkingDog& dog,const glm::dvec3& eye,double dt);
+    bool prepareDogAnimation(Beast& beast);
+    void animateDog(Loaded& tile,Beast& beast,float speed,float turn,const glm::dvec3& eye,float dt);
+    Beast* dogBeast(const DogReach& reach);
+    glm::vec3 dogHead(const Beast& beast) const;
+    bool nearestDog(DogReach& reach,double& distance);
+    bool petDog();
+    void interactOnFoot();
+    void stopPetting();
+    void updatePetting(double dt);
+    bool posePetting();
+    bool pettingDog(const Loaded& tile,size_t slot,bool companion) const;
+    // Native smoke uses normal population, the F action and the production IK.
+    int dogSmokePhase=0;
+    double dogSmokeAge=0;
+    glm::dvec3 dogSmokeStart{0};
+    DogReach dogSmokeTarget;
+    void runDogSmoke(double dt);
     // The smoke builds every kind the mounted tiles' residents use, both levels,
     // and says how many live; a model that cannot be drawn fails it by name.
     void checkFaunaSmoke();
@@ -597,7 +634,7 @@ class World::Impl : public Rml::EventListener {
     saida::GazeModifier* playerBikeLean=nullptr;
     saida::GazeModifier* playerBikeLook=nullptr;
     r1::RocketboxRidingAim* playerBikeAim=nullptr;
-    r1::RocketboxRidingHands* playerBikeHands=nullptr;
+    r1::RocketboxGrip* playerBikeHands=nullptr;
     saida::Node* pistol=nullptr; saida::Transform pistolGrip,launcherSupportGrip;
     float playerReach=.55f;  // shoulder to wrist, the rig's metres
     bool aiming=false,wasFire=false,wasReloadKey=false; double aimBlend=0;

@@ -19,7 +19,7 @@ wait_batch() {
   ACTIVE=0
   [ "$failed" = 0 ]
 }
-for f in minimap.cpp gen/*.cpp third_party/clipper2/src/*.cpp tools/r1cook.cpp tools/r1relief.cpp tests/*.cpp; do
+for f in minimap.cpp gen/*.cpp third_party/clipper2/src/*.cpp tools/r1cook.cpp tools/r1relief.cpp tools/r1building.cpp tests/*.cpp; do
   if [ "$f" = minimap.cpp ]; then o=$OUT/obj/minimap.o
   else o=$OUT/obj/$(basename $(dirname $f))_$(basename $f .cpp).o; fi
   if [ ! -f $o ] || [ $f -nt $o ] || [ -n "$(find gen tests . -maxdepth 1 -name '*.hpp' -newer $o)" ]; then
@@ -33,4 +33,6 @@ wait_batch || exit 1
 LIB=$(ls $OUT/obj/gen_*.o $OUT/obj/src_*.o $OUT/obj/minimap.o)
 g++ $LIB $OUT/obj/tools_r1cook.o -o $OUT/r1cook.exe -lwinhttp -static-libgcc -static-libstdc++
 g++ $LIB $OUT/obj/tools_r1relief.o -o $OUT/r1relief.exe -lwinhttp -static-libgcc -static-libstdc++
+
+g++ $LIB $OUT/obj/tools_r1building.o -o $OUT/r1building.exe -lwinhttp -static-libgcc -static-libstdc++
 g++ $LIB $OUT/obj/tests_*.o -o $OUT/r1test.exe -lwinhttp -static-libgcc -static-libstdc++

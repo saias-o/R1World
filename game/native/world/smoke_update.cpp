@@ -3,8 +3,18 @@
 namespace r1::world {
 
 void World::Impl::updateSmoke(float delta, double dt) {
+    if(smoke&&toasterMode)for(const auto* tiles:{&loaded,&incoming})for(const auto& [key,t]:*tiles)
+        for(const auto& b:t.buildings) {
+            const auto& near=b.levels[0];
+            if(b.lod->finestLevel()<1||b.lod->levelReady(0)||near.started||near.nextPart||
+               !near.meshes.empty()||!near.root->children().empty()) {
+                saida::Log::error("[World E2E] FAIL Toaster building LOD0 resident or requested: ",key);
+                testFailed=true;engine.sceneTree().quit();return;
+            }
+        }
     if(smoke&&onlineSmoke){if(smokeStarted)runOnlineSmoke(dt);return;}
     if(smoke&&std::getenv("R1WORLD_PHOTO_SMOKE"))return;
+    if(smoke&&std::getenv("R1WORLD_DOG_SMOKE"))return; // checked after animation/physics
     if(smoke&&std::getenv("R1WORLD_TEST_VEHICLE_ESCAPE")&&smokeWalk>2){runVehicleEscapeSmoke(delta);return;}
     if(rocketSmoke){runRocketSmoke(delta);return;}
     if(policeSmoke){runPoliceSmoke(delta);return;}

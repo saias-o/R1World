@@ -434,6 +434,35 @@ references as well.
 
 ### Three building levels
 
+Building finishes use `building:material`, `building:colour`/`color`,
+`roof:material` and `roof:colour`/`color` before regional defaults
+(`gen/building_appearance.*`, generator v64). Supported material observations
+select a reference finish; the material tag does not measure its albedo.
+Hexadecimal colours are interpreted as sRGB appearances and converted to linear
+albedo estimates; common named colours use a restrained reference palette.
+Unknown or multicolour values retain the fallback and their unsupported raw
+value in `buildings.appearances`. The manifest records material and colour
+provenance independently. Uncoloured buildings use five deterministic tonal
+variants within ±5%, without changing height/roof draws or texture identities.
+CPU preparation merges a tile's building collision triangles independently of
+these material buckets, so observed colours and variants do not add Jolt bodies.
+Indices are offset per source mesh; the physical shell and its openings remain
+the original generator geometry.
+
+Near separates physical-scale masonry from the window sheets: modelled
+openings, party walls, gables and parapets no longer receive painted windows.
+Twelve `_solid` families reuse the same pinned CC0 scans (512² albedo, normal
+and metallic/roughness maps). Glazing reuses the existing photographed Poly
+Haven window modules, cropped by `windowRect` UVs from their height maps,
+including source frame detail, normals, roughness and parallax. No new window
+textures are allocated. Up to 96 windows below 12 m receive projecting sills;
+the untextured fallback also models joinery. Static vertex colours vary window
+appearance without a shader feature. Inferred opening heights fit the actual
+storey clearance, without changing the building's measured dimensions or portal.
+Explicit glass facades and airport terminals retain continuous smooth glazing
+rather than acquiring residential window openings. Reflections remain those of
+the HDR sky; this adds neither local reflections nor transparent sorted glass.
+
 Each closed building has three deterministic representations. **Near** adds
 window reveals and glazing, roof thickness, trim and regional roof details;
 its doors match the generated interiors. **Mid** keeps the surveyed footprint
@@ -441,6 +470,47 @@ and a simplified roof, with closed façades and no interior openings or added
 detail. **Far** is a closed oriented box with at most **12 triangles per
 building**, regional wall and roof colours, no texture maps and no cast shadows.
 Open structures such as bus shelters and canopies keep their existing geometry.
+
+Near slate and clay-tile roofs reference separate close scans: 1024² colour
+and normal, 512² roughness and height. Photographed chips and deposits remain;
+seamless runoff staining and localized biological deposits are baked offline,
+including their roughness and millimetric relief. Normal-integrated relief
+uses 12/35/45 mm depth for slate/tiles/canal tiles and the existing pixel-footprint
+POM fade. The three close families require at most 40 MiB with mips under
+conservative RGBA8 accounting when all are resident. Mid retains its original
+512² maps and no roof POM; Far stays untextured. Roof rows run down the slope.
+Near house ridge caps fit within the planned peak and add at most 262 triangles
+per roof wing. No individual field tiles are modelled.
+
+Small homes classified by a residential regional style can also receive
+explicitly **inferred** enrichment (`buildings.ruralDetails`, source
+`inferred:regional-enrichment`): a masonry chimney on 55% of eligible pitched
+FR/US/RU homes, climbing foliage on 22% of eligible FR/US/RU/JP homes outside
+arid climates. Shape, clearance, exposed walls and commercial use can reject
+the proposed feature. Both use an independent deterministic seed. The chimney
+adds 36 triangles, stays within the planned total height and uses scanned
+masonry; foliage reuses the installed CC0 `shrub_01` photographed atlas, with
+at most 96 small alpha-tested cards (192 triangles), offset and tilted from the
+wall. Window and doorway clearances are preserved; party walls are excluded.
+This represents generic climbing foliage, without claiming an observed ivy
+species. It does not reconstruct a particular photographed house. These parts
+exist only in Near, without additional physics or Mid/Far geometry. Their close
+textures and foliage material are therefore never requested by Toaster's
+building upload path. Lucarnes and house-specific shutters remain future work.
+
+Near small homes and anonymous low-rise buildings also receive independently
+seeded facade weathering: localized runoff below selected sill corners,
+ground-level damp/algal staining, and soiling of reveals and projecting sills.
+Commercial and curtain-wall buildings, buildings over three storeys and
+footprints over 300 m² are excluded. Arid climates greatly reduce ground damp.
+The effect modulates scanned masonry through the existing RGB vertex slot,
+with at most 512 extra triangles/building and 128/facade to localize gradients.
+It adds no material, draw call, shader feature or texture allocation. It stays
+out of collision, reduced Near, Mid and Far. `buildings.appearances[].weathering`
+records the inferred exposure and actual added triangles. Climbing foliage
+uses up to 256 placement attempts for 96 accepted clusters, with wider growth
+at the base and up to 29 cm of separation from the wall; opening exclusions
+still apply. Generator version 66 invalidates prior generated tile keys.
 
 Saida selects levels by projected screen coverage (Near 0.08, Mid 0.008),
 with a 0.3-second dither fade. Near is eligible within 75 m of the building
@@ -450,6 +520,23 @@ Mid meshes are released after their fade. The tile streamer and closer-level
 admission share the arena budget. Physics uses the original building shell
 on the CPU, so a distant box cannot change walls, doorways or collision shapes.
 Interiors load only when their building's Near is ready.
+
+Toaster forbids building LOD0, including its outgoing fade: only Mid/Far may
+be requested or uploaded. Switching from Standard immediately detaches Near
+meshes from loaded and incoming tiles and cancels their pending uploads via
+resource trimming; GPU destruction follows the engine's in-flight fences.
+New tiles follow the same restriction. Near-dependent interiors cannot start
+loading in this mode. Returning to Standard restores ordinary Near streaming.
+The shared CPU cook/prepared cache remains independent of the drawing preset.
+`World/BuildingLod0Uploads` records actual upload requests per frame;
+`World/BuildingToaster` identifies frames running this policy. Smoke runs reject
+any Near mesh retained in a Toaster building, even when hidden.
+
+Optional Near/Mid uploads check the entire level against actual geometry use,
+pending uploads and the actor reserve before starting. If shared assets consume
+the remaining room during a partial upload, it is cancelled and the ready
+coarser level remains visible. A refused optional level does not hold a capture
+in Pending forever; capture diagnostics name outstanding building LODs.
 
 The permanent density policy still uses **120,000 vertices per tile**, counted
 on the original geometry. A degraded tile uses the original envelope for Near,
@@ -1660,7 +1747,7 @@ and 4 Hz, held in between (`Animator::setPoseRate(hz, PoseRateMode::Hold)`).
 
 ## Animals
 
-The catalogue places 67 ecological profiles: 55 land-animal profiles and 12
+The catalogue places 68 ecological profiles: 56 land-animal profiles and 12
 bird profiles (14 bird models/variants), from `assets/animals/fauna.json`.
 Bats, fish and sea animals are not placed yet. Each species names its
 range as countries narrowed by boxes (wolves in the French Alps and the
@@ -1670,7 +1757,7 @@ group size, its hours (diurnal, nocturnal, crepuscular, cathemeral, pastoral),
 its months (the temperate calendar flipped south of the equator, ignored in
 the tropics), how it takes rain, and its home range.
 
-- **Where** (`native/gen/fauna.cpp`, generator v60): each tile samples its
+- **Where** (`native/gen/fauna.cpp`, generator v67): each tile samples its
   ground on an 8 m grid -- forest, scrub, meadow, park, farmland, farmyard,
   orchard, wetland, beach, desert, savanna, rock, ice, urban, bare, open --
   from the ground class the terrain is drawn with, its photographed family and
@@ -1711,6 +1798,68 @@ the tropics), how it takes rain, and its home range.
   The engine now draws a skinned mesh in its root bones' parent frame, as
   glTF requires (`GLTFLoader::skinnedPrimitiveFrame`): an armature scaled to
   size no longer doubles the animal.
+
+### Dogs
+
+`world/dogs.cpp` assigns companions deterministically to 18% of eligible urban
+crowd slots (at least six inferred walkers per tile), with at most three
+assignments per tile and six live companions per neighbourhood. A companion
+appears with its owner's out-of-view publication gate, using the existing
+wolfhound, shared meshes, rig, authored walk and both LODs. Six slots are
+reserved inside the 64-animal budget; other wildlife can use 58. No dog-specific
+simulation is retained outside streamed tiles.
+
+The engine wildlife `Companion` pursues a point to the owner's left, with
+actual owner velocity, bounded acceleration/braking/turn rate and slower
+tight turns. The host checks habitat coverage and a physics ray along each
+step; surveyed pedestrian bridges can cross the ecological water mask.
+The crowd waits with gap hysteresis when the companion lags or is petted; danger
+retains priority. A frightened/fallen owner releases the lead and the dog
+stays approachable rather than fleeing. `world/dog_lead.hpp` draws a collar
+and sixteen lead segments over one shared mesh. A damped Verlet chain with
+pinned endpoints, distance constraints and a local ground floor responds to
+motion; pose signals anchor it to the animated neck and IK-controlled palm.
+The collar plane follows the neck. This is a bounded visual rope, not a
+collision simulation against every object in the street.
+
+`world/dog_behavior.hpp` gives each resident seeded pace, curiosity and
+sociability. Travel alternates with short sniff pauses, a non-repeating
+greeting when a player approaches, rest when the owner remains still, and
+affection during/after petting. The owner waits for the dog during pauses.
+Street dogs retain the ecology's identity/population/lifetime ownership;
+the same pursuit smooths their motion and identity-checked holds pause them.
+
+`dog_animation.hpp` uses persistent idle/gait playheads and continuous playback
+speed from measured stride speed: a pace change no longer restarts the stride.
+Original clips, meshes, skin weights and both LOD rigs remain shared. The
+wolfhound uses its authored walk and seated idle; the mastiff uses its available
+run clip and standing idle, so it still lacks a distinct authored slow walk.
+Sit blends finish rising before translation resumes. `dog_pose.hpp` layers
+distributed neck/head gaze, sniff lowering, respiration, restrained turn bend,
+ears and delayed tail wag over those clips. Within 18 m, four existing two-bone
+IK solvers retain stance anchors using per-model contact intervals sampled
+from the original gait and terrain under each paw; swing feet remain authored.
+Farther poses interpolate at 30/15/8 Hz beyond 25/60/100 m. Procedural solvers
+stop when ragdoll takes ownership. Sniff and sit/get-up transitions remain
+procedural blends, not newly authored animation assets.
+
+The `domestic_dog` ecological profile places sparse single street residents,
+using mastiff coats and wolfhound. The effective density is three per km² of
+optimal habitat before local built-share weighting; the settlement factor
+reaches full weight at 65% built cover within 64 m. It is an explicit gameplay
+inference, not an observation of stray populations. All dogs have zero flight
+distance and `FleeStyle::None`.
+
+`dog_interaction.cpp` resolves the same F action as vehicles. The nearest
+accessible target wins; dogs need a head within 0.75 m, facing and physics
+line of sight, on foot and grounded. Petting equips empty hands, holds the
+resident by slot plus identity, pauses a leashed owner, and strokes the head
+with right-arm IK for 2.4 s. Movement, jumping, weapons, menus, photography,
+travel changes and lost/recycled/evicted targets cancel safely. Pose offsets
+are restored on completion/cancellation. The crouch solves the lean against
+the rig's measured arm reach; leg IK retains both planted foot positions in
+ECEF through rebases and keeps the soles level. Companion dogs also enter the
+ordinary photo-species and persistent animal-remains paths.
 
 ### Birds
 

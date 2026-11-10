@@ -239,7 +239,7 @@ CookedTile cookTile(const Observations& in) {
         surroundings.reserve(residentialWays.size());
         for(const auto& w:residentialWays)surroundings.push_back(&w);
         return buildBuildings(buildings, ground, profile, {0.0, 0.0}, kWorldDetailRadius,
-                              kWorldRoofThickness, wallMaterial, roofMaterial, lod,surroundings);
+                              kWorldRoofThickness, wallMaterial, roofMaterial, lod,surroundings,solidWallMaterial,closeRoofMaterial);
     };
     BuildingLod buildingLod = BuildingLod::Full;
     BuildingOutput built = buildAtLod(buildingLod);

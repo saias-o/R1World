@@ -27,11 +27,11 @@ moss and needles in the taiga and dark humus in the rainforest. Above the
 snowline the ground is snow, and just below it frost, at every latitude: the
 snowline falls from 5 500 m in the tropics to sea level near 72°.
 
-**Walls are baked sheets.** A wall's UVs span one bay and one storey, so each
-wall family is baked into a sheet: its material tiled a whole number of times
-across a nominal bay, with the window opening of the old generic sheet on top.
-A sheet is therefore a facade and never a plain material: a monument, whose
-UVs are metres, takes a windowless masonry family (`ashlar`, `brick_bond`...).
+**Walls have two representations.** A facade sheet spans one bay and one
+storey, with a scanned window module. Modelled Near openings use the same
+window cropped by `windowRect`, and windowless `_solid` scans in physical
+metres around it. A sheet is never a plain masonry material: a monument,
+whose UVs are metres, takes `ashlar`, `brick_bond` or another windowless scan.
 
 `python -m r1.surfaces` downloads (pinned), normalises and bakes everything
 into `assets/textures/surfaces/` and `assets/textures/facades/`, and writes
@@ -153,6 +153,13 @@ _SOURCES_SPEC = {
 }
 
 KINDS = {name: spec[0] for name, spec in _SOURCES_SPEC.items()}
+# Same pinned scans at their physical size; no windows on modelled masonry.
+for _name, _spec in list(_SOURCES_SPEC.items()):
+    if _spec[0] == "wall":
+        _SOURCES_SPEC[_name + "_solid"] = ("masonry", *_spec[1:])
+        KINDS[_name + "_solid"] = "masonry"
+_SOURCES_SPEC["corrugated_solid"] = ("masonry", *_SOURCES_SPEC["corrugated"][1:])
+KINDS["corrugated_solid"] = "masonry"
 
 # The window each wall family is drawn with (`r1.windows.MODULES`): the tall
 # window with its surround in plaster, stone and brick; the bare opening in
@@ -268,12 +275,16 @@ DETAIL_PIXELS = 1024
 PIXELS = 512
 
 
-def _images(maps: dict[str, bytes], albedo_pixels: int):
+def _images(maps: dict[str, bytes], albedo_pixels: int, normal_pixels: int = PIXELS, crop_top: int = 0):
     import numpy as np
     from PIL import Image
-    load = lambda data, mode, n: Image.open(io.BytesIO(data)).convert(mode).resize((n, n), Image.LANCZOS)
+    def load(data, mode, n):
+        im = Image.open(io.BytesIO(data)).convert(mode)
+        if crop_top:
+            im = im.crop((0, crop_top, im.width, im.height))
+        return im.resize((n, n), Image.LANCZOS)
     albedo = np.asarray(load(maps["albedo"], "RGB", albedo_pixels), dtype=np.float64) / 255.0
-    normal = np.asarray(load(maps["normal"], "RGB", PIXELS), dtype=np.uint8)
+    normal = np.asarray(load(maps["normal"], "RGB", normal_pixels), dtype=np.uint8)
     rough = np.asarray(load(maps["rough"], "L", PIXELS), dtype=np.uint8)
     return albedo, normal, rough
 
@@ -343,7 +354,7 @@ ROOM_ALBEDO = 0.03     # a room seen through a window by day: little comes back 
 RELIEF_HIGHPASS = 1.0 / 16.0  # cycles per pixel below which relief fades
 
 
-def _relief(normal):
+def _relief(normal, highpass: float = RELIEF_HIGHPASS):
     """Height, zero mean and unit peak, whose gradient is the normal map's:
     the least-squares integral (Frankot and Chellappa), exact on a texture
     that tiles, as every scan here does."""
@@ -360,7 +371,7 @@ def _relief(normal):
     spectrum = (-1j * wx * np.fft.fft2(p) - 1j * wy * np.fft.fft2(q)) / denom
     # A scan's slow undulation is the photograph's lighting as much as its
     # relief, and it would drown the joints: long wavelengths fade out.
-    cutoff = 2.0 * np.pi * RELIEF_HIGHPASS
+    cutoff = 2.0 * np.pi * highpass
     spectrum *= 1.0 - np.exp(-denom / (cutoff * cutoff))
     h = np.real(np.fft.ifft2(spectrum))
     h -= h.mean()
@@ -370,6 +381,17 @@ def _relief(normal):
 def _save_height(path: Path, height) -> str:
     import numpy as np
     return _save(path, (np.clip(height, 0.0, 1.0) * 255 + 0.5).astype(np.uint8), "L")
+
+
+def window_rect(height) -> list[float]:
+    """UV bounds of the scanned module, excluding the surrounding masonry."""
+    import numpy as np
+    rows, cols = height.shape
+    y, x = np.where(np.abs(height - WALL_FACE) > .12)
+    if not len(x):
+        raise ValueError("facade height map contains no window module")
+    return [float(x.min()) / cols, float(y.min()) / rows,
+            float(x.max() + 1) / cols, float(y.max() + 1) / rows]
 
 
 def _bake_tile(name: str, albedo, normal, rough, level: float) -> dict:
@@ -385,6 +407,49 @@ def _bake_tile(name: str, albedo, normal, rough, level: float) -> dict:
         **({"height": _save_height(SURFACE_ROOT / f"{name}_height.jpg", 0.5 + 0.5 * _relief(normal)),
             "depth": RELIEF_STREETS[name]} if name in RELIEF_STREETS else {}),
     }
+
+
+# Close roofs keep the source scan's chipped edges, deposits and tile curvature.
+# Separate assets are referenced ONLY by building Near; Mid/Toaster retain the
+# original 512 maps. Three families cost at most 40 MiB including mip chains
+# (conservative RGBA8 accounting), only when all three are resident.
+ROOF_CLOSE_DEPTH = {"slate": .012, "tile_flat": .035, "tile_canal": .045}
+
+
+def _bake_roof_close(name: str, maps: dict[str, bytes]) -> dict:
+    import numpy as np
+    from PIL import Image
+    albedo, normal, rough = _images(maps, DETAIL_PIXELS, DETAIL_PIXELS, 24 if name == "slate" else 0)
+    # Seamless runoff and localized biological deposits. The scan retains its
+    # chips/joints; the deposits alter colour, roughness and millimetric relief.
+    y, x = np.mgrid[:DETAIL_PIXELS, :DETAIL_PIXELS] / DETAIL_PIXELS
+    stain = np.clip((np.sin(2*np.pi*(3*x + .12*np.sin(2*np.pi*y)))
+                     + .45*np.cos(2*np.pi*(7*x-2*y)) - .45) / 1.45, 0, 1)
+    stain *= .65 + .35*np.cos(2*np.pi*y)**2
+    field=(.48*np.sin(2*np.pi*(2*x+y+.15*np.sin(2*np.pi*y)))
+           + .29*np.cos(2*np.pi*(5*x-3*y))+.16*np.sin(2*np.pi*(11*x+7*y))
+           + .07*np.cos(2*np.pi*(29*x-17*y)))
+    moss=np.clip((field-.28)/.58,0,1)
+    source_relief=_relief(normal, 1/128)
+    moss *= np.clip(.65-.35*source_relief, .15, 1)
+    linear=_to_linear(albedo)*(1-.42*stain)[...,None]
+    deposit=np.array([.045,.065,.018])
+    coverage=(.66*moss)[...,None]
+    albedo=_to_srgb(linear*(1-coverage)+deposit*coverage)
+    rough_stain = np.asarray(Image.fromarray(stain.astype(np.float32)).resize(
+        (MAP_PIXELS, MAP_PIXELS), Image.Resampling.LANCZOS))
+    rough_moss=np.asarray(Image.fromarray(moss.astype(np.float32)).resize(
+        (MAP_PIXELS, MAP_PIXELS), Image.Resampling.LANCZOS))
+    rough = np.clip(rough.astype(np.float64) + 24*rough_stain + 35*rough_moss, 0, 255).astype(np.uint8)
+    baked = _bake_tile(name + "_close", albedo, normal, rough, LEVEL)
+    # A roof tile's full curvature is broader than brick/stone micro-relief.
+    # Integrate before reducing to 512: overlap and small chips survive.
+    height = np.clip(.5 + .5*source_relief + .06*moss, 0, 1)
+    height = np.asarray(Image.fromarray(height.astype(np.float32)).resize(
+        (MAP_PIXELS, MAP_PIXELS), Image.Resampling.LANCZOS))
+    baked.update(height=_save_height(SURFACE_ROOT / f"{name}_close_height.jpg", height),
+                 depth=ROOF_CLOSE_DEPTH[name])
+    return baked
 
 
 def _bake_facade(name: str, albedo, normal, rough, size_m: float) -> dict:
@@ -449,6 +514,7 @@ def _bake_facade(name: str, albedo, normal, rough, size_m: float) -> dict:
                                           .resize((MAP_PIXELS, MAP_PIXELS), Image.LANCZOS))),
         "depth": WALL_DEPTH,
         "window": windows.MODULES[WINDOW_OF[name]],
+        "windowRect": window_rect(height),
         "clipped": round(clipped, 4),
         "repeats": [across, up],
     }
@@ -462,8 +528,13 @@ def build(names: list[str] | None = None) -> dict:
         _kind, origin, asset, size_m = spec[:4]
         measured = spec[4] if len(spec) > 4 else True
         kind = KINDS[name]
-        albedo, normal, rough = _images(_download(name, spec),
-                                        DETAIL_PIXELS if kind in ("ground", "street") else PIXELS)
+        maps = _download(name, spec)
+        # This scan includes a bright flashing strip at its upper edge, not
+        # field slates. Repeating it drew a white horizontal bar every 3 m.
+        # Crop the same 24 source pixels from ALL maps, including close maps.
+        albedo, normal, rough = _images(maps,
+            DETAIL_PIXELS if kind in ("ground", "street") else PIXELS,
+            crop_top=24 if name == "slate" else 0)
         if kind == "wall":
             baked = _bake_facade(name, albedo, normal, rough, size_m)
             uv_size = 1.0  # wall UVs are already bays and storeys
@@ -473,6 +544,12 @@ def build(names: list[str] | None = None) -> dict:
         families[name] = {"kind": kind, "source": origin, "asset": asset,
                           "size": size_m, "sizeMeasured": measured,
                           "uvSize": uv_size, **baked}
+        if name in ROOF_CLOSE_DEPTH:
+            close = name + "_close"
+            families[name]["nearFamily"] = close
+            families[close] = {"kind": kind, "source": origin, "asset": asset,
+                               "size": size_m, "sizeMeasured": measured, "uvSize": uv_size,
+                               **_bake_roof_close(name, maps)}
         print(f"{name:18s} {kind:6s} {asset:28s} {size_m:6.2f} m  "
               f"level {baked['level']:.3f}  clipped {baked['clipped']:.3f}")
     # The sea ice's two surfaces are made from the snow just baked.
@@ -487,7 +564,18 @@ def main() -> int:
     import argparse
     parser = argparse.ArgumentParser(description="Build pinned, albedo-normalised surface textures.")
     parser.add_argument("families", nargs="*", metavar="FAMILY")
+    parser.add_argument("--window-metadata", action="store_true",
+                        help="Update scanned-window bounds from installed height maps, without rebaking textures")
     args = parser.parse_args()
+    if args.window_metadata:
+        import numpy as np
+        from PIL import Image
+        table = json.loads(TABLE_PATH.read_text(encoding="utf-8"))
+        for entry in table["families"].values():
+            if "window" in entry:
+                entry["windowRect"] = window_rect(np.asarray(Image.open(GAME_ROOT / entry["height"])) / 255.)
+        TABLE_PATH.write_text(json.dumps(table, indent=1) + "\n", encoding="utf-8")
+        return 0
     unknown = set(args.families) - _SOURCES_SPEC.keys()
     if unknown:
         parser.error("unknown surface families: " + ", ".join(sorted(unknown)))

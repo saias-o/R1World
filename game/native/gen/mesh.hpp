@@ -20,7 +20,7 @@ struct UV { double u = 0, v = 0; };
 // How a triangle given no UVs gets them: none, the ground's (x, -z) metres,
 // metres across and up its own plane (Slope), or a facade sheet's bays and
 // storeys across and up it (Facade, `facadeRepeat` metres a repeat).
-enum class UvMode { None, Planar, Slope, Facade };
+enum class UvMode { None, Planar, Slope, Facade, Roof };
 
 struct Mesh {
     std::vector<P3> positions, normals;
@@ -98,11 +98,12 @@ struct Material {
     // How much of the sky the material reflects (saida::MaterialDesc::
     // environmentReflection): 1 on facade sheets, whose glazing shows it.
     double environmentReflection = 0.0;
+    double alphaCutoff = 0.0;
 
     bool operator==(const Material& other) const {
         return name == other.name && color == other.color &&
                roughness == other.roughness && metallic == other.metallic &&
-               doubleSided == other.doubleSided &&
+               doubleSided == other.doubleSided && alphaCutoff == other.alphaCutoff &&
                baseColorTexture == other.baseColorTexture &&
                normalTexture == other.normalTexture &&
                metallicRoughnessTexture == other.metallicRoughnessTexture &&

@@ -48,7 +48,7 @@ int main(int argc,char** argv) {
             arm->setTipRotation(palms[h].rotation);arm->reach(contacts[h]-palms[h].rotation*palms[h].position);arm->setWeightNow(1);
             arm->setPole({contacts[h].x*1.7f,contacts[h].y-.15f,contacts[h].z-.25f});
         }
-        animator->addModifier<r1::RocketboxRidingHands>(rig)->hold(true);
+        animator->addModifier<r1::RocketboxGrip>(rig)->hold(true);
         saida::Transform pistol;r1::pistolGrip(rig,pistol);
         for(int tick=0;tick<180;++tick) {
             animator->onUpdate(1.f/60);

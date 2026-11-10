@@ -12,6 +12,7 @@ saida::Material* World::Impl::material(const r1::Material& m) {
     saida::MaterialDesc d;
     d.baseColor=glm::vec4(m.color[0],m.color[1],m.color[2],m.color[3]);
     d.metallic=float(m.metallic);d.roughness=float(m.roughness);d.doubleSided=m.doubleSided;
+    d.alphaCutoff=float(m.alphaCutoff);
     d.variation={float(m.variation[0]),float(m.variation[1]),float(m.variation[2]),float(m.variation[3])};
     d.normalStrength=float(m.normalStrength);
     d.heightId=texture(m.heightTexture,false);d.parallaxDepth=float(m.parallaxDepth);
@@ -167,12 +168,14 @@ bool World::Impl::buildingsReady(const Loaded& t) {
 bool World::Impl::nearBuildingReady(const Loaded& t,size_t footprint) {
     if(footprint>=t.visualForFootprint.size()||t.visualForFootprint[footprint]<0)return false;
     const auto& b=t.buildings[size_t(t.visualForFootprint[footprint])];
-    return b.lod->activeLevel()==0&&b.levels[0].started&&
+    return b.lod->finestLevel()==0&&b.lod->levelReady(0)&&b.lod->activeLevel()==0&&b.levels[0].started&&
         std::all_of(b.levels[0].meshes.begin(),b.levels[0].meshes.end(),[](auto* mesh){return mesh->loaded();});
 }
 
 void World::Impl::updateBuildingLods() {
     SAIDA_PROFILE_SCOPE("World/BuildingLods");
+    SAIDA_PROFILE_COUNTER("World/BuildingLod0Uploads",0);
+    SAIDA_PROFILE_COUNTER("World/BuildingToaster",toasterMode?1:0);
     // An abandoned upload is protected by the resource cache until its
     // job finishes. Sweep once more then, so it cannot retain arena space.
     if(buildingTrimPending&&engine.resources().assetLoadsSettled()) {trim();buildingTrimPending=false;}
@@ -189,7 +192,7 @@ void World::Impl::updateBuildingLods() {
             const double dz=eye.z-std::clamp(eye.z,source.low.z,source.high.z);
             const double d=std::hypot(dx,dz);
             b.close=d<(b.close?kBuildingNearRelease:kBuildingNearLoad);
-            b.lod->setFinestLevel(playing&&!pending&&!menu&&t.node->isVisibleInHierarchy()?(b.close?0:1):2);
+            b.lod->setFinestLevel(playing&&!pending&&!menu&&t.node->isVisibleInHierarchy()?(b.close&&!toasterMode?0:1):2);
             candidates.push_back({&t,i,d});
             for(int level=0;level<3;++level) {
                 auto& state=b.levels[size_t(level)];const auto& parts=buildingParts(t,i,level);
@@ -200,7 +203,7 @@ void World::Impl::updateBuildingLods() {
                     failedUpload|=!mesh->loaded()&&!engine.resources().meshUpdatePending(mesh);
                     if(!mesh->loaded()) {pendingV+=parts[n].prepared->geometry.vertices.size();pendingI+=parts[n].prepared->geometry.indices.size();}
                 }
-                b.lod->setLevelReady(level,ready);
+                b.lod->setLevelReady(level,ready&&!(toasterMode&&level==0));
                 if(state.started&&state.nextPart==parts.size()&&!ready&&!state.failed&&
                    (failedUpload||engine.resources().assetLoadsSettled())) {
                     state.failed=true;
@@ -223,8 +226,10 @@ void World::Impl::updateBuildingLods() {
             ?std::max(b.lod->desiredLevel(),b.lod->finestLevel()):2;
         for(int level=0;level<2;++level) {
             auto& state=b.levels[size_t(level)];
-            if(!state.started||level==desired||level==b.lod->activeLevel()||level==b.lod->fadingLevel())continue;
+            const bool forbidden=toasterMode&&level==0;
+            if(!state.started||(!forbidden&&(level==desired||level==b.lod->activeLevel()||level==b.lod->fadingLevel())))continue;
             b.lod->setLevelReady(level,false);
+            if(forbidden)state.root->setVisible(false); // no outgoing LOD0 fade in Toaster
             for(const auto& part:buildingParts(t,c.index,level)) {
                 reservedV-=part.prepared->geometry.vertices.size();reservedI-=part.prepared->geometry.indices.size();
             }
@@ -239,7 +244,7 @@ void World::Impl::updateBuildingLods() {
         const auto& t=*c.tile;const auto& b=t.buildings[c.index];
         int level=playing&&!pending&&!menu&&t.node->isVisibleInHierarchy()&&b.levels[2].started&&b.levels[2].nextPart==buildingParts(t,c.index,2).size()
             ?std::max(b.lod->desiredLevel(),b.lod->finestLevel()):2;
-        level=std::clamp(level,0,2);
+        level=std::clamp(level,toasterMode?1:0,2);
         const auto& state=b.levels[size_t(level)];
         return state.failed||(state.started&&state.nextPart>=buildingParts(t,c.index,level).size());
     }),candidates.end());
@@ -251,14 +256,17 @@ void World::Impl::updateBuildingLods() {
         // renderer has not selected a view yet.
         int level=playing&&!pending&&!menu&&t.node->isVisibleInHierarchy()&&b.levels[2].started&&b.levels[2].nextPart==buildingParts(t,c.index,2).size()
             ?std::max(b.lod->desiredLevel(),b.lod->finestLevel()):2;
-        level=std::clamp(level,0,2);
+        level=std::clamp(level,toasterMode?1:0,2);
         auto& state=b.levels[size_t(level)];const auto& parts=buildingParts(t,c.index,level);
         if(state.failed)continue;
         if(!state.started) {
             size_t v=0,idx=0;for(const auto& part:parts){v+=part.prepared->geometry.vertices.size();idx+=part.prepared->geometry.indices.size();}
-            if(level<2&&(reservedV+v>residentVertexBudget||reservedI+idx>residentIndexBudget)) {
+            const auto used=engine.resources().geometryUsage();const auto capacity=engine.resources().geometryCapacity();
+            if(level<2&&(reservedV+v>residentVertexBudget||reservedI+idx>residentIndexBudget||
+                used.vertices+pendingV+v+r1::police::kGeometryVertices>capacity.vertices||
+                used.indices+pendingI+idx+r1::police::kGeometryIndices>capacity.indices)) {
                 if(!state.refused)saida::Log::info("[World building LOD] ",t.served->cooked.buildings[c.index].id,
-                    " requested ",level==0?"Near":"Mid"," exceeds resident arena share; keeping ready fallback");
+                    " requested ",level==0?"Near":"Mid"," exceeds available geometry; keeping ready fallback");
                 state.refused=true;continue;
             }
             state.started=true;state.refused=false;
@@ -273,8 +281,27 @@ void World::Impl::updateBuildingLods() {
             // Queued building uploads count too; keep the ready LOD while
             // the required actor/streaming reserve is unavailable.
             if(level<2&&(used.vertices+pendingV+vertices+r1::police::kGeometryVertices>capacity.vertices||
-                         used.indices+pendingI+indices+r1::police::kGeometryIndices>capacity.indices))break;
+                         used.indices+pendingI+indices+r1::police::kGeometryIndices>capacity.indices)) {
+                // Shared assets may have arrived since this optional level
+                // started. Cancel its partial upload rather than leaving it
+                // Pending forever with the preceding level on screen.
+                b.lod->setLevelReady(level,false);
+                for(size_t n=0;n<state.meshes.size();++n)if(!state.meshes[n]->loaded()) {
+                    pendingV-=parts[n].prepared->geometry.vertices.size();
+                    pendingI-=parts[n].prepared->geometry.indices.size();
+                }
+                for(const auto& p:parts) {
+                    reservedV-=p.prepared->geometry.vertices.size();reservedI-=p.prepared->geometry.indices.size();
+                }
+                while(!state.root->children().empty())state.root->removeChild(state.root->children().front().get());
+                state.meshes.clear();state.nextPart=0;state.started=false;
+                if(!state.refused)saida::Log::info("[World building LOD] ",t.served->cooked.buildings[c.index].id,
+                    " optional upload yielded to shared assets; keeping ready fallback");
+                state.refused=true;trim();buildingTrimPending=!engine.resources().assetLoadsSettled();
+                break;
+            }
             ++state.nextPart;pendingV+=vertices;pendingI+=indices;
+            if(level==0)SAIDA_PROFILE_COUNTER_ADD("World/BuildingLod0Uploads",1);
             auto* mesh=engine.resources().getMesh(engine.resources().queueMemoryMesh(part.prepared));
             if(!mesh)throw std::runtime_error("Building visual mesh registration refused");
             auto node=std::make_unique<saida::MeshNode>(part.name,mesh,material(materials[part.material].material));

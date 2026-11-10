@@ -2,6 +2,7 @@
 
 namespace r1::world {
 void World::Impl::transitionTravel(TravelMode next,bool carryView) {
+    stopPetting();
     travel.transition(next,[&](TravelMode previous,TravelMode destination) {
         dismountPlayerFromBike();
         if(previous==TravelMode::Car&&destination!=TravelMode::Car&&car)

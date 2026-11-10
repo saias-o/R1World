@@ -48,6 +48,9 @@ set(world_runtime
     native/world/people.cpp
     native/world/beach.cpp
     native/world/fauna.cpp
+    native/world/dogs.cpp
+    native/world/dog_interaction.cpp
+    native/world/dog_smoke.cpp
     native/world/bird.cpp
     native/world/animal_remains.cpp
     native/world/remains_store.cpp
@@ -105,7 +108,7 @@ add_dependencies(R1World r1_menu_shaders)
 set_source_files_properties(${generator} ${clipper} PROPERTIES COMPILE_OPTIONS "-ffp-contract=off")
 
 # Integration checks consume the same SDK as the game, never copied flags.
-foreach(check vehicle_runtime motorcycle_pose vehicle_radio animal_physics bird_animation)
+foreach(check vehicle_runtime motorcycle_pose vehicle_radio animal_physics bird_animation dog_animation)
     add_executable(r1_${check}_test EXCLUDE_FROM_ALL "native/tests_engine/${check}_test.cpp")
     target_link_libraries(r1_${check}_test PRIVATE Saida::Engine)
     target_compile_options(r1_${check}_test PRIVATE -UNDEBUG)
@@ -147,6 +150,8 @@ add_executable(r1_world_runtime_contract_test EXCLUDE_FROM_ALL
 target_include_directories(r1_world_runtime_contract_test PRIVATE "${SaidaEngine_SOURCE_DIR}/third_party/json")
 
 enable_testing()
+add_executable(r1_world_dog_rules_test EXCLUDE_FROM_ALL native/tests_engine/world_dog_rules_test.cpp)
+target_include_directories(r1_world_dog_rules_test PRIVATE "${SaidaEngine_SOURCE_DIR}/plugins/wildlife/include")
 add_executable(r1_world_player_profile_test EXCLUDE_FROM_ALL
     native/tests_engine/world_player_profile_test.cpp native/world/player_profile.cpp)
 target_include_directories(r1_world_player_profile_test PRIVATE "${SaidaEngine_SOURCE_DIR}/third_party/json")
@@ -159,7 +164,7 @@ target_include_directories(r1_world_online_rules_test PRIVATE "${SaidaEngine_SOU
 add_executable(r1_world_photo_detection_test EXCLUDE_FROM_ALL
     native/tests_engine/world_photo_detection_test.cpp native/world/photo_detection.cpp)
 target_link_libraries(r1_world_photo_detection_test PRIVATE Saida::Engine)
-foreach(check geography tile_preparation menu_tile_cache options_store runtime_contract player_profile photo_detection online_rules)
+foreach(check geography tile_preparation menu_tile_cache options_store runtime_contract player_profile photo_detection online_rules dog_rules)
     target_compile_features(r1_world_${check}_test PRIVATE cxx_std_17)
     target_compile_options(r1_world_${check}_test PRIVATE -UNDEBUG)
     target_include_directories(r1_world_${check}_test PRIVATE native)
@@ -169,6 +174,7 @@ foreach(check geography tile_preparation menu_tile_cache options_store runtime_c
     set_tests_properties(world_${check} PROPERTIES LABELS "headless;world" TIMEOUT 30)
 endforeach()
 add_custom_target(r1_world_headless_tests DEPENDS
+    r1_world_dog_rules_test
     r1_world_geography_test r1_world_tile_preparation_test r1_world_menu_tile_cache_test r1_world_options_store_test r1_world_runtime_contract_test r1_world_player_profile_test r1_world_photo_detection_test r1_world_online_rules_test)
 
 # The same generator/service tests as build_tools.sh, now compiled by CMake

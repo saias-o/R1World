@@ -151,7 +151,7 @@
             "type": "Unknown"
         },
         "10248195317734954345": {
-            "hash": 15463106682825515846,
+            "hash": 10760799465727370530,
             "path": "assets/animals/TABLEAU_COMPLET.md",
             "type": "Unknown"
         },
@@ -181,7 +181,7 @@
             "type": "Texture"
         },
         "10272725926259406688": {
-            "hash": 9739213555759387803,
+            "hash": 168143939345754106,
             "path": "assets/animals/EXPANSION.md",
             "type": "Unknown"
         },
@@ -370,6 +370,11 @@
             "path": "assets/textures/surfaces/soil_arid_mr.jpg",
             "type": "Texture"
         },
+        "1055087592182856322": {
+            "hash": 776336975375845927,
+            "path": "assets/textures/surfaces/brick_buff_solid_albedo.jpg",
+            "type": "Texture"
+        },
         "1055632543498914118": {
             "hash": 18039351988450646392,
             "path": "assets/animals/rhino.glb",
@@ -409,6 +414,11 @@
             "hash": 6271810807875847883,
             "path": "assets/world/relief/-70_-90.r1relief",
             "type": "Unknown"
+        },
+        "10659937258546666091": {
+            "hash": 17621155360921578807,
+            "path": "assets/textures/surfaces/slate_close_height.jpg",
+            "type": "Texture"
         },
         "10662605651141036232": {
             "hash": 13031272202703426679,
@@ -465,6 +475,11 @@
             "path": "assets/textures/surfaces/pavement_height.jpg",
             "type": "Texture"
         },
+        "10761564516870742097": {
+            "hash": 2722517935197468525,
+            "path": "assets/textures/surfaces/tile_canal_close_normal.jpg",
+            "type": "Texture"
+        },
         "10769241307217563680": {
             "hash": 14996363965523865446,
             "path": "assets/world/landmarks/pyramid_of_khufu-r3-lod1.glb",
@@ -476,7 +491,7 @@
             "type": "Mesh"
         },
         "10803077335475686356": {
-            "hash": 4839199922720217435,
+            "hash": 2739018467152637775,
             "path": "assets/animals/fauna.json",
             "type": "Unknown"
         },
@@ -529,6 +544,11 @@
             "hash": 16176694158082460838,
             "path": "assets/animals/frog_blue.glb",
             "type": "Mesh"
+        },
+        "10896660563140428272": {
+            "hash": 14542701399208458024,
+            "path": "assets/textures/surfaces/render_rough_solid_mr.jpg",
+            "type": "Texture"
         },
         "10896851652636746368": {
             "hash": 1483249649244251454,
@@ -710,6 +730,11 @@
             "path": "assets/models/signs/fr_a2b+fr_b14_30-rural-r1.glb",
             "type": "Mesh"
         },
+        "1112982089554581365": {
+            "hash": 17831720104346183638,
+            "path": "assets/textures/surfaces/corrugated_solid_mr.jpg",
+            "type": "Texture"
+        },
         "11134073980773961108": {
             "hash": 491267469843892345,
             "path": "assets/world/relief/10_70.r1relief",
@@ -800,6 +825,11 @@
             "path": "assets/world/relief/10_-90.r1relief",
             "type": "Unknown"
         },
+        "11337196350550730389": {
+            "hash": 8841146714016107790,
+            "path": "assets/textures/surfaces/tile_canal_close_mr.jpg",
+            "type": "Texture"
+        },
         "11337684671102145212": {
             "hash": 14816834655355736553,
             "path": "assets/audio/combat/car_hit.wav",
@@ -874,6 +904,11 @@
             "hash": 5164640362063914597,
             "path": "assets/models/signs/us_r2-1_55-urban-r1.glb",
             "type": "Mesh"
+        },
+        "11454890525288305816": {
+            "hash": 3286447338322618783,
+            "path": "assets/textures/surfaces/brick_red_solid_mr.jpg",
+            "type": "Texture"
         },
         "11461412521549637896": {
             "hash": 6564451291392495190,
@@ -1265,6 +1300,11 @@
             "path": "assets/animals/horse_lusitano_coat2-lod1.glb",
             "type": "Mesh"
         },
+        "12111277247838788044": {
+            "hash": 14698404482042159258,
+            "path": "assets/textures/surfaces/siding_solid_normal.jpg",
+            "type": "Texture"
+        },
         "12111723357965873931": {
             "hash": 15165581066842781921,
             "path": "assets/world/relief/-40_170.r1relief",
@@ -1375,6 +1415,11 @@
             "path": "assets/world/relief/60_-40.r1relief",
             "type": "Unknown"
         },
+        "12265429061584058734": {
+            "hash": 13097162160668232878,
+            "path": "assets/textures/surfaces/slate_close_albedo.jpg",
+            "type": "Texture"
+        },
         "1227261557106612725": {
             "hash": 18267006617766458195,
             "path": "assets/models/signs/street/glyph_00d9-r1.glb",
@@ -1399,6 +1444,11 @@
             "hash": 7037079202227618116,
             "path": "assets/models/signs/town/glyph_0054-r1.glb",
             "type": "Mesh"
+        },
+        "12303486863830772639": {
+            "hash": 17569828897999375375,
+            "path": "assets/textures/surfaces/brick_red_solid_normal.jpg",
+            "type": "Texture"
         },
         "12307046234654400368": {
             "hash": 12136370461614285011,
@@ -1644,6 +1694,11 @@
             "hash": 8509861306854467046,
             "path": "assets/world/relief/-40_-80.r1relief",
             "type": "Unknown"
+        },
+        "12788902506260613328": {
+            "hash": 9728045507215248449,
+            "path": "assets/textures/surfaces/render_solid_normal.jpg",
+            "type": "Texture"
         },
         "12790354790958849452": {
             "hash": 17951991677992259883,
@@ -2071,7 +2126,7 @@
             "type": "Unknown"
         },
         "13480364717534940084": {
-            "hash": 8954117699794494088,
+            "hash": 16546652815688989298,
             "path": "assets/animals/ATTRIBUTION.md",
             "type": "Unknown"
         },
@@ -2345,6 +2400,11 @@
             "path": "assets/animals/hippopotamus.glb",
             "type": "Mesh"
         },
+        "14011948423426486706": {
+            "hash": 8047171048666324400,
+            "path": "assets/textures/surfaces/tile_flat_close_height.jpg",
+            "type": "Texture"
+        },
         "1401844441326627999": {
             "hash": 7781723704414569024,
             "path": "assets/models/signs/town/glyph_0046-r1.glb",
@@ -2444,6 +2504,11 @@
             "hash": 8119637515340927292,
             "path": "assets/audio/menu/la.mp3",
             "type": "Unknown"
+        },
+        "14196532256426598729": {
+            "hash": 15583742252245487103,
+            "path": "assets/textures/surfaces/tile_flat_close_normal.jpg",
+            "type": "Texture"
         },
         "14219444032277492959": {
             "hash": 12435981215151756996,
@@ -2645,6 +2710,11 @@
             "path": "assets/world/relief/-80_110.r1relief",
             "type": "Unknown"
         },
+        "14644646053013446419": {
+            "hash": 3092438506396924407,
+            "path": "assets/textures/surfaces/concrete_panel_solid_mr.jpg",
+            "type": "Texture"
+        },
         "14650963209442555746": {
             "hash": 11438010028825789072,
             "path": "assets/world/landmarks/parthenon-r3-lod1.glb",
@@ -2730,6 +2800,11 @@
             "path": "assets/animals/horse_tessalian_coat10-lod1.glb",
             "type": "Mesh"
         },
+        "14759631526787901894": {
+            "hash": 7312004886185913497,
+            "path": "assets/textures/surfaces/tile_canal_close_height.jpg",
+            "type": "Texture"
+        },
         "1476205107630755768": {
             "hash": 11418214536529617692,
             "path": "assets/models/signs/us_r1-2-urban-r1.glb",
@@ -2810,6 +2885,11 @@
             "path": "assets/world/relief/70_110.r1relief",
             "type": "Unknown"
         },
+        "14900677438112281333": {
+            "hash": 4608149322560896197,
+            "path": "assets/models/humans/impostors/male_adult_08_idle.glb",
+            "type": "Mesh"
+        },
         "14900938898289711572": {
             "hash": 160222221550089981,
             "path": "assets/models/signs/us_r2-1_30-urban-r1.glb",
@@ -2826,7 +2906,7 @@
             "type": "Texture"
         },
         "14927369103000231322": {
-            "hash": 8672801407294185267,
+            "hash": 17693240790635765377,
             "path": "assets/models/humans/humans.json",
             "type": "Unknown"
         },
@@ -2859,6 +2939,11 @@
             "hash": 6271810807875847883,
             "path": "assets/world/relief/-60_20.r1relief",
             "type": "Unknown"
+        },
+        "14999182967743556077": {
+            "hash": 59057139129092091,
+            "path": "assets/textures/surfaces/earth_solid_normal.jpg",
+            "type": "Texture"
         },
         "15001759756521041227": {
             "hash": 12927918312537916529,
@@ -3175,6 +3260,11 @@
             "path": "assets/models/external/nature_selected/grass_fresh.png",
             "type": "Texture"
         },
+        "15434508598895787457": {
+            "hash": 15671789386574040039,
+            "path": "assets/textures/surfaces/earth_solid_albedo.jpg",
+            "type": "Texture"
+        },
         "15434640782008861935": {
             "hash": 12273220966616827035,
             "path": "assets/world/relief/50_-180.r1relief",
@@ -3194,6 +3284,11 @@
             "hash": 13192658275408083977,
             "path": "assets/animals/horse_marwari_coat7-lod1.glb",
             "type": "Mesh"
+        },
+        "15475886399868013114": {
+            "hash": 12561695137615904789,
+            "path": "assets/textures/surfaces/render_rough_solid_normal.jpg",
+            "type": "Texture"
         },
         "15487389366028029963": {
             "hash": 5305308611142168822,
@@ -3366,7 +3461,7 @@
             "type": "Texture"
         },
         "15791888498194818231": {
-            "hash": 7951725355628848075,
+            "hash": 446670760819770286,
             "path": "assets/models/humans/player.glb",
             "type": "Mesh"
         },
@@ -3610,10 +3705,20 @@
             "path": "assets/world/relief/-60_-60.r1relief",
             "type": "Unknown"
         },
+        "16284796876677242535": {
+            "hash": 1902996923083518358,
+            "path": "assets/textures/surfaces/tile_flat_close_mr.jpg",
+            "type": "Texture"
+        },
         "16313093302281123990": {
             "hash": 17408573947730944264,
             "path": "assets/animals/goat_coat2.glb",
             "type": "Mesh"
+        },
+        "16325845967684059887": {
+            "hash": 2210230771009144148,
+            "path": "assets/textures/surfaces/concrete_solid_albedo.jpg",
+            "type": "Texture"
         },
         "16330309038268745101": {
             "hash": 1394578423313135037,
@@ -3685,6 +3790,11 @@
             "path": "assets/world/relief/20_80.r1relief",
             "type": "Unknown"
         },
+        "16451345777434004268": {
+            "hash": 807552464843837356,
+            "path": "assets/textures/surfaces/concrete_panel_solid_normal.jpg",
+            "type": "Texture"
+        },
         "16452394163001117220": {
             "hash": 13767306177086702285,
             "path": "assets/textures/facades/brick_buff_and_window_mr.jpg",
@@ -3725,6 +3835,11 @@
             "path": "assets/animals/tuna-lod1.glb",
             "type": "Mesh"
         },
+        "16516753863479474742": {
+            "hash": 1204328200417485343,
+            "path": "assets/textures/surfaces/slate_close_mr.jpg",
+            "type": "Texture"
+        },
         "16518538378655332056": {
             "hash": 18372025807628834173,
             "path": "assets/animals/cow-lod1.glb",
@@ -3744,6 +3859,11 @@
             "hash": 10779343699565464034,
             "path": "assets/world/relief/50_120.r1relief",
             "type": "Unknown"
+        },
+        "16596309447014127925": {
+            "hash": 3374048104479821997,
+            "path": "assets/textures/surfaces/brick_buff_solid_mr.jpg",
+            "type": "Texture"
         },
         "16610154541282298731": {
             "hash": 6403752931257275065,
@@ -3974,6 +4094,11 @@
             "hash": 9725775894778692740,
             "path": "assets/animals/pig1_coat2-lod1.glb",
             "type": "Mesh"
+        },
+        "17103180488962313609": {
+            "hash": 13760996709373814367,
+            "path": "assets/textures/surfaces/stone_solid_albedo.jpg",
+            "type": "Texture"
         },
         "17104416981848005326": {
             "hash": 6675712724759085573,
@@ -4234,6 +4359,11 @@
             "hash": 6271810807875847883,
             "path": "assets/world/relief/-90_-160.r1relief",
             "type": "Unknown"
+        },
+        "1752609244888192783": {
+            "hash": 18392505316291006932,
+            "path": "assets/textures/surfaces/render_rough_solid_albedo.jpg",
+            "type": "Texture"
         },
         "17532463796590925610": {
             "hash": 3091922552112406517,
@@ -4545,6 +4675,16 @@
             "path": "assets/world/relief/30_160.r1relief",
             "type": "Unknown"
         },
+        "18212060050903298342": {
+            "hash": 5559551580237668018,
+            "path": "assets/textures/surfaces/stone_solid_normal.jpg",
+            "type": "Texture"
+        },
+        "1822119597211932540": {
+            "hash": 9704886083811405669,
+            "path": "assets/textures/surfaces/tile_canal_close_albedo.jpg",
+            "type": "Texture"
+        },
         "18234333140933753513": {
             "hash": 5241795148218232536,
             "path": "assets/licenses/Kenney-CC0.txt",
@@ -4659,6 +4799,11 @@
             "hash": 3763168647555726668,
             "path": "assets/animals/zebu_coat4-lod1.glb",
             "type": "Mesh"
+        },
+        "18424557998850589585": {
+            "hash": 5776018174532149376,
+            "path": "assets/textures/surfaces/stone_solid_mr.jpg",
+            "type": "Texture"
         },
         "18425978904761900287": {
             "hash": 10327015221202475883,
@@ -4790,6 +4935,11 @@
             "path": "assets/world/relief/80_-110.r1relief",
             "type": "Unknown"
         },
+        "2031072898917178072": {
+            "hash": 7359847985067420205,
+            "path": "assets/textures/surfaces/render_solid_mr.jpg",
+            "type": "Texture"
+        },
         "2036114696196183038": {
             "hash": 17452695738680092047,
             "path": "assets/models/signs/faces/us_r2-1_50-us-r1.png",
@@ -4824,6 +4974,11 @@
             "hash": 15248288244507242047,
             "path": "assets/world/relief/10_170.r1relief",
             "type": "Unknown"
+        },
+        "2101407496079072693": {
+            "hash": 17142117291874338674,
+            "path": "assets/textures/surfaces/earth_solid_mr.jpg",
+            "type": "Texture"
         },
         "2107652068066236247": {
             "hash": 4774784834176561931,
@@ -5055,6 +5210,11 @@
             "path": "assets/world/relief/0_10.r1relief",
             "type": "Unknown"
         },
+        "2471718527241122084": {
+            "hash": 12982732534749891172,
+            "path": "assets/textures/surfaces/timber_solid_mr.jpg",
+            "type": "Texture"
+        },
         "2474145341756021640": {
             "hash": 194017128131765882,
             "path": "assets/textures/interiors/wood_normal.jpg",
@@ -5164,6 +5324,11 @@
             "hash": 6271810807875847883,
             "path": "assets/world/relief/40_-40.r1relief",
             "type": "Unknown"
+        },
+        "2631193136311479885": {
+            "hash": 5915202804975886765,
+            "path": "assets/textures/surfaces/siding_solid_albedo.jpg",
+            "type": "Texture"
         },
         "2642641114883280594": {
             "hash": 10495322683151940664,
@@ -5395,6 +5560,11 @@
             "path": "assets/world/relief/-30_-170.r1relief",
             "type": "Unknown"
         },
+        "3093953234898629195": {
+            "hash": 5012539450521972215,
+            "path": "assets/models/humans/impostors/SOURCES.json",
+            "type": "Unknown"
+        },
         "3095467060135935995": {
             "hash": 28824445510811233,
             "path": "assets/textures/facades/brick_dark_and_window_mr.jpg",
@@ -5473,6 +5643,11 @@
         "3244673031967574466": {
             "hash": 12267009106614660438,
             "path": "assets/models/external/nature_selected/pine_tall_far_normal.png",
+            "type": "Texture"
+        },
+        "3263713823774266164": {
+            "hash": 2837520929463179193,
+            "path": "assets/textures/surfaces/slate_close_normal.jpg",
             "type": "Texture"
         },
         "3278156432482543887": {
@@ -5576,7 +5751,7 @@
             "type": "Mesh"
         },
         "3459007977231208420": {
-            "hash": 16910708569790582966,
+            "hash": 16550880706916001169,
             "path": "assets/textures/surfaces/slate_albedo.jpg",
             "type": "Texture"
         },
@@ -5965,6 +6140,11 @@
             "path": "assets/animals/crow-lod1.glb",
             "type": "Mesh"
         },
+        "4190376458786620696": {
+            "hash": 3995532838588986527,
+            "path": "assets/models/humans/impostors/male_adult_08_walk.glb",
+            "type": "Mesh"
+        },
         "4208383206889135192": {
             "hash": 13251916868029479985,
             "path": "assets/world/landmarks/statue_of_liberty-r3-lod2.glb",
@@ -6100,6 +6280,11 @@
             "path": "assets/world/relief/40_-110.r1relief",
             "type": "Unknown"
         },
+        "4476866889169507742": {
+            "hash": 5362088089700569387,
+            "path": "assets/textures/surfaces/concrete_panel_solid_albedo.jpg",
+            "type": "Texture"
+        },
         "4478502281735259409": {
             "hash": 15480681270268060542,
             "path": "assets/textures/surfaces/grass_lush_normal.jpg",
@@ -6134,6 +6319,11 @@
             "hash": 16488571763848966477,
             "path": "assets/models/signs/us_r1-1+us_r1-3p-urban-r1.glb",
             "type": "Mesh"
+        },
+        "4503962683945730081": {
+            "hash": 10208630790658907986,
+            "path": "assets/textures/surfaces/brick_dark_solid_mr.jpg",
+            "type": "Texture"
         },
         "4506572218503288283": {
             "hash": 6271810807875847883,
@@ -6270,6 +6460,11 @@
             "path": "assets/world/landmarks/sydney_opera_house-r3-lod2.glb",
             "type": "Mesh"
         },
+        "4724982790599570802": {
+            "hash": 1128873468742548354,
+            "path": "assets/textures/surfaces/corrugated_solid_albedo.jpg",
+            "type": "Texture"
+        },
         "4725469749894051576": {
             "hash": 2526238245927351616,
             "path": "assets/animals/sheep1.glb",
@@ -6313,6 +6508,11 @@
         "475720218130975161": {
             "hash": 8079520555942666522,
             "path": "assets/textures/surfaces/concrete_tile_albedo.jpg",
+            "type": "Texture"
+        },
+        "4759636170380589908": {
+            "hash": 7045274696707038000,
+            "path": "assets/textures/surfaces/brick_red_solid_albedo.jpg",
             "type": "Texture"
         },
         "4769638225154701393": {
@@ -6560,6 +6760,11 @@
             "path": "assets/models/signs/faces/fr_b14_50-petite-r1.png",
             "type": "Texture"
         },
+        "5198442404238581282": {
+            "hash": 11282967632070341689,
+            "path": "assets/textures/surfaces/concrete_solid_normal.jpg",
+            "type": "Texture"
+        },
         "5202884150791063354": {
             "hash": 6432200755524730565,
             "path": "assets/models/external/nature_cards/pine_sapling.glb",
@@ -6620,6 +6825,11 @@
             "path": "assets/textures/surfaces/grass_mr.jpg",
             "type": "Texture"
         },
+        "5316778503520873948": {
+            "hash": 12956139705336557313,
+            "path": "assets/textures/surfaces/brick_dark_solid_normal.jpg",
+            "type": "Texture"
+        },
         "5324012288260385109": {
             "hash": 7026819921113122905,
             "path": "assets/models/vehicles/offroad.glb",
@@ -6640,10 +6850,20 @@
             "path": "assets/models/signs/faces/fr_b14_130-petite-r1.png",
             "type": "Texture"
         },
+        "5340383399004411452": {
+            "hash": 9870189835938767148,
+            "path": "assets/textures/surfaces/siding_solid_mr.jpg",
+            "type": "Texture"
+        },
         "534362875456379031": {
             "hash": 15844030591417074297,
             "path": "assets/models/vehicles/sedan_far.glb",
             "type": "Mesh"
+        },
+        "5350462364515341766": {
+            "hash": 751425919531965805,
+            "path": "assets/textures/surfaces/timber_solid_normal.jpg",
+            "type": "Texture"
         },
         "5361539092364710995": {
             "hash": 12350097303040955276,
@@ -6768,6 +6988,11 @@
         "5582276904638797974": {
             "hash": 3480911654807863447,
             "path": "assets/models/signs/faces/us_r5-1-us-r1.png",
+            "type": "Texture"
+        },
+        "5585050550271032317": {
+            "hash": 17529712520087516841,
+            "path": "assets/textures/surfaces/tile_flat_close_albedo.jpg",
             "type": "Texture"
         },
         "5590390086830389759": {
@@ -7435,6 +7660,11 @@
             "path": "assets/animals/cat_tabby-lod1.glb",
             "type": "Mesh"
         },
+        "6871382939042698145": {
+            "hash": 5590555491408940248,
+            "path": "assets/textures/surfaces/brick_buff_solid_normal.jpg",
+            "type": "Texture"
+        },
         "6891176124803460655": {
             "hash": 12577691817908815358,
             "path": "assets/world/relief/-70_30.r1relief",
@@ -7461,9 +7691,14 @@
             "type": "Unknown"
         },
         "6903236373358041824": {
-            "hash": 10935967304858049059,
+            "hash": 16375608538696896815,
             "path": "assets/animals/OPTIMISATION.md",
             "type": "Unknown"
+        },
+        "6911565572448309074": {
+            "hash": 11704817561034048310,
+            "path": "assets/textures/surfaces/concrete_solid_mr.jpg",
+            "type": "Texture"
         },
         "6919657190279355646": {
             "hash": 814687571863642402,
@@ -7576,7 +7811,7 @@
             "type": "Unknown"
         },
         "7100516617555765886": {
-            "hash": 7576656958340322395,
+            "hash": 12718636849945766733,
             "path": "assets/textures/surfaces/slate_normal.jpg",
             "type": "Texture"
         },
@@ -7646,7 +7881,7 @@
             "type": "Mesh"
         },
         "7284285413556316091": {
-            "hash": 160011396836953498,
+            "hash": 9622972608408804,
             "path": "assets/animals/README.md",
             "type": "Unknown"
         },
@@ -7760,10 +7995,20 @@
             "path": "assets/world/relief/60_-50.r1relief",
             "type": "Unknown"
         },
+        "7468087872317989371": {
+            "hash": 4859881655174385096,
+            "path": "assets/textures/surfaces/corrugated_solid_normal.jpg",
+            "type": "Texture"
+        },
         "7471390401848400661": {
             "hash": 22342455787258648,
             "path": "assets/models/external/nature_cards/quiver_tree_slim.source.json",
             "type": "Unknown"
+        },
+        "7471902863570638064": {
+            "hash": 8938699809057978066,
+            "path": "assets/textures/surfaces/render_solid_albedo.jpg",
+            "type": "Texture"
         },
         "747212517342979813": {
             "hash": 10917355006684245255,
@@ -8040,6 +8285,11 @@
             "path": "assets/models/signs/town/glyph_0031-r1.glb",
             "type": "Mesh"
         },
+        "793670444239827507": {
+            "hash": 8120282764236927657,
+            "path": "assets/textures/surfaces/brick_dark_solid_albedo.jpg",
+            "type": "Texture"
+        },
         "7943133119161665504": {
             "hash": 11284209768237981682,
             "path": "assets/animals/turkey.glb",
@@ -8086,7 +8336,7 @@
             "type": "Unknown"
         },
         "8048464438721485733": {
-            "hash": 16844121771732640215,
+            "hash": 12002459271208154925,
             "path": "assets/THIRD_PARTY_ASSETS.json",
             "type": "Unknown"
         },
@@ -8334,6 +8584,11 @@
             "hash": 409823669061320585,
             "path": "assets/models/external/nature_selected/sakura_far.source.json",
             "type": "Unknown"
+        },
+        "852890315788517269": {
+            "hash": 18110328276604264873,
+            "path": "assets/textures/surfaces/timber_solid_albedo.jpg",
+            "type": "Texture"
         },
         "8549532360678801189": {
             "hash": 2467705211204688390,
@@ -9071,7 +9326,7 @@
             "type": "Mesh"
         },
         "9707553953933687028": {
-            "hash": 4268342893281983007,
+            "hash": 5471934128947281452,
             "path": "assets/textures/surfaces.json",
             "type": "Unknown"
         },
@@ -9201,7 +9456,7 @@
             "type": "Mesh"
         },
         "999142361442587933": {
-            "hash": 16598316901830852933,
+            "hash": 5098814281214455062,
             "path": "assets/animals/animals.json",
             "type": "Unknown"
         }

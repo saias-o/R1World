@@ -25,6 +25,14 @@ void World::Impl::applySharedWorld() {
         for(size_t kind:tile.humanKinds)paces.push_back(crowdKinds[kind].pace);
         if(!paces.empty())tile.crowd.reset(&tile.walks,uint32_t(std::hash<std::string>{}(tile.data.at("key").get<std::string>()))|1u,std::move(paces));
         for(auto& person:tile.people)if(person.node){person.node->setEnabled(false);person.shown=false;person.punch=-1;}
+        for(auto& dog:tile.dogs) {
+            if(dog.beast.node)dog.beast.node->setEnabled(false);
+            if(dog.lead)dog.lead->setEnabled(false);
+            if(dog.grip)dog.grip->hold(false);
+            if(dog.owner<tile.people.size()&&tile.people[dog.owner].arms[0])tile.people[dog.owner].arms[0]->release();
+            dog.placed=false;dog.released=false;
+        }
+        stopPetting();
         if(!shared)clearParking(tile);
     }
     if(shared) {

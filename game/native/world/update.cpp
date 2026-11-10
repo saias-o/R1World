@@ -47,6 +47,7 @@ void World::Impl::update(float delta) {
             updatePolice(simulation.step);updateSea(simulation.step);
         });
         updatePlayer(float(simulation.step),step==0);
+        updatePetting(simulation.step);
     }
     const double dt=simulation.seconds;
     showOnline(dt);

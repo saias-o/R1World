@@ -64,7 +64,7 @@ void World::Impl::sayToasterMode(const std::string& problem) {
     if(auto* on=ui->findElementById("toaster-on"))on->SetClass("selected",toasterMode);
     ui->notifyJsMutation();
     text("toaster-options-status",!problem.empty()?problem:
-        toasterMode?"Toaster mode on: 720p, GI off, mid/far tree LODs, closer fog."
+        toasterMode?"Toaster mode on: 720p, GI off, mid/far buildings and trees, closer fog."
                    :"Standard quality: normal graphics and draw distance.");
 }
 
@@ -157,6 +157,9 @@ void World::Impl::applyToasterLods() {
             if(plant.lod)plant.lod->setFinestLevel(toasterMode?1:(plant.close?0:1));
         }
     }
+    // Enforce the building streaming restriction now, including a loaded or
+    // partially uploaded Near and an outgoing cross-fade from Standard.
+    updateBuildingLods();
 }
 
 void World::Impl::setToasterMode(bool enabled) {
@@ -189,6 +192,7 @@ void World::Impl::forceWeather(r1::WeatherOverride mode) {
 }
 
 void World::Impl::showOptions(bool show) {
+    if(show)stopPetting();
     sayGIQuality();
     optionsOpen=show;
     globeDragging=false;

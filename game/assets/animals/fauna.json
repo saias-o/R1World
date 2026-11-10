@@ -37,6 +37,7 @@
   "tolerant": {"falloff": 0.5, "power": 1},
   "pastoral": {"falloff": 0.35, "power": 1},
   "commensal": {"needs": 0.2},
+  "urban_dog": {"needs": 0.65},
   "any": {}
  },
  "species": [
@@ -643,6 +644,16 @@
    "behaviour": {"flee": 3, "spread": 2.5, "home": 40},
    "models": [{"model": "pig1"}, {"model": "pig1_coat2"}, {"model": "pig1_coat3"},
               {"model": "piglet", "weight": 0.6, "young": true}, {"model": "piglet_coat2", "weight": 0.6, "young": true}, {"model": "piglet_coat3", "weight": 0.6, "young": true}]
+  },
+  {
+   "id": "domestic_dog", "name": "Chien", "scientific": "Canis lupus familiaris", "class": "mammal", "domestic": true,
+   "basis": "Inferred ambient street dogs: sparse single residents, weighted toward densely built neighbourhoods. Leashed companions are assigned separately to urban walkers, within the same local animal budget. These are gameplay densities, not observed stray counts.",
+   "range": [{"countries": ["@EUROPE_W", "@EUROPE_N", "@EUROPE_E", "@EUROPE_S", "@MAGHREB", "@MIDDLE_EAST", "@CENTRAL_ASIA", "@SOUTH_ASIA", "@SE_ASIA", "@EAST_ASIA", "@AFRICA_W", "@AFRICA_C", "@AFRICA_E", "@AFRICA_S", "@N_AMERICA", "@C_AMERICA", "@CARIBBEAN", "@S_AMERICA", "@OCEANIA"]}],
+   "climates": ["tropical", "arid", "mediterranean", "temperate", "boreal"],
+   "habitats": {"urban": 1, "park": 0.5, "farmyard": 0.1},
+   "settlement": "urban_dog", "density": 12, "detectability": 0.25, "group": [1, 1], "activity": "cathemeral", "rain": 0.4,
+   "behaviour": {"flee": 0, "spread": 2, "home": 25},
+   "models": [{"model": "wolfhound", "weight": 0.6}, {"model": "mastiff", "weight": 0.2}, {"model": "mastiff_coat2", "weight": 0.2}]
   },
   {
    "id": "domestic_cat", "name": "Chat domestique", "scientific": "Felis catus", "class": "mammal", "domestic": true,

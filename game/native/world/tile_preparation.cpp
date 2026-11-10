@@ -69,11 +69,20 @@ PreparedTile prepareTile(const r1::CookedTile& tile) {
         b.reducedNear=prepareParts(building.reducedNear);
         prepared.buildings.push_back(std::move(b));
     }
-    for(const auto& part:tile.buildingCollisions) {
+    if(!tile.buildingCollisions.empty()) {
+        // Appearance buckets must not multiply physical bodies: colour
+        // observations and tonal variants can split one shell into hundreds
+        // of materials. Jolt owns the triangle acceleration within this tile.
         auto data=std::make_shared<saida::MeshCollisionData>();
-        data->indices=part.mesh.indices;
-        for(const auto& p:part.mesh.positions)data->positions.push_back({float(p.x),float(p.y),float(p.z)});
-        prepared.buildingCollisions.push_back(std::move(data));
+        size_t vertices=0,indices=0;
+        for(const auto& part:tile.buildingCollisions){vertices+=part.mesh.positions.size();indices+=part.mesh.indices.size();}
+        data->positions.reserve(vertices);data->indices.reserve(indices);
+        for(const auto& part:tile.buildingCollisions) {
+            const uint32_t offset=uint32_t(data->positions.size());
+            for(const auto index:part.mesh.indices)data->indices.push_back(offset+index);
+            for(const auto& p:part.mesh.positions)data->positions.push_back({float(p.x),float(p.y),float(p.z)});
+        }
+        if(!data->indices.empty())prepared.buildingCollisions.push_back(std::move(data));
     }
     const json& tops=tile.manifest.contains("footprintTops")?tile.manifest.at("footprintTops"):json::array();
     for(const auto& polygon:tile.manifest.at("footprints")) {

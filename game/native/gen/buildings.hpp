@@ -18,6 +18,8 @@ struct BuildingStats {
     int heightFromLevels = 0, heightFromNeighbours = 0, heightFromAtlas = 0;
     nlohmann::json neighbourHeights = nlohmann::json::array();
     nlohmann::json ruralGabarits = nlohmann::json::array();
+    nlohmann::json ruralDetails = nlohmann::json::array();
+    nlohmann::json appearances = nlohmann::json::array();
     std::map<std::string, int> shapes;
     nlohmann::json json() const;
 };
@@ -63,7 +65,9 @@ BuildingOutput buildBuildings(const std::vector<const OsmWay*>& ways,
                               const RegionProfile& profile, P2 detailCenter, double detailRadius,
                               double roofThickness, const MaterialFor& wallMaterials,
                               const MaterialFor& roofMaterials, BuildingLod lod = BuildingLod::Full,
-                              const std::vector<const OsmWay*>& surroundings = {});
+                              const std::vector<const OsmWay*>& surroundings = {},
+                              const MaterialFor& solidWallMaterials = {},
+                              const MaterialFor& closeRoofMaterials = {});
 
 // The same completed dimensional prediction as rendering, without emitting meshes.
 std::map<int64_t,double> predictBuildingHeights(const std::vector<const OsmWay*>& ways,

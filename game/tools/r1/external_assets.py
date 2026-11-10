@@ -572,6 +572,8 @@ def surfaces_provenance() -> list[dict]:
     for entry in families.values():
         files = by_asset.setdefault((entry["source"], entry["asset"]), [])
         files += [entry["albedo"], entry["normal"], entry["mr"]]
+        if entry.get("height"):
+            files.append(entry["height"])
     records = []
     for (origin, asset), files in sorted(by_asset.items()):
         records.append({
@@ -581,7 +583,12 @@ def surfaces_provenance() -> list[dict]:
                        else f"https://ambientcg.com/view?id={asset}"),
             "license": "CC0 1.0",
             "modified": "Colour normalised to the palette albedo, resized; walls baked "
-                        "into bay sheets with a window (r1/surfaces.py)",
+                        "into bay sheets with a window and windowless physical-scale masonry "
+                        "for modelled openings; Near roofs preserve 1K colour/normal scans, "
+                        "with localized runoff staining, biological deposits, roughness "
+                        "and normal-integrated overlap relief "
+                        "(r1/surfaces.py). Source downloads pinned in "
+                        "data/source-assets/textures/pins.json.",
             "files": sorted(set(files)),
         })
     return records

@@ -48,7 +48,7 @@ void World::Impl::setupCombat() {
         throw std::runtime_error("Player skeleton lacks the arm chains a punch reaches with");
     for(int h=0;h<2;++h)playerBikeLegs[h]=animator->addModifier<saida::TwoBoneIKModifier>(rig,
         saida::TwoBoneIKModifier::Settings{h?"Bip01 R Thigh":"Bip01 L Thigh",h?"Bip01 R Calf":"Bip01 L Calf",h?"Bip01 R Foot":"Bip01 L Foot",22.f});
-    playerBikeHands=animator->addModifier<r1::RocketboxRidingHands>(rig);
+    playerBikeHands=animator->addModifier<r1::RocketboxGrip>(rig);
     playerReach=r1::armLength(rig,true);
     playerFall.bind(*playerBody->addBehaviour<saida::RagdollBehaviour>(ragdollProfile),
                     *feet,r1::combat::kPlayerLieSeconds);
@@ -214,6 +214,7 @@ void World::Impl::hurtPlayer(double damage,const glm::vec3& push,const char* by,
 }
 
 void World::Impl::knockPlayerDown(const glm::vec3& velocity,const glm::vec3& spin,bool killed) {
+    stopPetting();
     glm::vec3 ridingVelocity(0);
     if(ridingBike()) {
         if(auto* body=r1::VehicleRuntime::body(*car);body&&body->physicsWorld())
@@ -639,6 +640,7 @@ void World::Impl::fire() {
 }
 
 void World::Impl::poseArms(const glm::vec3* inspectionLook) {
+    if(posePetting())return;
     auto* animator=animators.front();
     if(!animator||!playerBody)return;
     const glm::mat4 toObject=glm::inverse(playerBody->worldTransform());
@@ -769,7 +771,7 @@ void World::Impl::updateCombat(double dt) {
     const bool onBike=ridingBike()&&playerBikeRider&&!playerDown;
     const bool inHelicopter=piloting()&&plane.helicopter()&&!playerDown;
     // In the air his arms are the arrival's (World::Impl::poseDrop): no fight.
-    if((!onFoot&&!onBike&&!inHelicopter)||menu||playerMenu||photoMode||smoke||dropFlying()) {
+    if((!onFoot&&!onBike&&!inHelicopter)||menu||playerMenu||photoMode||smoke||dropFlying()||petting.active) {
         if(aiming)setAiming(false);
         wasFire=clicked(GLFW_MOUSE_BUTTON_LEFT);
         if(!onFoot)for(auto* arm:playerArms)if(arm&&arm->weight()>0&&!playerDown)arm->release();

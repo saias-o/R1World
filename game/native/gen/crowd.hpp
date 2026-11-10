@@ -119,6 +119,9 @@ public:
         // Optional engine character movement, in the tile frame. Headless
         // simulation integrates the same velocity directly.
         std::function<P3(size_t, P3, double)> moveEscape;
+        // A host interaction or a blocked companion may hold a normal walker
+        // on their current route. Danger and combat retain priority.
+        std::function<bool(size_t)> waiting;
     };
     void update(double dt, const Scene& scene);
     const std::vector<Walker>& walkers() const { return walkers_; }

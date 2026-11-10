@@ -446,10 +446,14 @@ void World::Impl::captureCarPose() {
 }
 
 bool World::Impl::needsAfterSimulation() const {
-    return photoShutterRequested||(driving()&&car&&!pending&&playing&&(worldCapture.pngPath.empty()||!captureView.set));
+    return (smoke&&std::getenv("R1WORLD_DOG_SMOKE")&&playing&&!menu&&!playerMenu)||
+        photoShutterRequested||(driving()&&car&&!pending&&playing&&(worldCapture.pngPath.empty()||!captureView.set));
 }
 
-void World::Impl::afterSimulation(float) {
+void World::Impl::afterSimulation(float delta) {
+    if(smoke&&std::getenv("R1WORLD_DOG_SMOKE")&&playing&&!menu&&!playerMenu) {
+        runDogSmoke(std::min(double(delta),.1));return;
+    }
     if(photoShutterRequested){photoShutterRequested=false;takePhotograph();return;}
     if(!needsAfterSimulation())return;
     auto* body=r1::VehicleRuntime::body(*car);

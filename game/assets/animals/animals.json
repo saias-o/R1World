@@ -4605,6 +4605,98 @@
     "lod1": 1241
    }
   },
+  "mastiff": {
+   "lod0": "assets/animals/mastiff.glb",
+   "lod1": "assets/animals/mastiff-lod1.glb",
+   "ground": -0.0,
+   "height": 0.6908,
+   "length": 1.1,
+   "width": 0.2708,
+   "forward": 0.0,
+   "forwardSource": "head bone",
+   "headYaw": 0.001,
+   "roles": {
+    "idle": [
+     "mastiff_idle_shake",
+     "mastiff_idle",
+     "mastiff_idle2"
+    ],
+    "run": [
+     "mastiff_run"
+    ]
+   },
+   "refusedClips": {},
+   "gaits": {
+    "run": {
+     "clip": "mastiff_run",
+     "seconds": 0.9667,
+     "rootTravel": 0.0,
+     "speed": 1.7949,
+     "speedSource": "measured: stance feet"
+    }
+   },
+   "clips": {
+    "mastiff_attack": 1.6667,
+    "mastiff_death": 2.4333,
+    "mastiff_death2": 2.2667,
+    "mastiff_idle": 10.3667,
+    "mastiff_idle2": 6.5333,
+    "mastiff_idle_shake": 13.3,
+    "mastiff_run": 0.9667
+   },
+   "sameRig": true,
+   "joints": 48,
+   "vertices": {
+    "lod0": 672,
+    "lod1": 429
+   }
+  },
+  "mastiff_coat2": {
+   "lod0": "assets/animals/mastiff_coat2.glb",
+   "lod1": "assets/animals/mastiff_coat2-lod1.glb",
+   "ground": -0.0,
+   "height": 0.6908,
+   "length": 1.1,
+   "width": 0.2708,
+   "forward": 0.0,
+   "forwardSource": "head bone",
+   "headYaw": 0.001,
+   "roles": {
+    "idle": [
+     "mastiff_idle_shake",
+     "mastiff_idle",
+     "mastiff_idle2"
+    ],
+    "run": [
+     "mastiff_run"
+    ]
+   },
+   "refusedClips": {},
+   "gaits": {
+    "run": {
+     "clip": "mastiff_run",
+     "seconds": 0.9667,
+     "rootTravel": 0.0,
+     "speed": 1.7949,
+     "speedSource": "measured: stance feet"
+    }
+   },
+   "clips": {
+    "mastiff_attack": 1.6667,
+    "mastiff_death": 2.4333,
+    "mastiff_death2": 2.2667,
+    "mastiff_idle": 10.3667,
+    "mastiff_idle2": 6.5333,
+    "mastiff_idle_shake": 13.3,
+    "mastiff_run": 0.9667
+   },
+   "sameRig": true,
+   "joints": 48,
+   "vertices": {
+    "lod0": 672,
+    "lod1": 429
+   }
+  },
   "mouse_brown": {
    "lod0": "assets/animals/mouse_brown.glb",
    "lod1": "assets/animals/mouse_brown-lod1.glb",
@@ -6988,6 +7080,53 @@
      0.108,
      "re-anchored root"
     ]
+   }
+  },
+  "wolfhound": {
+   "lod0": "assets/animals/wolfhound.glb",
+   "lod1": "assets/animals/wolfhound-lod1.glb",
+   "ground": -0.0119,
+   "height": 0.7285,
+   "length": 1.25,
+   "width": 0.2442,
+   "forward": 0.0,
+   "forwardSource": "head bone",
+   "headYaw": 0.0011,
+   "roles": {
+    "idle": [
+     "wolfhound_idle1",
+     "wolfhound_idle_laydown",
+     "wolfhound_idle_long",
+     "wolfhound_idle_sit"
+    ],
+    "walk": [
+     "wolfhound_walk"
+    ]
+   },
+   "refusedClips": {},
+   "gaits": {
+    "walk": {
+     "clip": "wolfhound_walk",
+     "seconds": 1.0667,
+     "rootTravel": 0.0,
+     "speed": 1.9936,
+     "speedSource": "measured: stance feet"
+    }
+   },
+   "clips": {
+    "wolfhound_attack": 1.7667,
+    "wolfhound_death": 2.0333,
+    "wolfhound_idle1": 9.6,
+    "wolfhound_idle_laydown": 12.9333,
+    "wolfhound_idle_long": 20.0,
+    "wolfhound_idle_sit": 9.5667,
+    "wolfhound_walk": 1.0667
+   },
+   "sameRig": true,
+   "joints": 47,
+   "vertices": {
+    "lod0": 696,
+    "lod1": 467
    }
   },
   "zebra": {

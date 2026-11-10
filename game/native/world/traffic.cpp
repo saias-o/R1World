@@ -123,7 +123,7 @@ std::unique_ptr<saida::Node> World::Impl::makeMotorcycleRider(const std::string&
         leg->reach(foot);leg->setWeightNow(1.f);leg->setPole({foot.x*2.f,foot.y+.35f,foot.z+.45f});
         leg->setTipRotation(r1::rocketboxFootRotation(*kind.rig,h==1));
     }
-    animator->addModifier<r1::RocketboxRidingHands>(*kind.rig)->hold(true);
+    animator->addModifier<r1::RocketboxGrip>(*kind.rig)->hold(true);
     for(const char* level:{"Near","Far"}) {
         auto holder=std::make_unique<saida::Node>(level);
         auto found=std::find_if(kind.levels.begin(),kind.levels.end(),

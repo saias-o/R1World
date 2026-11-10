@@ -114,6 +114,14 @@ bool World::Impl::updateCapture(double dt) {
                 if(!r.geography)why+=" "+t.key()+" no geography;";
                 else if(r.nextPart<parts)why+=" "+t.key()+" parts "+std::to_string(r.nextPart)+"/"+std::to_string(parts)+";";
                 else if(r.nextProp<r.props.size())why+=" "+t.key()+" props "+std::to_string(r.nextProp)+"/"+std::to_string(r.props.size())+";";
+                size_t missingLods=0;
+                for(const auto& building:r.buildings) {
+                    const int desired=building.lod->desiredLevel();
+                    if(desired<0){++missingLods;continue;}
+                    const auto& state=building.levels[size_t(desired)];
+                    if(!state.refused&&(building.lod->activeLevel()!=desired||building.lod->fadingLevel()>=0))++missingLods;
+                }
+                if(missingLods)why+=" "+t.key()+" building LODs "+std::to_string(missingLods)+" pending;";
             }
             saida::Log::info("[World capture wait] ",int(captureWait)," s, not settled:",why.empty()?" every tile is in":why);
         }

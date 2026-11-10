@@ -62,6 +62,18 @@ class Animals(unittest.TestCase):
             self.assertTrue(species["range"] and species["habitats"])
             self.assertGreater(species["density"],0)
 
+    def test_dogs_keep_authored_gaits_and_shared_lods(self):
+        dog = next(s for s in FAUNA['species'] if s['id'] == 'domestic_dog')
+        self.assertEqual(dog['behaviour']['flee'], 0)
+        self.assertEqual(dog['group'], [1, 1])
+        self.assertEqual({m['model'] for m in dog['models']}, {'mastiff', 'mastiff_coat2', 'wolfhound'})
+        for model in dog['models']:
+            measured = MEASURED[model['model']]
+            self.assertTrue(measured['sameRig'])
+            self.assertIn('idle', measured['roles'])
+            self.assertTrue('walk' in measured['roles'] or 'run' in measured['roles'])
+        self.assertGreater(MEASURED['wolfhound']['gaits']['walk']['speed'], 0)
+
     def test_indoor_animals_are_rare(self):
         for species in FAUNA["species"]:
             homes = species.get("indoor", {}).get("homes", 0)

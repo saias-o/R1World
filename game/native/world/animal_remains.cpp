@@ -1,4 +1,5 @@
 #include "session.hpp"
+#include "dog_pose.hpp"
 #include <windows.h>
 
 namespace r1::world {
@@ -324,6 +325,7 @@ bool World::Impl::leaveAnimalBody(Beast& beast,const Frame& frame,const std::str
     }
     beast.body->setEnabled(false);
     if(beast.birdPose)beast.birdPose->stop();
+    if(beast.dogPose)beast.dogPose->stop();
     if(glm::dot(impulse,impulse)>0) {
         const size_t part=c.fall->ragdoll()->nearestPart(point);
         c.fall->applyImpulse(glm::normalize(impulse)*r1::animalShotMomentum(c.profile,part,glm::length(impulse)),point);
@@ -338,6 +340,15 @@ bool World::Impl::leaveAnimalBody(Beast& beast,const Frame& frame,const std::str
 bool World::Impl::hitAnimal(const saida::RaycastHit& hit,const glm::vec3& direction,float momentum) {
     auto matches=[&](const Beast& b){return b.body&&!hit.body.IsInvalid()&&b.body->bodyId()==hit.body;};
     for(auto& [key,t]:loaded) {
+        for(auto& dog:t.dogs)if(dog.placed&&matches(dog.beast)) {
+            if(leaveAnimalBody(dog.beast,t.frame,"dog/"+std::to_string(dog.resident),{},direction*std::min(momentum,.8f),hit.point,false)) {
+                dog.placed=false;
+                if(dog.lead)dog.lead->setEnabled(false);
+                if(dog.grip)dog.grip->hold(false);
+                if(dog.owner<t.people.size()&&t.people[dog.owner].arms[0])t.people[dog.owner].arms[0]->release();
+            }
+            saveAnimalRemains();effects.burst(r1::CombatEffects::Blood,hit.point);return true;
+        }
         for(size_t i=0;i<t.beasts.size()&&i<t.herds.animals().size();++i) {
             auto& b=t.beasts[i];const auto a=t.herds.animals()[i];
             if(!a.alive||!matches(b))continue;
@@ -383,6 +394,8 @@ void World::Impl::blastAnimals(glm::vec3 at,saida::CollisionObjectNode* direct) 
         targets.push_back({&b,frame,resident,inherited+push,point,owner,group,member,indoor});
     };
     for(auto& [key,t]:loaded) {
+        for(auto& dog:t.dogs)if(dog.placed&&dog.beast.node&&dog.beast.node->enabled())
+            blast(dog.beast,t.frame,"dog/"+std::to_string(dog.resident),{},nullptr,0,0,nullptr);
         for(size_t i=0;i<t.beasts.size()&&i<t.herds.animals().size();++i) {
             auto& b=t.beasts[i];const auto a=t.herds.animals()[i];if(!a.alive||!b.node||!b.node->enabled())continue;
             const auto v=glm::vec3(glm::transpose(origin.basis)*t.frame.basis*glm::dvec3(std::sin(a.heading)*a.speed,a.verticalSpeed,std::cos(a.heading)*a.speed));

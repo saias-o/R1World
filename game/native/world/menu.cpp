@@ -236,6 +236,7 @@ void World::Impl::updateGlobe(double dt) {
 }
 
 void World::Impl::showMap(bool show) {
+    if(show)stopPetting();
     if(show&&playerMenu)showPlayerMenu(false);
     if(show&&photoMode)setPhotoMode(false);
     if(show&&cheatOpen)closeCheat();

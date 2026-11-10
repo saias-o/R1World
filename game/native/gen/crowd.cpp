@@ -897,6 +897,10 @@ void Crowd::update(double dt, const Scene& scene) {
             w.activity = Activity::Flee;
             w.timer = 2.5;
         }
+        if (w.activity == Activity::Walk && scene.waiting && scene.waiting(i)) {
+            lookAtPlayer(w, dt, scene);
+            continue;
+        }
         switch (w.activity) {
             case Activity::Sit:
                 if ((w.timer -= dt) <= 0) {

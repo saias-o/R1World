@@ -180,6 +180,7 @@ void World::Impl::readCrowd(Loaded& tile) {
         paces.push_back(crowdKinds[selected].pace);
     }
     tile.crowd.reset(&tile.walks,seed,std::move(paces));
+    readDogs(tile);
     for(const auto& spot:tile.data.value("beachSpots",json::array())) {
         const auto& a=spot.at("towel");const auto& b=spot.at("water");
         tile.beachSpots.push_back({{a[0],a[1],a[2]},{b[0],b[1],b[2]},spot.value("parasol",false)});
@@ -220,6 +221,7 @@ void World::Impl::updateCrowd(float delta) {
         remaining-=share;
         l.crowd.setPopulation(int(share));
         r1::Crowd::Scene scene;
+        scene.waiting=[this,&l](size_t slot){return dogOwnerWaiting(l,slot);};
         scene.moveEscape=[&l](size_t slot,r1::P3 velocity,double dt) {
             const auto& w=l.crowd.walkers()[slot];
             if(slot>=l.people.size()||!l.people[slot].node)return r1::P3{w.x,w.y,w.z};
@@ -377,7 +379,8 @@ void World::Impl::syncPeople(Loaded& tile,const glm::dvec3& eye,double dt,const 
                 p.gaze->lookAt(glm::inverse(facing)*(glm::vec3(*head)-p.node->transform().position)/float(humanScale));
             else p.gaze->release();
         }
-        const char* clip=w.activity==r1::Activity::Fight&&w.closing?"run":r1::clipOf(w.activity);
+        const char* clip=w.activity==r1::Activity::Walk&&dogOwnerWaiting(tile,i)?"idle":
+                         w.activity==r1::Activity::Fight&&w.closing?"run":r1::clipOf(w.activity);
         if(std::strcmp(clip,p.clip)!=0){p.animator->play(clip);p.clip=clip;}
         // Animation LOD: a pose every frame close by; further out the pose
         // is resampled at 15, 8 and 4 Hz and held in between, which costs

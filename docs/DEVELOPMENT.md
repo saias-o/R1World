@@ -69,6 +69,8 @@ Les exécutables de test sont sous `game/generated/native-tests/`.
 | Profil et visibilité photo | CTest `world_player_profile`, `world_photo_detection` |
 | Faune physique et poses sauvées | Cible `r1_animal_physics_test` |
 | Poses d'oiseaux | Cible `r1_bird_animation_test` |
+| Chiens et interactions | CTest `world_dog_rules`, groupes générateur `Fauna` et `Crowd` |
+| Animations canines | Cible `r1_dog_animation_test`, puis `generated/native-tests/r1_dog_animation_test.exe game` depuis la racine |
 | Microgestes VR sans casque | Cible `r1_xr_gesture_test` |
 | Véhicules | `powershell -File game/tools/verify_vehicle_runtime.ps1` |
 | Poses moto | `python game/tools/verify_motorcycle_pose.py` |
@@ -80,6 +82,40 @@ Les builds, tests CPU, inspections de fichiers et captures vérifient des aspect
 différents. Pour une modification visuelle, inspecter le rendu du jeu.
 Pour une performance, mesurer le build optimisé sur le matériel concerné.
 Les résultats d'une séance antérieure ne remplacent pas une exécution courante.
+
+Les smokes chiens s'exécutent après les animations et la physique pour mesurer
+la pose rendue : marche d'un résident réel, maintien pendant la caresse,
+poignet à moins de 12 cm de l'os de tête, pieds à moins de 2 cm de leurs appuis,
+laisse sous sa longueur maximale et restauration du personnage. Point de
+départ qualifié : Paris `2.34723 48.8601`, heure forcée à 14 h ; utiliser
+`2.34788 48.8593` pour la capture du duo en Toaster. Les proxys fermés vérifient
+le fonctionnement avec les observations en cache. Ces passages ne qualifient
+pas les longs parcours ni les performances MX450 (PLAN, Dogs update).
+
+Contrôle du 9 novembre 2026 : 12 tests Fauna, 26 Crowd, 5 Birds, 9 tests Python
+des animaux, `world_dog_rules`, les poses moto et la physique des 136 modèles
+passent. Les parcours chiens rendent les appuis et la main après simulation.
+Le profil Standard local (`generated/dog-standard-profile.json`) mesure
+`World/Dogs` sur 608 appels : moyenne 0,049 ms, p95 0,093 ms, maximum 2,114 ms,
+chargement inclus. Il mesure ce module sur ce passage ; il ne constitue pas
+une comparaison avant/après ni une qualification du portable de référence.
+
+Le test d'animation charge les vrais rigs LOD0/LOD1 des trois modèles canins,
+vérifie la continuité de phase aux changements de vitesse, l'assise/relevé et
+la reprise par le ragdoll. Sur une trajectoire droite à 0,75 puis 1,3 m/s, le
+cumul de déplacement horizontal pendant les contacts mesurés passe de 0,685 à
+0,058 m pour le wolfhound (−91,5 %) et de 1,108 à 0,596 m pour les mastiffs
+(−46,2 %). Ce sont des cumuls sur plusieurs appuis, pas une erreur maximale
+par patte ; ils ne garantissent pas l'absence de glissement en toute situation.
+
+Pour enregistrer les poses réellement rendues, définir `R1WORLD_DOG_REVIEW`
+avec un dossier absolu en plus de `R1WORLD_DOG_SMOKE=1`. Le smoke filme un
+résident normal, une pause de reniflement, la caresse complète puis la reprise,
+sans interface, à pas fixe 1/60 s. Les PNG numérotés sont sous `frames/` ;
+assembler avec `ffmpeg -framerate 60 -i frames/%05d.png -c:v libx264 -pix_fmt
+yuv420p review.mp4`. Utiliser un dossier neuf à chaque passage. La caméra de
+contrôle vérifie la visibilité par raycast. Le mode capture n'est pas une
+mesure de performance ; profiler séparément en temps réel.
 
 ## Smoke en jeu et mode hors ligne
 
@@ -110,6 +146,8 @@ les retirer avant de relancer des téléchargements.
 | `R1WORLD_MENU_SMOKE=1` | Menu seul : clics, maintien, bornes et reset |
 | `R1WORLD_PHOTO_SMOKE=1` | Captures, profil isolé, portfolio, équipement et viewer |
 | `R1WORLD_PHOTO_ANIMAL_SMOKE=1` | Détection d'un animal réel et filtre d'espèce |
+| `R1WORLD_DOG_SMOKE=1` | Promeneur réel, suivi, rebasage, action F, arrêt du chien, contact de la main et longueur de laisse |
+| `R1WORLD_DOG_SMOKE=stray` | Même interaction sur un chien errant réellement placé par la faune |
 | `R1WORLD_RETAIL_SMOKE=1` | Magasin : entrée, sortie, éviction et reconstruction |
 | `R1WORLD_INTERIOR_SMOKE=home\|school\|office\|police\|garage` | Recette d'intérieur |
 | `R1WORLD_WADE_SMOKE='<lon> <lat>'` | Parcours sur support au-dessus de l'eau sans passer en nage |
@@ -177,6 +215,7 @@ Des variables ciblent les captures de scénarios :
 - `R1WORLD_FLY_SHOT` et `R1WORLD_FLY_SHOT_AT=stand|climb|stop|heli-stand|heli|jump`.
 - `R1WORLD_POLICE_CAPTURE`, `R1WORLD_ROCKET_CAPTURE`, `R1WORLD_DEBUG_SHOT`.
 - `R1WORLD_FAUNA_SHOT` et `R1WORLD_FAUNA_SHOT_SPECIES`.
+- `R1WORLD_DOG_SHOT` avec `R1WORLD_DOG_SMOKE=1` pour inspecter la caresse et la laisse.
 - `R1WORLD_CAPTURE_LAUNCHER=side|front|down` pour inspecter l'arme.
 
 `tools/gallery.py` capture les vues nommées de son catalogue avec cadrage,
@@ -197,6 +236,41 @@ ou [japonaises](JAPAN_UPDATE.md).
 Pour les assets humains : `python -m r1.human_views lods` et
 `python -m r1.human_impostor`, depuis `game/` avec `PYTHONPATH=tools`.
 Les outils d'asset peuvent demander NumPy, Pillow, ModernGL et Blender.
+
+Pour les bâtiments : après `sh native/build_tools.sh` depuis `game/`,
+`generated/tools/r1building.exe --game . --out generated/building-review/models`
+exporte les trois LOD de cinq cas fixes, avec leurs coûts dans `geometry.json`.
+`python tools/review_buildings.py` les photographie avec le runtime Vulkan
+du moteur et produit `generated/building-review/after/index.html`. Le rendu
+est à lumière fixe, GI désactivée : il vérifie les formes et matériaux,
+pas le budget du jeu. Le GLB d'inspection ne transporte pas les paramètres
+de variation/parallaxe C++ ; les captures en jeu restent nécessaires.
+`--models <répertoire> --variant before` photographie des exports antérieurs.
+`python -m r1.surfaces --window-metadata` recalcule les rectangles UV des modules
+depuis les cartes de hauteur installées, sans modifier les textures.
+
+Qualification locale du 6 novembre 2026 : les cinq modèles de `r1building`
+gardent exactement leurs nombres de triangles Mid/Far (douze en Far), et
+douze vues natives couvrent pierre, brique, bois et verre. À Rivoli, caméra,
+heure et météo fixes, Standard 1920 × 1080 sur RTX 4070, la queue de 300 frames
+hors lecture finale du dernier passage donne avant/après : moyenne
+11,83/12,63 ms, p95 14,60/15,01 ms, GPU 4,04/4,15 ms. Le maximum passe
+de 18,23 à 22,38 ms. Les passages antérieurs variaient dans l'autre sens :
+ne pas annoncer une amélioration ni une neutralité FPS sur cette seule vue.
+Les corps physiques passent de 501 à 316 avec le regroupement des coques.
+Le parcours perf `walk`
+et le smoke complet passent hors ligne. Les rapports sont sous
+`generated/building-review/` ; ils ne qualifient pas la cible MX450.
+Les groupes ciblés du générateur donnent 124 passages et deux tests Cook
+sans leurs observations locales (Grenoble `27038_26176`, Paris `27771_23987`).
+
+Le contrôle Toaster des bâtiments est inclus dans tous les smokes : il refuse
+un LOD0 démarré, prêt ou conservant des meshes, même cachés. La capture
+`R1WORLD_SMOKE_QUALITY=toaster` à Rivoli affiche Near/Mid/Far=0/1545/1829.
+Le parcours `R1WORLD_PERF_SMOKE=walk` avec `R1WORLD_QUALITY_SWITCH_SMOKE=1`
+passe ses 24 basculements Standard/Toaster. Les traces de cette qualification
+montrent zéro upload LOD0 dans les frames Toaster, avec reprise des uploads en
+Standard (`generated/building-review/toaster-validation.json`).
 
 ## Journaux, profils et fichiers locaux
 
@@ -228,6 +302,46 @@ budget de frame mondial.
 Les journaux, captures intermédiaires, anciens exports de test et sauvegardes
 de paquets ne font pas partie des sources. Ne pas appliquer un nettoyage
 global du cache : il contient aussi de la progression persistante.
+
+### Contrôle des toitures et détails ruraux
+
+Depuis la racine, après construction des outils :
+
+```powershell
+python game/tools/review_buildings.py --samples slate tile rural --roof-view
+python game/tools/review_buildings.py --samples rural --roof-view --rear-view --variant rural-rear
+```
+
+La fixture GLB contrôle textures, silhouettes et masque des feuilles ; elle
+ne transporte pas le POM ni la variation du matériau C++. Les captures du jeu
+restent nécessaires. Les détails inférés sont lisibles dans
+`models/geometry.json`, sous `appearance.ruralDetails`. Le témoin rural utilise
+une graine déterministe avec cheminée et plantes grimpantes, sans forcer ces
+détails dans le monde.
+
+Validation du lot initial de toitures : 77 tests ciblés (bâtiments, façades, gabarits, surfaces,
+jardins, orientation, déterminisme). Capture rurale 1080p sur RTX 4070 :
+10,15 ms/frame en moyenne et 3,53 ms GPU sur les 300 dernières frames, p95
+14,66 ms. Une tuile attendait encore OSM hors ligne ; cette mesure ne prouve
+ni une absence de régression ni la qualification MX450. Les close scans ajoutent
+jusqu'à 40 Mio avec mips si les trois familles sont simultanément résidentes.
+
+Le lot d'usure (générateur 66) passe 78 tests ciblés. La maison témoin rurale
+ajoute 496 triangles de localisation des traces ; ses Near/Mid/Far comptent
+1758/14/12 triangles, contre 1138/14/12 avant l'usure et la densification du
+feuillage. Aucun matériau ni allocation de texture supplémentaire dans ce lot.
+La capture du jeu au même point donne 9,99 ms image, p95 14,83 ms, et 3,59 ms
+GPU sur RTX 4070 à 1080p, avec la même tuile OSM encore provisoire. Les traces
+brutes sont dans `generated/building-review/weathering-world.json` ; les scènes
+animées ne sont pas une référence figée permettant de garantir une absence de
+régression sur la cible MX450.
+
+Le contrôle natif a révélé que l'import glTF ignorait `COLOR_0`. Le moteur
+importe maintenant son RGB linéaire, vérifié en float/u8/u16 normalisés,
+VEC3/VEC4, en synchrone et via worker. Les tests moteur suivants passent :
+`saida_scene_streaming_tests`, `--vertex-colors` et `--gltf`. L'alpha de sommet
+reste une limite explicite du format RGB du moteur ; les cartes végétales
+emploient le masque alpha de leur texture.
 
 ## Distribution
 

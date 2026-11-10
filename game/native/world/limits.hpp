@@ -2,6 +2,7 @@
 #include "geography.hpp"
 #include "gen/crowd.hpp"
 #include "police.hpp"
+#include "dog_rules.hpp"
 #include <cstdint>
 
 namespace r1::world {
@@ -131,7 +132,7 @@ constexpr uint32_t kTileStaticBodies=1536;
 // The animals a tile pools (World::readFauna), a box each: two pigeon flocks
 // of up to 16 and the birds and beasts around them.
 constexpr size_t kFaunaSlots=48;
-constexpr uint32_t kTileMovingBodies=uint32_t(kTrafficCars+kCrowdPeople+r1::Crowd::kVehicleEscapeSlots+kFaunaSlots);
+constexpr uint32_t kTileMovingBodies=uint32_t(kTrafficCars+kCrowdPeople+r1::Crowd::kVehicleEscapeSlots+kFaunaSlots+dogs::kPerTile);
 // The ring near a pole, plus the tile kept under the player through a teleport.
 constexpr uint32_t kResidentTiles=uint32_t(kPolarTiles)+1;
 // Two open interiors of at most 128 fixtures each (gen/interior_uses.cpp) with
