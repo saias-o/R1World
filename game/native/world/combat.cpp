@@ -61,7 +61,7 @@ void World::Impl::setupCombat() {
     }
     effects.build(engine.sceneTree().world());
     sounds.load();
-    for(const char* path:{kWindSound,kFlutterSound,kOpeningSound})
+    for(const char* path:{kFlutterSound,kOpeningSound})
         if(!saida::AudioManager::get().preload(path))
             saida::Log::error("[World arrival] missing sound ",path," (python -m r1.arrival_sounds): the fall will be silent");
     buildRockets();

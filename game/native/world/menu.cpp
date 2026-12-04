@@ -250,7 +250,7 @@ void World::Impl::showMap(bool show) {
     if(show&&drop.phase!=Drop::None) {
         if(arrivalUi)arrivalUi->setEnabled(false);
         auto& audio=saida::AudioManager::get();
-        for(auto id:{windSound,flutterSound})if(id!=saida::kInvalidAudioID&&audio.isPlaying(id))audio.pause(id);
+        if(flutterSound!=saida::kInvalidAudioID&&audio.isPlaying(flutterSound))audio.pause(flutterSound);
     }
     menu=show;style("menu","display",show?"block":"none");style("hud","display",show?"none":"block");
     optionsOpen=false;style("options-screen","display","none");

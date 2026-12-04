@@ -1157,7 +1157,6 @@ class World::Impl : public Rml::EventListener {
         }
     } drop;
     static constexpr const char* kParachuteModel="assets/models/external/parachute/parachute.glb";
-    static constexpr const char* kWindSound="assets/audio/arrival/wind_freefall.wav";
     static constexpr const char* kFlutterSound="assets/audio/arrival/canopy_flutter.wav";
     static constexpr const char* kOpeningSound="assets/audio/arrival/canopy_open.wav";
     // What the fade waits for beyond the ground, the buildings and the
@@ -1178,7 +1177,7 @@ class World::Impl : public Rml::EventListener {
     glm::vec3 canopyRest{0},canopyGround{0}; glm::quat canopyTurn{1,0,0,0};
     bool canopyMissingSaid=false;
     saida::WebCanvasNode* arrivalUi=nullptr;
-    saida::AudioID windSound=saida::kInvalidAudioID,flutterSound=saida::kInvalidAudioID;
+    saida::AudioID flutterSound=saida::kInvalidAudioID;
     bool dropSoundSaid=false;
     float sceneFov=62.f;
     // A camera handed from one rig to the other eases between them.

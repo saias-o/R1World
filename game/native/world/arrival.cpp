@@ -77,7 +77,7 @@ void World::Impl::startDrop() {
 
 void World::Impl::endDrop() {
     auto& audio=saida::AudioManager::get();
-    for(auto* id:{&windSound,&flutterSound})if(*id!=saida::kInvalidAudioID){audio.stop(*id);*id=saida::kInvalidAudioID;}
+    if(flutterSound!=saida::kInvalidAudioID){audio.stop(flutterSound);flutterSound=saida::kInvalidAudioID;}
     if(canopyNode){canopyNode->queueFree();canopyNode=nullptr;}
     canopyFold=-1;
     if(drop.armed)releaseDropPose();
@@ -334,20 +334,9 @@ void World::Impl::updateDropSounds(double dt) {
         } else if(!audio.isPlaying(id))audio.resume(id);
         audio.setVolume(id,volume);
     };
-    const double tau=drop.clock.seconds;
-    // The wind rises as the globe comes down, roars at terminal speed and
-    // drops away under the canopy; then the fabric's flutter.
-    double wind=0,flutter=0;
-    if(drop.phase==Drop::Zoom)wind=.5*smooth((tau-(kZoomSeconds-3.))/3.);
-    else if(drop.phase==Drop::Fall) {
-        const double v=std::hypot(fallSpeed(tau),drop.fall.speed())/kTerminal;
-        wind=.75*std::min(1.2,v*v);
-    } else if(drop.phase==Drop::Canopy) {
-        wind=.75*std::pow(std::clamp(drop.canopy.sink/kTerminal,0.,1.),2.)*(1-smooth(drop.canopy.age/1.5));
-        flutter=.45*drop.canopy.inflation();
-    }
+    // No wind during the arrival: only the fabric's flutter under the canopy.
+    const double flutter=drop.phase==Drop::Canopy?.45*drop.canopy.inflation():0.;
     (void)dt;
-    loop(windSound,kWindSound,float(wind));
     loop(flutterSound,kFlutterSound,float(flutter));
 }
 
@@ -457,7 +446,7 @@ void World::Impl::landDrop(bool wet,double ground) {
         canopyGround=glm::vec3(origin.local(ecef(ahead.x,ahead.y,tile(ahead.x,ahead.y)?height(ahead.x,ahead.y,alt):alt)));
     }
     auto& audio=saida::AudioManager::get();
-    for(auto* id:{&windSound,&flutterSound})if(*id!=saida::kInvalidAudioID){audio.stop(*id);*id=saida::kInvalidAudioID;}
+    if(flutterSound!=saida::kInvalidAudioID){audio.stop(flutterSound);flutterSound=saida::kInvalidAudioID;}
     const double seconds=msSince(drop.started)/1000.;
     saida::Log::info("[World arrival] landed ",seconds," s after Go (",tau-drop.openedAt," s under the canopy) at ",lon,", ",lat,
                      wet?" in the water":"",", ",away," m from the ground chosen, at ",sink," m/s; frames: ",drop.smoothness());
