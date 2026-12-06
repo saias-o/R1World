@@ -1,0 +1,302 @@
+[
+ {
+  "key": "kr-gwanghwamun",
+  "country": "KR",
+  "village": "Séoul — Gwanghwamun",
+  "camera": [
+   126.976707,
+   37.575145,
+   1.65
+  ],
+  "heading": 6.3,
+  "pitch": 2,
+  "bearing": "GPS EXIF publié ; cap calculé de la caméra vers l'ancre du monument.",
+  "local": "2023-12-21T10:00:00+09:00",
+  "weather": [
+   0.0,
+   0,
+   30000
+  ],
+  "focal35": 24,
+  "size": [
+   1200,
+   900
+  ],
+  "optics": "EXIF : 24 mm équivalent ; rapport 4608:3456. Horloge EXIF incohérente (23:25) : 10:00 retenu.",
+  "reference": "https://commons.wikimedia.org/wiki/File:Gwanghwamun_December_2023.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Gwanghwamun_December_2023.jpg",
+  "author": "Huntsmanleader",
+  "license": "CC0",
+  "note": "Porte reconstruite en 2010, socle mesuré sur OSM. Hauteur de caméra estimée."
+ },
+ {
+  "key": "kr-geunjeongjeon",
+  "country": "KR",
+  "village": "Séoul — Geunjeongjeon (Gyeongbokgung)",
+  "camera": [
+   126.977025,
+   37.5778083,
+   1.65
+  ],
+  "heading": 357.8,
+  "pitch": 4,
+  "bearing": "GPS EXIF publié ; cap calculé vers l'ancre du pavillon.",
+  "local": "2024-06-05T09:09:51+09:00",
+  "weather": [
+   0.05,
+   0,
+   30000
+  ],
+  "focal35": 24,
+  "size": [
+   1280,
+   720
+  ],
+  "optics": "EXIF : 24 mm (plein format) ; rapport 6402:3601.",
+  "reference": "https://commons.wikimedia.org/wiki/File:Front_view_of_the_Imperial_Throne_Hall_Geunjeongjeon_at_Gyeongbokgung_Palace_with_blue_sky_in_Seoul.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Front_view_of_the_Imperial_Throne_Hall_Geunjeongjeon_at_Gyeongbokgung_Palace_with_blue_sky_in_Seoul.jpg",
+  "author": "Basile Morin",
+  "license": "CC BY-SA 4.0",
+  "note": "Cour, galerie et terrasses dessinées par la recette ; photo de référence de la recette."
+ },
+ {
+  "key": "kr-bukchon",
+  "country": "KR",
+  "village": "Séoul — Bukchon, ruelle hanok",
+  "camera": [
+   126.9838378,
+   37.5824577,
+   1.65
+  ],
+  "heading": 163,
+  "pitch": 0,
+  "bearing": "GPS EXIF publié (37.582485, 126.98395) à 10 m de la ruelle, à l'intérieur d'un hanok cartographié : caméra ramenée sur l'axe OSM de la ruelle (way 244507339) ; cap 163°, vers le sud d'après l'éclairage du matin.",
+  "local": "2024-06-04T06:05:50+09:00",
+  "weather": [
+   0.0,
+   0,
+   30000
+  ],
+  "focal35": 18,
+  "size": [
+   1280,
+   822
+  ],
+  "optics": "EXIF : 18 mm (plein format) ; rapport 5978:3841.",
+  "reference": "https://commons.wikimedia.org/wiki/File:Bukchon-ro_11-gil_street_with_hanok_houses_in_Bukchon_Hanok_Village_Seoul.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Bukchon-ro_11-gil_street_with_hanok_houses_in_Bukchon_Hanok_Village_Seoul.jpg",
+  "author": "Basile Morin",
+  "license": "CC BY-SA 4.0",
+  "note": "Règle résidentielle kr.bukchon.hanok et profil KR_BUKCHON. Murs décorés et ferronneries non reproduits."
+ },
+ {
+  "key": "kr-cheomseongdae",
+  "country": "KR",
+  "village": "Gyeongju — Cheomseongdae",
+  "camera": [
+   129.2190369,
+   35.8345544,
+   1.65
+  ],
+  "heading": 344,
+  "pitch": 12,
+  "bearing": "Position reconstituée : 17 m devant la fenêtre (16° est du sud), d'après le cadrage ; GPS de la fiche incohérent avec la vue.",
+  "local": "2022-10-06T15:55:11+09:00",
+  "weather": [
+   0.6,
+   0,
+   30000
+  ],
+  "focal35": 46,
+  "size": [
+   800,
+   1120
+  ],
+  "optics": "EXIF : 29 mm sur APS-C (46 mm équivalent) ; rapport 3399:4759.",
+  "reference": "https://commons.wikimedia.org/wiki/File:Cheomseongdae_Observatory_01.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/9/97/Cheomseongdae_Observatory_01.jpg",
+  "author": "Bernard Gagnon",
+  "license": "CC0",
+  "note": "Photo de référence de la recette."
+ },
+ {
+  "key": "kr-bulguksa",
+  "country": "KR",
+  "village": "Gyeongju — Bulguksa, Dabotap",
+  "camera": [
+   129.3323199,
+   35.7899233,
+   1.65
+  ],
+  "heading": 312,
+  "pitch": 15,
+  "bearing": "Position reconstituée : 12 m au sud-est de la pagode, d'après le cadrage ; le GPS de la fiche est celui de la pagode. Point vérifié hors des bâtiments OSM.",
+  "local": "2022-10-06T12:01:54+09:00",
+  "weather": [
+   0.7,
+   0,
+   30000
+  ],
+  "focal35": 26,
+  "size": [
+   800,
+   1238
+  ],
+  "optics": "EXIF : 26 mm équivalent ; rapport 2268:3510.",
+  "reference": "https://commons.wikimedia.org/wiki/File:Dabotap_Pagoda_01.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Dabotap_Pagoda_01.jpg",
+  "author": "Bernard Gagnon",
+  "license": "CC0",
+  "note": "Photo de référence de la recette ; Seokgatap est à 22 m à l'ouest."
+ },
+ {
+  "key": "kr-paldalmun",
+  "country": "KR",
+  "village": "Suwon — Paldalmun",
+  "camera": [
+   127.0167734,
+   37.2769671,
+   1.65
+  ],
+  "heading": 359.1,
+  "pitch": 3,
+  "bearing": "Position reconstituée : 70 m au sud sur l'axe de la porte, d'après le cadrage.",
+  "local": "2024-09-29T09:06:07+09:00",
+  "weather": [
+   0.1,
+   0,
+   30000
+  ],
+  "focal35": 40,
+  "size": [
+   1200,
+   800
+  ],
+  "optics": "Focale non publiée, estimée à 40 mm équivalent.",
+  "reference": "https://commons.wikimedia.org/wiki/File:Paldalmun_20240929_001.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Paldalmun_20240929_001.jpg",
+  "author": "Mobius6",
+  "license": "CC BY-SA 4.0",
+  "note": "Photo de référence de la recette."
+ },
+ {
+  "key": "kp-ryugyong",
+  "country": "KP",
+  "village": "Pyongyang — hôtel Ryugyong depuis le canal Pothonggang",
+  "camera": [
+   125.7257528,
+   39.0240167,
+   1.65
+  ],
+  "heading": 32,
+  "pitch": 3,
+  "bearing": "GPS et direction EXIF publiés (33,7°) ; cap de 32° ajusté sur le cadrage.",
+  "local": "2018-10-13T10:29:09+09:00",
+  "weather": [
+   0.1,
+   0,
+   20000
+  ],
+  "focal35": 29,
+  "size": [
+   1200,
+   900
+  ],
+  "optics": "EXIF : 29 mm équivalent ; rapport 4032:3024.",
+  "reference": "https://commons.wikimedia.org/wiki/File:Pothonggang_Canal_and_Ryugyong_Hotel.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/8/83/Pothonggang_Canal_and_Ryugyong_Hotel.jpg",
+  "author": "Christophe95",
+  "license": "CC BY-SA 4.0",
+  "note": "Silhouette à 1,45 km."
+ },
+ {
+  "key": "kp-arch",
+  "country": "KP",
+  "village": "Pyongyang — Arc de triomphe",
+  "camera": [
+   125.7527765,
+   39.0440474,
+   1.65
+  ],
+  "heading": 27,
+  "pitch": 12,
+  "bearing": "Position reconstituée : 78 m au sud-sud-ouest du centre de l'arc, d'après le cadrage.",
+  "local": "2015-10-09T13:42:17+08:30",
+  "weather": [
+   0.1,
+   0,
+   30000
+  ],
+  "focal35": 19,
+  "size": [
+   1200,
+   795
+  ],
+  "optics": "EXIF : 19 mm équivalent ; heure EXIF lue comme heure d'Europe centrale.",
+  "reference": "https://commons.wikimedia.org/wiki/File:0643_-_Nordkorea_2015_-_Pj%C3%B6ngjang_-_Triumphbogen_(22781888920).jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/1/12/0643_-_Nordkorea_2015_-_Pj%C3%B6ngjang_-_Triumphbogen_%2822781888920%29.jpg",
+  "author": "Uwe Brodrecht",
+  "license": "CC BY-SA 2.0",
+  "note": "Photo de référence de la recette."
+ },
+ {
+  "key": "kp-taedongmun",
+  "country": "KP",
+  "village": "Pyongyang — Taedongmun",
+  "camera": [
+   125.757111,
+   39.0225116,
+   1.65
+  ],
+  "heading": 283.0,
+  "pitch": 6,
+  "bearing": "Position reconstituée : 32 m devant la façade est, d'après le cadrage.",
+  "local": "2010-10-08T12:00:00+09:00",
+  "weather": [
+   0.4,
+   0,
+   20000
+  ],
+  "focal35": 28,
+  "size": [
+   1200,
+   900
+  ],
+  "optics": "Sans EXIF ; focale estimée à 28 mm équivalent ; heure inconnue.",
+  "reference": "https://commons.wikimedia.org/wiki/File:Taedong_Gate,_Pyongyang_(5063216865).jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Taedong_Gate%2C_Pyongyang_%285063216865%29.jpg",
+  "author": "David Stanley",
+  "license": "CC BY 2.0",
+  "note": "Photo de référence de la recette."
+ },
+ {
+  "key": "kp-party",
+  "country": "KP",
+  "village": "Pyongyang — monument de la Fondation du Parti",
+  "camera": [
+   125.775153,
+   39.0278529,
+   1.65
+  ],
+  "heading": 90,
+  "pitch": 6,
+  "bearing": "Position reconstituée : 115 m à l'ouest sur l'axe de l'esplanade.",
+  "local": "2014-03-17T11:07:54+09:00",
+  "weather": [
+   0.8,
+   0,
+   15000
+  ],
+  "focal35": 27,
+  "size": [
+   1200,
+   892
+  ],
+  "optics": "EXIF : 4,8 mm sur capteur 1/2,3\" (27 mm équivalent).",
+  "reference": "https://commons.wikimedia.org/wiki/File:Party-Foundation-Monument.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Party-Foundation-Monument.jpg",
+  "author": "Bjørn Christian Tørrissen",
+  "license": "CC BY-SA 3.0",
+  "note": "Photo de référence de la recette."
+ }
+]

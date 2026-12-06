@@ -75,6 +75,11 @@
             "path": "assets/world/relief/10_-70.r1relief",
             "type": "Unknown"
         },
+        "10140186841861178959": {
+            "hash": 3578013698797051079,
+            "path": "assets/world/landmarks/ryugyong_hotel-r3-lod2.glb",
+            "type": "Mesh"
+        },
         "10142742155815666074": {
             "hash": 6271810807875847883,
             "path": "assets/world/relief/20_170.r1relief",
@@ -151,13 +156,18 @@
             "type": "Unknown"
         },
         "10248195317734954345": {
-            "hash": 10760799465727370530,
+            "hash": 17985287274740099072,
             "path": "assets/animals/TABLEAU_COMPLET.md",
             "type": "Unknown"
         },
         "10251819809601361931": {
             "hash": 10716123527285187602,
             "path": "assets/models/signs/fr_b14_30-urban-r1.glb",
+            "type": "Mesh"
+        },
+        "10253900342722107455": {
+            "hash": 9387172638060788621,
+            "path": "assets/world/landmarks/gwanghwamun-r3-lod2.glb",
             "type": "Mesh"
         },
         "10256794250704656884": {
@@ -181,7 +191,7 @@
             "type": "Texture"
         },
         "10272725926259406688": {
-            "hash": 168143939345754106,
+            "hash": 4683599555961049338,
             "path": "assets/animals/EXPANSION.md",
             "type": "Unknown"
         },
@@ -236,7 +246,7 @@
             "type": "Mesh"
         },
         "10379845442472482376": {
-            "hash": 13822747223851575887,
+            "hash": 16530058456102559581,
             "path": "assets/animals/licenses/terra-magna-art.txt",
             "type": "Unknown"
         },
@@ -248,6 +258,11 @@
         "10387598513886992220": {
             "hash": 8731574179328404806,
             "path": "assets/animals/horse_breed-lod1.glb",
+            "type": "Mesh"
+        },
+        "10393419062844119643": {
+            "hash": 15240500702570102558,
+            "path": "assets/world/landmarks/n_seoul_tower-r3.glb",
             "type": "Mesh"
         },
         "1039543789923029": {
@@ -700,6 +715,11 @@
             "path": "assets/models/external/nature_cards/broadleaf.png",
             "type": "Texture"
         },
+        "11084086299770754009": {
+            "hash": 6280560278390206282,
+            "path": "assets/world/landmarks/heunginjimun-r3-lod1.glb",
+            "type": "Mesh"
+        },
         "11087779563444538143": {
             "hash": 14858742006671085895,
             "path": "assets/models/signs/street/glyph_004e-r1.glb",
@@ -860,9 +880,19 @@
             "path": "assets/textures/surfaces/sand_beach_albedo.jpg",
             "type": "Texture"
         },
+        "11385354214397422022": {
+            "hash": 9972598227673183990,
+            "path": "assets/world/landmarks/party_founding_monument-r3.glb",
+            "type": "Mesh"
+        },
         "11398555317651522945": {
             "hash": 961690628442393332,
             "path": "assets/animals/wasp_realistic.glb",
+            "type": "Mesh"
+        },
+        "11411098442504572439": {
+            "hash": 14108474766443444949,
+            "path": "assets/world/landmarks/taedongmun-r3-lod1.glb",
             "type": "Mesh"
         },
         "1142104804982393000": {
@@ -983,6 +1013,11 @@
         "11588404227089191951": {
             "hash": 11436723440650764240,
             "path": "assets/animals/camel_coat3.glb",
+            "type": "Mesh"
+        },
+        "11597377757571632425": {
+            "hash": 5491851226650713041,
+            "path": "assets/world/landmarks/party_founding_monument-r3-lod1.glb",
             "type": "Mesh"
         },
         "11603247020258220414": {
@@ -1348,6 +1383,11 @@
         "121688710059543883": {
             "hash": 7615004534226410681,
             "path": "assets/models/signs/us_r2-1_20-rural-r1.glb",
+            "type": "Mesh"
+        },
+        "12178030695649676574": {
+            "hash": 15718486222755835214,
+            "path": "assets/world/landmarks/lotte_world_tower-r3-lod2.glb",
             "type": "Mesh"
         },
         "12180150950576069459": {
@@ -1840,6 +1880,11 @@
             "path": "assets/animals/elephant_african_forest-lod1.glb",
             "type": "Mesh"
         },
+        "13003502397553599485": {
+            "hash": 1624068938172339005,
+            "path": "assets/world/landmarks/n_seoul_tower-r3-lod2.glb",
+            "type": "Mesh"
+        },
         "13024830826929421720": {
             "hash": 10605255525048580068,
             "path": "assets/world/relief/40_170.r1relief",
@@ -1960,6 +2005,11 @@
             "path": "assets/world/landmarks/tokyo_tower-r3-lod2.glb",
             "type": "Mesh"
         },
+        "13174161389269519614": {
+            "hash": 3577811660714630899,
+            "path": "assets/world/landmarks/ryugyong_hotel-r3.glb",
+            "type": "Mesh"
+        },
         "13174548395661913604": {
             "hash": 490810565020963423,
             "path": "assets/animals/horse_lusitano_coat7.glb",
@@ -2055,6 +2105,11 @@
             "path": "assets/models/vehicles/police_far.glb",
             "type": "Mesh"
         },
+        "13349151218061477672": {
+            "hash": 8253288438599899479,
+            "path": "assets/world/landmarks/geunjeongjeon-r3-lod2.glb",
+            "type": "Mesh"
+        },
         "13355189702603770527": {
             "hash": 6271810807875847883,
             "path": "assets/world/relief/-40_90.r1relief",
@@ -2126,7 +2181,7 @@
             "type": "Unknown"
         },
         "13480364717534940084": {
-            "hash": 16546652815688989298,
+            "hash": 1612947687280066496,
             "path": "assets/animals/ATTRIBUTION.md",
             "type": "Unknown"
         },
@@ -2164,6 +2219,11 @@
             "hash": 6271810807875847883,
             "path": "assets/world/relief/-60_40.r1relief",
             "type": "Unknown"
+        },
+        "13599648377617003784": {
+            "hash": 10555119117232951719,
+            "path": "assets/world/landmarks/n_seoul_tower-r3-lod1.glb",
+            "type": "Mesh"
         },
         "13619792473250150847": {
             "hash": 6271810807875847883,
@@ -2319,6 +2379,11 @@
             "hash": 13568155010659362153,
             "path": "assets/world/relief/-40_150.r1relief",
             "type": "Unknown"
+        },
+        "13824420456750192359": {
+            "hash": 426331940898538024,
+            "path": "assets/world/landmarks/paldalmun-r3-lod2.glb",
+            "type": "Mesh"
         },
         "13831206957248338408": {
             "hash": 2877875873424678174,
@@ -2480,6 +2545,11 @@
             "path": "assets/models/signs/street/glyph_004f-r1.glb",
             "type": "Mesh"
         },
+        "14092496063212743406": {
+            "hash": 14690944810333986467,
+            "path": "assets/world/landmarks/party_founding_monument-r3-lod2.glb",
+            "type": "Mesh"
+        },
         "14097804932670388044": {
             "hash": 12910784062495280016,
             "path": "assets/animals/horse_lusitano_coat5.glb",
@@ -2600,6 +2670,11 @@
             "path": "assets/world/relief/50_80.r1relief",
             "type": "Unknown"
         },
+        "14411343109147049072": {
+            "hash": 15955723397610157785,
+            "path": "assets/world/landmarks/seokgatap-r3.glb",
+            "type": "Mesh"
+        },
         "14425914618311691364": {
             "hash": 2003544024289037794,
             "path": "assets/world/relief/0_130.r1relief",
@@ -2700,6 +2775,11 @@
             "path": "assets/world/relief/60_-120.r1relief",
             "type": "Unknown"
         },
+        "14628181517635305665": {
+            "hash": 3111674276742346646,
+            "path": "assets/world/landmarks/paldalmun-r3.glb",
+            "type": "Mesh"
+        },
         "14633311874471929293": {
             "hash": 796029264982271168,
             "path": "assets/models/external/kenney_boats/ship_cargo_b.glb",
@@ -2783,6 +2863,11 @@
         "14734878862406601852": {
             "hash": 9205213967527524215,
             "path": "assets/animals/lion-lod1.glb",
+            "type": "Mesh"
+        },
+        "14735690006124560627": {
+            "hash": 7986852099604991062,
+            "path": "assets/world/landmarks/gyeonghoeru-r3.glb",
             "type": "Mesh"
         },
         "14740851399168409499": {
@@ -2909,6 +2994,11 @@
             "hash": 17693240790635765377,
             "path": "assets/models/humans/humans.json",
             "type": "Unknown"
+        },
+        "1493081102274415734": {
+            "hash": 3251554731493767463,
+            "path": "assets/world/landmarks/dabotap-r3-lod1.glb",
+            "type": "Mesh"
         },
         "14945290091975326095": {
             "hash": 12262913424633264486,
@@ -3206,7 +3296,7 @@
             "type": "Mesh"
         },
         "15374812747493576515": {
-            "hash": 14205963879563817699,
+            "hash": 15334837095666256008,
             "path": "assets/world/landmarks/landmarks.json",
             "type": "Unknown"
         },
@@ -3350,6 +3440,11 @@
             "path": "assets/animals/horse_coat9.glb",
             "type": "Mesh"
         },
+        "15578009705475359538": {
+            "hash": 5674018466524590981,
+            "path": "assets/world/landmarks/arch_of_triumph_pyongyang-r3-lod1.glb",
+            "type": "Mesh"
+        },
         "1557929129814296348": {
             "hash": 5023509231941440061,
             "path": "assets/models/external/nature_cards/broadleaf.source.json",
@@ -3384,6 +3479,11 @@
             "hash": 3625867368547404029,
             "path": "assets/world/relief/-40_-70.r1relief",
             "type": "Unknown"
+        },
+        "15615808923493098366": {
+            "hash": 14954816065267643780,
+            "path": "assets/world/landmarks/sungnyemun-r3.glb",
+            "type": "Mesh"
         },
         "15615888076860654901": {
             "hash": 6271810807875847883,
@@ -3495,9 +3595,19 @@
             "path": "assets/world/relief/60_80.r1relief",
             "type": "Unknown"
         },
+        "15841586926214548251": {
+            "hash": 1161996312787812442,
+            "path": "assets/world/landmarks/juche_tower-r3-lod2.glb",
+            "type": "Mesh"
+        },
         "15852081403785450949": {
             "hash": 2722646565587241584,
             "path": "assets/models/external/kenney_nature_kit/quiver_tree_01_1k.gltf",
+            "type": "Mesh"
+        },
+        "1585250349136994377": {
+            "hash": 6985230419978761978,
+            "path": "assets/world/landmarks/juche_tower-r3-lod1.glb",
             "type": "Mesh"
         },
         "15862226242973969454": {
@@ -4110,6 +4220,11 @@
             "path": "assets/models/external/kenney_nature_kit/textures/quiver_tree_01_leaf_arm_1k.jpg",
             "type": "Texture"
         },
+        "17130833794177483431": {
+            "hash": 16913098791415603947,
+            "path": "assets/world/landmarks/paldalmun-r3-lod1.glb",
+            "type": "Mesh"
+        },
         "17139579851476463585": {
             "hash": 147363454518059043,
             "path": "assets/animals/horse_brown_spotted_01-lod1.glb",
@@ -4144,6 +4259,11 @@
             "hash": 1954963383930158184,
             "path": "assets/world/relief/-20_140.r1relief",
             "type": "Unknown"
+        },
+        "17205698847446152308": {
+            "hash": 9528989656213325642,
+            "path": "assets/world/landmarks/taedongmun-r3.glb",
+            "type": "Mesh"
         },
         "17206031431975535750": {
             "hash": 8168474711570661932,
@@ -4278,6 +4398,11 @@
         "17406353232586539262": {
             "hash": 5693581717149432431,
             "path": "assets/animals/goat-lod1.glb",
+            "type": "Mesh"
+        },
+        "1741157292804490801": {
+            "hash": 11141253565378948284,
+            "path": "assets/world/landmarks/gyeonghoeru-r3-lod1.glb",
             "type": "Mesh"
         },
         "1741456328813597619": {
@@ -4545,6 +4670,11 @@
             "path": "assets/world/relief/70_10.r1relief",
             "type": "Unknown"
         },
+        "1788540185561213651": {
+            "hash": 3595407165714362059,
+            "path": "assets/world/landmarks/cheomseongdae-r3.glb",
+            "type": "Mesh"
+        },
         "1789496785065053343": {
             "hash": 15888625047687203389,
             "path": "assets/world/relief/70_-20.r1relief",
@@ -4631,7 +4761,7 @@
             "type": "Mesh"
         },
         "181385611285393960": {
-            "hash": 12065244681112857316,
+            "hash": 5303255265836290605,
             "path": "assets/animals/licenses/CC0-1.0.txt",
             "type": "Unknown"
         },
@@ -4656,7 +4786,7 @@
             "type": "Unknown"
         },
         "18184050926343500723": {
-            "hash": 17731654433290875669,
+            "hash": 13603224147696459438,
             "path": "assets/world/atlas.json",
             "type": "Unknown"
         },
@@ -4773,6 +4903,11 @@
         "183659073216055795": {
             "hash": 7371221168014878065,
             "path": "assets/models/signs/us_r2-1_75-rural-r1.glb",
+            "type": "Mesh"
+        },
+        "18389948454596980138": {
+            "hash": 6632608591678586543,
+            "path": "assets/world/landmarks/gwanghwamun-r3-lod1.glb",
             "type": "Mesh"
         },
         "1839474347090319528": {
@@ -5275,6 +5410,11 @@
             "path": "assets/world/landmarks/st_peters_basilica-r3-lod1.glb",
             "type": "Mesh"
         },
+        "2561661891034418065": {
+            "hash": 12291120593283258015,
+            "path": "assets/world/landmarks/seokgatap-r3-lod1.glb",
+            "type": "Mesh"
+        },
         "2566761186809954812": {
             "hash": 6927020501906543610,
             "path": "assets/animals/wasp_realistic-lod1.glb",
@@ -5480,10 +5620,20 @@
             "path": "assets/models/signs/town/plate_left_1-r1.glb",
             "type": "Mesh"
         },
+        "293122855453330485": {
+            "hash": 11133396864276511616,
+            "path": "assets/world/landmarks/geunjeongjeon-r3.glb",
+            "type": "Mesh"
+        },
         "2933767820708188733": {
             "hash": 6271810807875847883,
             "path": "assets/world/relief/-20_-130.r1relief",
             "type": "Unknown"
+        },
+        "2937074553819329054": {
+            "hash": 14395026298972119754,
+            "path": "assets/world/landmarks/cheomseongdae-r3-lod1.glb",
+            "type": "Mesh"
         },
         "2946645158535582847": {
             "hash": 7493513678474335415,
@@ -5524,6 +5674,11 @@
             "hash": 16312017068431950588,
             "path": "assets/textures/surfaces/mud_mr.jpg",
             "type": "Texture"
+        },
+        "2981288037311533271": {
+            "hash": 11422993075794462197,
+            "path": "assets/world/landmarks/taedongmun-r3-lod2.glb",
+            "type": "Mesh"
         },
         "2993958837842608125": {
             "hash": 17774175793484340749,
@@ -5583,6 +5738,11 @@
         "3148352657432897204": {
             "hash": 6975323515353169387,
             "path": "assets/animals/pony_coat2-lod1.glb",
+            "type": "Mesh"
+        },
+        "3148883875200122508": {
+            "hash": 4036917534671806980,
+            "path": "assets/world/landmarks/heunginjimun-r3-lod2.glb",
             "type": "Mesh"
         },
         "3154644104654527341": {
@@ -5769,6 +5929,16 @@
             "hash": 2487042295987023582,
             "path": "assets/world/relief/-80_170.r1relief",
             "type": "Unknown"
+        },
+        "3472943163771275233": {
+            "hash": 9126623150052382015,
+            "path": "assets/world/landmarks/gyeonghoeru-r3-lod2.glb",
+            "type": "Mesh"
+        },
+        "3487478361345380851": {
+            "hash": 15188745566463912537,
+            "path": "assets/world/landmarks/lotte_world_tower-r3.glb",
+            "type": "Mesh"
         },
         "3496222447963027815": {
             "hash": 10255156354104079615,
@@ -6008,6 +6178,11 @@
         "3909295429217055768": {
             "hash": 10088325518444789219,
             "path": "assets/models/external/understory/grass_medium_02_near.glb",
+            "type": "Mesh"
+        },
+        "3916885132863147904": {
+            "hash": 18278595207598448925,
+            "path": "assets/world/landmarks/juche_tower-r3.glb",
             "type": "Mesh"
         },
         "3916916485640998989": {
@@ -6355,6 +6530,11 @@
             "path": "assets/textures/surfaces/riprap_mr.jpg",
             "type": "Texture"
         },
+        "4528300959058062648": {
+            "hash": 17500398841750605659,
+            "path": "assets/world/landmarks/seokgatap-r3-lod2.glb",
+            "type": "Mesh"
+        },
         "452978390906399402": {
             "hash": 523149749780963759,
             "path": "assets/world/relief/-70_150.r1relief",
@@ -6439,6 +6619,11 @@
             "hash": 6293425953422442901,
             "path": "assets/world/relief/-70_-80.r1relief",
             "type": "Unknown"
+        },
+        "4698884304771007082": {
+            "hash": 8603932203468363721,
+            "path": "assets/world/landmarks/sungnyemun-r3-lod1.glb",
+            "type": "Mesh"
         },
         "4702809106977075163": {
             "hash": 6271810807875847883,
@@ -6916,7 +7101,7 @@
             "type": "Mesh"
         },
         "544228377700163185": {
-            "hash": 12620238542226075641,
+            "hash": 17596289810907323698,
             "path": "assets/animals/licenses/CC-BY-4.0.txt",
             "type": "Unknown"
         },
@@ -7050,6 +7235,11 @@
             "path": "assets/world/relief/-40_30.r1relief",
             "type": "Unknown"
         },
+        "5702395184879011968": {
+            "hash": 9077300719135204131,
+            "path": "assets/world/landmarks/dabotap-r3.glb",
+            "type": "Mesh"
+        },
         "5712385446238358383": {
             "hash": 16080324967756643771,
             "path": "assets/textures/surfaces/soil_arid_albedo.jpg",
@@ -7134,6 +7324,11 @@
             "hash": 6271810807875847883,
             "path": "assets/world/relief/10_-140.r1relief",
             "type": "Unknown"
+        },
+        "5874788164783995253": {
+            "hash": 12560051857220926814,
+            "path": "assets/world/landmarks/ryugyong_hotel-r3-lod1.glb",
+            "type": "Mesh"
         },
         "5877422252118376172": {
             "hash": 11924341943961066323,
@@ -7314,6 +7509,11 @@
             "hash": 9801033151083107209,
             "path": "assets/world/relief/-90_-70.r1relief",
             "type": "Unknown"
+        },
+        "6233999035430167548": {
+            "hash": 17529548598828651794,
+            "path": "assets/world/landmarks/arch_of_triumph_pyongyang-r3.glb",
+            "type": "Mesh"
         },
         "6235128392745334674": {
             "hash": 12064597732207480504,
@@ -7655,6 +7855,11 @@
             "path": "assets/animals/wolf-lod1.glb",
             "type": "Mesh"
         },
+        "6868951087508981566": {
+            "hash": 8510754506518887618,
+            "path": "assets/world/landmarks/dabotap-r3-lod2.glb",
+            "type": "Mesh"
+        },
         "6869734134861420099": {
             "hash": 15988512792514311585,
             "path": "assets/animals/cat_tabby-lod1.glb",
@@ -7691,7 +7896,7 @@
             "type": "Unknown"
         },
         "6903236373358041824": {
-            "hash": 16375608538696896815,
+            "hash": 9010415637843331232,
             "path": "assets/animals/OPTIMISATION.md",
             "type": "Unknown"
         },
@@ -7881,7 +8086,7 @@
             "type": "Mesh"
         },
         "7284285413556316091": {
-            "hash": 9622972608408804,
+            "hash": 3009319291007046842,
             "path": "assets/animals/README.md",
             "type": "Unknown"
         },
@@ -8048,6 +8253,11 @@
         "7532597634492105185": {
             "hash": 5810171641828204635,
             "path": "assets/animals/boar.glb",
+            "type": "Mesh"
+        },
+        "7537130829292964030": {
+            "hash": 9482831055064430898,
+            "path": "assets/world/landmarks/arch_of_triumph_pyongyang-r3-lod2.glb",
             "type": "Mesh"
         },
         "7537605783923696026": {
@@ -8220,6 +8430,11 @@
             "path": "assets/models/external/understory/shrub_01_albedo.png",
             "type": "Texture"
         },
+        "7849552218450765230": {
+            "hash": 476194006349205587,
+            "path": "assets/world/landmarks/gwanghwamun-r3.glb",
+            "type": "Mesh"
+        },
         "7850659110642887715": {
             "hash": 4674240779314912245,
             "path": "assets/models/signs/us_r2-1_60-urban-r1.glb",
@@ -8353,6 +8568,11 @@
         "8072739890648849306": {
             "hash": 15376273595236563215,
             "path": "assets/animals/horse_palomino_02-lod1.glb",
+            "type": "Mesh"
+        },
+        "8080169950616763175": {
+            "hash": 13109086831501803678,
+            "path": "assets/world/landmarks/geunjeongjeon-r3-lod1.glb",
             "type": "Mesh"
         },
         "8085357905247894336": {
@@ -8530,6 +8750,11 @@
             "path": "assets/animals/hawk_coat2-lod1.glb",
             "type": "Mesh"
         },
+        "844909050285248313": {
+            "hash": 6474754979176711550,
+            "path": "assets/world/landmarks/sungnyemun-r3-lod2.glb",
+            "type": "Mesh"
+        },
         "8453146933582653217": {
             "hash": 382952220692759452,
             "path": "assets/textures/surfaces/metal_seam_albedo.jpg",
@@ -8593,6 +8818,11 @@
         "8549532360678801189": {
             "hash": 2467705211204688390,
             "path": "assets/models/signs/fr_b14_20-rural-r1.glb",
+            "type": "Mesh"
+        },
+        "8566367978662088188": {
+            "hash": 15718486222755835214,
+            "path": "assets/world/landmarks/lotte_world_tower-r3-lod1.glb",
             "type": "Mesh"
         },
         "8568623393551103833": {
@@ -9165,6 +9395,11 @@
             "path": "assets/world/relief/40_-50.r1relief",
             "type": "Unknown"
         },
+        "9422123177238482402": {
+            "hash": 3537026494750543732,
+            "path": "assets/world/landmarks/heunginjimun-r3.glb",
+            "type": "Mesh"
+        },
         "9440606277913076399": {
             "hash": 9330531534179362898,
             "path": "assets/world/relief/-40_20.r1relief",
@@ -9201,7 +9436,7 @@
             "type": "Mesh"
         },
         "9474396657861248312": {
-            "hash": 15523606002065845472,
+            "hash": 4442735209432208430,
             "path": "assets/animals/licenses/0ad-art.txt",
             "type": "Unknown"
         },
@@ -9290,6 +9525,11 @@
             "path": "assets/world/relief/-70_-110.r1relief",
             "type": "Unknown"
         },
+        "9647027205858143976": {
+            "hash": 15961647067542519745,
+            "path": "assets/world/landmarks/cheomseongdae-r3-lod2.glb",
+            "type": "Mesh"
+        },
         "9654550587732322396": {
             "hash": 1605707204075527011,
             "path": "assets/world/relief/-20_150.r1relief",
@@ -9316,7 +9556,7 @@
             "type": "Mesh"
         },
         "9699311067410030107": {
-            "hash": 914100152262033674,
+            "hash": 15264160914463253089,
             "path": "assets/animals/licenses/CC-BY-SA-3.0.txt",
             "type": "Unknown"
         },

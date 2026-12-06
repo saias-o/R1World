@@ -33,7 +33,7 @@ void World::Impl::update(float delta) {
     cost=FrameCost{};
     pumpOnline();
     updateParking();
-    if(checkPhysics())return;
+    if(checkPhysics()||checkAssetBudget())return;
     if(!refreshInterface())return;
     if(!updateSession(delta,frameSeconds))return;
     updateWorldScene(delta);

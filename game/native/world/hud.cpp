@@ -57,8 +57,11 @@ bool World::Impl::updateHud(float delta) {
         }
         if(!retailPlace.empty())mode=" · "+retailPlace+mode;
         combatHud();
+        const bool assetsHeld=engine.resources().assetLoader().budgetExhausted();
         text("stream-status",std::to_string(loaded.size())+" active tiles"+mode
-             +(physicsRefused?" · collisions incomplete: the physics world is full":""));
+             +(physicsRefused?" · collisions incomplete: the physics world is full":"")
+             +(assetsHeld?" · textures and models wait: the asset memory is full":"")
+             +(assetsRefused?" · some textures or models are too large to load":""));
     }
     return true;
 }

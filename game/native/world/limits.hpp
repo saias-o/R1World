@@ -8,9 +8,12 @@
 namespace r1::world {
 // Keep room for shared models, UI and the player within the configured arena.
 constexpr double kTileGeometryShare = .85;
-// The title keeps human rigs, vehicles and scanned vegetation alongside nine
-// tiles. The engine's 256 MiB default decoder budget rejected existing models
-// while the game used only 1.4-3 GiB of the reference machine's 7.4 GiB RAM.
+// Decoded payloads held at once (AssetLoader): models waiting to be
+// instantiated and images waiting for their GPU upload. A full budget makes
+// further decodes wait for the uploads, it refuses nothing that fits
+// (World::checkAssetBudget). 512 MiB rather than the engine's 256 keeps human
+// rigs, vehicles and scanned vegetation decoding alongside nine tiles' images
+// within the reference machine's 7.4 GiB.
 constexpr uint64_t kDecodedAssetBudget=512ull*1024ull*1024ull;
 
 // ── driving ─────────────────────────────────────────────────────────────────

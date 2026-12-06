@@ -255,16 +255,40 @@ première sortie.
   Avec le seul bloc de Paris (62 s, 44 Mo lus), un paquet neuf passe son
   smoke dès la première visite, puis 16 raccords fermés à la deuxième.
   Reste : construire la couche entière (plusieurs heures de téléchargement).
-- **Textures magenta à Paris (budget des assets décodés).** Depuis que les
-  tuiles de Paris ont été recuites (4 novembre, 1 h), les cerisiers urbains
-  (5 % des arbres de ville au nord, `gen/scatter.cpp`) s'ajoutent aux arbres
-  déjà chargés et le budget de 512 Mo (`kDecodedAssetBudget`) déborde : des
-  dizaines de refus « asset memory budget exceeded » par session, et le sol,
-  le ciel et des objets dessinés avec la texture manquante, en solo comme en
-  ligne. Aucun test n'échoue sur ces refus. Le moteur ne rend la mémoire
-  décodée qu'à la libération de l'asset (`AssetLoader`) ; à trancher : ce que
-  le jeu garde en prototypes, ce que le moteur garde une fois envoyé au GPU,
-  et un smoke qui échoue sur un refus de budget (CLAUDE.md §3).
+- **Textures magenta à Paris (budget des assets décodés).** Les quatre
+  workers de décodage devançaient les envois au GPU, limités à huit textures
+  en vol et 16 Mio par frame. Les images décodées s'accumulaient jusqu'au
+  budget de 512 Mio (`kDecodedAssetBudget`). Les refus devenaient définitifs
+  pour la session via `TextureCache::failed_`, d'où les textures magenta.
+
+  `AssetLoader` met désormais les demandes en attente dès que le budget est
+  plein. Les jobs déjà lancés se terminent et bornent le dépassement. La
+  file reprend à la libération de mémoire, notamment quand le transfert d'une
+  image a été préparé. Un asset qui dépasse à lui seul le budget est refusé.
+  Après 20 s d'attente sans libération, le moteur signale le blocage avec les
+  tailles par type et les trois plus gros assets résidents. Le jeu affiche
+  les deux cas dans le HUD et les signale comme échecs du smoke. Le script de
+  capture détecte toujours le préfixe `asset memory budget exceeded`.
+
+  Mesures avant → après sur la MX450 avec `--profile`, moteur optimisé
+  `engine/build-rel` (RelWithDebInfo), VSync désactivée pour la comparaison.
+  Les chiffres d'arrivée viennent du journal. Les temps de frame et les pics
+  GPU ci-dessous portent sur les 600 dernières frames conservées par la trace.
+
+  - **Dabotap (Bulguksa)** — 67 → 0 refus. Capture `verified`, granit et
+    toits sans magenta. À l'arrivée, 61/367 → 79/295 frames au-dessus de
+    33 ms (pire 317 → 475 ms) et `go_to_play_ms` de 1 081 → 1 606 ms.
+    En fin de passage, moyenne 25,65 → 26,72 ms, p95 34,74 → 36,57 ms
+    et pic des assets GPU 854,4 → 1 011,2 Mio. Le journal relève 40 demandes
+    en attente à 513,7 Mio résidents au démarrage.
+  - **Smoke de Gyeongju** — 53 → 0 refus. À l'arrivée, 15/544 → 14/518
+    frames au-dessus de 33 ms (pire 224 → 391 ms) et `go_to_play_ms` de
+    2 023 → 2 537 ms. En fin de passage, moyenne 17,88 → 17,52 ms,
+    p95 23,40 → 22,16 ms et pic des assets GPU 812,5 → 995,5 Mio.
+    L'échec de conduite préexistant se reproduit à 18,66 m sur 60 m.
+
+  Reste à vérifier Paris et Shibuya, puis à refaire les captures coréennes
+  du §8.
 - Première visite et OpenStreetMap : Overpass répond en 52 s pour un petit
   rectangle de Paris (le miroir en 504), et une requête peut se taire
   jusqu'à environ douze minutes (deux points d'accès, trois essais de
@@ -494,6 +518,11 @@ des explosions sur la machine MX450 de référence.
   de la saison et de l'usage du sol dans chaque pays.
 - **Burkina Faso — premier cas signalé :** corriger l'excès d'herbe et
   restituer la terre nue et les couleurs effectivement présentes sur place.
+- **Corée — suite ([KOREA_UPDATE.md](KOREA_UPDATE.md)) :** refaire les sept
+  captures refusées une fois le budget des assets décodés réglé (§7) ;
+  terrasses et ponts de Bulguksa, lion de Dabotap ; courbure des égouts du
+  toit 팔작 générique ; enclos des palais (relations `historic=castle`) dans
+  la requête de tuile.
 - Poursuivre les vérifications de la végétation basse aux points GPS des
   photos, à heure et météo comparables, en conservant la même caméra.
 

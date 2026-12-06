@@ -10,6 +10,7 @@
 #include "osm.hpp"
 
 #include <optional>
+#include <string_view>
 
 namespace r1 {
 
@@ -43,8 +44,12 @@ struct RegionProfile {
     static const Swatch& pick(const std::vector<Swatch>& swatches, PyRandom& rng);
 };
 
-// The profile that governs inference at a point: the first box that holds it.
-const RegionProfile& profileFor(double lon, double lat);
+// The profile that governs inference at a point: the first region whose box
+// holds it and, when the region names countries, whose country is one of
+// them -- a box cannot follow the border between the two Koreas. `country`
+// is an ISO 3166-1 code when the caller has OSM's own; otherwise the bundled
+// borders answer, and only for a point inside a region that asks.
+const RegionProfile& profileFor(double lon, double lat, std::string_view country = {});
 const RegionProfile& profileByKey(const std::string& key);
 
 // ── ground ──────────────────────────────────────────────────────────────────
@@ -108,6 +113,12 @@ struct ResidentialStyle {
     std::string enclosure = "wire", plotGround = "lawn";
     bool villageRows = false;
     bool architectureOnly = false;
+    // False for halls whose religion builds no tower over them (a Korean
+    // temple's pagodas stand apart): no steeple is inferred.
+    bool steeple = true;
+    // False for a style only another rule assigns (gen/heritage.cpp): the
+    // residential plan never picks it for an ordinary home.
+    bool homes = true;
     std::optional<std::array<double, 4>> box;
     double maxCoverage = .18, maxMass = 14, fenceHeight = 1.2;
     double maxArea = 350;
@@ -160,7 +171,12 @@ struct AircraftType {
 struct Palette {
     std::string gameRoot;
     std::vector<RegionProfile> profiles;
-    std::vector<std::pair<std::array<double, 4>, const RegionProfile*>> regions;
+    struct Region {
+        std::array<double, 4> box{};
+        const RegionProfile* profile = nullptr;
+        std::vector<std::string> countries;  // empty: any country
+    };
+    std::vector<Region> regions;
     const RegionProfile* generic = nullptr;
     struct GroundClass { std::string name; Swatch swatch; std::vector<std::pair<std::string, std::vector<std::string>>> tags; };
     std::vector<GroundClass> groundClasses;

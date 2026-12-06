@@ -38,7 +38,7 @@ bool privateGround(const Tags& t) {
 const ResidentialStyle* styleAt(const std::string& country, P2 geo) {
     const ResidentialStyle* found=nullptr;
     for(const auto& s:palette().residential) {
-        if(s.country!=country)continue;
+        if(s.country!=country || !s.homes)continue;
         if(s.box && (geo.x<(*s.box)[0] || geo.x>(*s.box)[2] || geo.y<(*s.box)[1] || geo.y>(*s.box)[3]))continue;
         found=&s; // regional entries follow their national fallback
     }

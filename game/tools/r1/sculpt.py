@@ -13,6 +13,9 @@ rather than as a list of triangles. The vocabulary is deliberately short:
   grid       any rectangular grid of points (smooth) -- a robe, a shell
   beam       a square member between two points -- a lattice, a cable
   panel      a wall with arched openings cut through or recessed into it
+  eaved_roof an East Asian tiled roof, hipped, hip-gable, gabled or pyramidal,
+             with sagging slopes, eaves that rise and reach out at the corners,
+             their underside, and plastered ridges
 
 Everything is built in the *recipe frame*: metres, y up, the origin on the
 ground at the monument's anchor. `Sculpt.parts` then turns the recipe frame to
@@ -632,6 +635,213 @@ def sphere_profile(radius: float, y0: float, rings: int = 8, start: float = -90.
         lat = math.radians(start + (end - start) * i / rings)
         out.append((max(0.0, radius * math.cos(lat)), y0 + radius * math.sin(lat)))
     return out
+
+
+# ── timber roofs with curved eaves ──────────────────────────────────────────
+
+@dataclass(frozen=True)
+class Eaves:
+    """How an East Asian timber roof meets the air.
+
+    `overhang` is how far the eaves project beyond the posts. Seen from the
+    front, a Korean eave rises toward each corner (앙곡, `lift` metres above
+    its middle) and, seen from above, its corners reach out past the straight
+    line between them (안허리, `flare`). The slope is concave: `sag` is the
+    exponent of the profile from eave to ridge, 1 for a plane, more for a roof
+    flat at its eaves and steep under its ridge. `thickness` is the eave edge:
+    tiles, boards and the double row of rafter ends seen from the street.
+    """
+
+    overhang: float
+    lift: float
+    flare: float = 0.0
+    sag: float = 1.7
+    thickness: float = 0.5
+    # How far up the slope (as a fraction of the run) the corner's lift dies out.
+    reach: float = 0.55
+
+
+ROOF_KINDS = ("hipped", "hip-gable", "gabled", "pyramid")
+
+
+def eaved_roof(s: Sculpt, tiles: Finish, cx: float, cz: float, length: float, depth: float,
+               y0: float, rise: float, eaves: Eaves, kind: str = "hipped",
+               soffit: Finish | None = None, ridge: Finish | None = None,
+               gable: Finish | None = None, ornament: Finish | None = None,
+               gable_run: float = 0.42, ridge_size: tuple[float, float] = (0.7, 0.8),
+               columns: int = 16, rows: int = 8, upto: float = 1.0) -> float:
+    """A tiled roof over a rectangle of posts, `length` along x and `depth`
+    along z, centred on (cx, cz); returns the height of its ridge's top.
+
+    `y0` is the top of the eave edge at the middle of the long sides; `rise`
+    is how far the tiles climb from there to the ridge. `kind` is one of the
+    four Korean forms: "hipped" (우진각, four slopes), "hip-gable" (팔작, a hip
+    below and a gable above, the gable's triangle set back `gable_run` of the
+    run from the side eaves), "gabled" (맞배) and "pyramid" (모임, the ridge
+    shrunk to a point).
+
+    Every slope is one smooth grid whose rows run along the eaves, so the
+    curve of the eave and the sag of the slope are the same surface, and two
+    slopes meet exactly on their shared hip. `soffit` closes the underside of
+    the eaves -- what a visitor sees most of a Korean roof -- with the fascia
+    of rafter ends; `ridge` draws the plastered ridges (용마루, 추녀마루,
+    내림마루) and `ornament` the ridge-end finials (취두). A far level asks
+    for fewer rows and drops the details nobody resolves.
+
+    `upto` < 1 stops every slope that far up its run: the lower roof of a
+    two-roofed hall (중층), a hipped skirt whose top edge meets the walls of
+    the storey above. It has hips and no ridge.
+    """
+    if kind not in ROOF_KINDS:
+        raise ValueError(f"unknown roof kind {kind!r}")
+    if upto < 1.0 and kind != "hipped":
+        raise ValueError("only a hipped roof can stop short of its ridge")
+    upto = min(1.0, max(0.05, upto))
+    lod = s.lod
+    columns = max(4, columns >> lod)
+    rows = max(2, rows >> lod)
+    L2, D2 = length * 0.5 + eaves.overhang, depth * 0.5 + eaves.overhang
+    f = eaves.flare
+    sag = max(1.0, eaves.sag)
+    if kind == "hip-gable":
+        t_g = min(0.9, max(0.1, gable_run))
+        xg = L2 - t_g * D2
+        if xg <= 0.0:
+            raise ValueError("a hip-gable roof needs its gable inside its eaves")
+    elif kind == "gabled":
+        t_g, xg = 0.0, L2
+    else:
+        t_g = 1.0
+        xg = 0.0 if kind == "pyramid" else max(0.0, L2 - D2)
+    zg = D2 * (1.0 - t_g)
+    lift = eaves.lift if kind != "gabled" else eaves.lift * 0.35
+    reach = min(eaves.reach, t_g) if t_g > 0 else eaves.reach
+
+    def height(u: float, v: float) -> float:
+        fade = max(0.0, 1.0 - v / reach) if reach > 0 else 0.0
+        return y0 + rise * v ** sag + lift * abs(u) ** 3 * fade * fade
+
+    def hip(v: float) -> tuple[float, float]:
+        """The front slope's edge at parameter v: the hip, then the verge."""
+        if kind == "gabled":
+            return L2 + f * (1.0 - v), D2 * (1.0 - v)
+        if v <= t_g:
+            k = v / t_g
+            return (L2 + f) + (xg - (L2 + f)) * k, (D2 + f) + (zg - (D2 + f)) * k
+        return xg, D2 * (1.0 - v)
+
+    def front(u: float, v: float) -> Vec3:
+        xa, za = hip(v)
+        mid = D2 * (1.0 - v)
+        return (u * xa, height(u, v), mid + (za - mid) * abs(u) ** 2.5)
+
+    def side(u: float, v: float) -> Vec3:
+        # v counts in the front slope's units, so the two profiles agree.
+        xa, za = hip(v)
+        xmid = L2 - v * D2
+        return (xmid + (xa - xmid) * abs(u) ** 2.5, height(u, v), -u * za)
+
+    def flip_x(p: Vec3) -> Vec3:
+        return (-p[0], p[1], p[2])
+
+    def mirror(p: Vec3) -> Vec3:
+        return (p[0], p[1], -p[2])
+
+    v_rows = [upto * k / rows for k in range(rows + 1)]
+    u_cols = [-1.0 + 2.0 * i / columns for i in range(columns + 1)]
+    side_top = min(upto, t_g)
+    side_count = max(1, round(rows * side_top / upto))
+    side_rows = [side_top * k / side_count for k in range(side_count + 1)] if kind != "gabled" else []
+    side_cols = [-1.0 + 2.0 * i / max(2, columns // 2) for i in range(max(2, columns // 2) + 1)]
+    placed = lambda p: (cx + p[0], p[1], cz + p[2])
+
+    surfaces = []   # (rows of points, outward direction)
+    front_rows = [[front(u, v) for u in u_cols] for v in v_rows]
+    surfaces.append((front_rows, (0.0, 0.6, 1.0)))
+    surfaces.append(([[mirror(p) for p in row][::-1] for row in front_rows], (0.0, 0.6, -1.0)))
+    if side_rows:
+        side_grid = [[side(u, v) for u in side_cols] for v in side_rows]
+        surfaces.append((side_grid, (1.0, 0.6, 0.0)))
+        surfaces.append(([[flip_x(p) for p in row][::-1] for row in side_grid], (-1.0, 0.6, 0.0)))
+    for grid_rows, out in surfaces:
+        moved = [[placed(p) for p in row] for row in grid_rows]
+        grid(s, tiles, moved, closed=False, facing=lambda j, c, out=out: out, crease=60.0)
+    top = height(0.0, upto)
+
+    # The underside of the eaves and their edge, out to where the posts are.
+    if soffit is not None and lod < 2:
+        inner = min(0.95, eaves.overhang / D2, (t_g if kind != "gabled" else 1.0) * 0.9, upto * 0.9)
+        under_v = [inner * k / 2 for k in range(3)]
+        drop = eaves.thickness
+
+        def lowered(p: Vec3, extra: float = 0.0) -> Vec3:
+            return (p[0], p[1] - drop - extra, p[2])
+
+        def underside(fn, cols, out, transform):
+            # Rows run from the eave edge inward; the surface faces down.
+            soffit_rows = [[transform(lowered(fn(u, v), 0.25 * drop * v / max(inner, 1e-6)))
+                            for u in cols] for v in under_v]
+            grid(s, soffit, [[placed(p) for p in row] for row in soffit_rows], closed=False,
+                 facing=lambda j, c, out=out: (out[0] * 0.2, -1.0, out[2] * 0.2), crease=60.0)
+            edge = [[transform(fn(u, 0.0)) for u in cols], [transform(lowered(fn(u, 0.0))) for u in cols]]
+            grid(s, soffit, [[placed(p) for p in row] for row in edge], closed=False,
+                 facing=lambda j, c, out=out: (out[0], 0.0, out[2]), crease=60.0)
+
+        identity = lambda p: p
+        underside(front, u_cols, (0.0, 0.0, 1.0), identity)
+        underside(front, u_cols, (0.0, 0.0, -1.0), mirror)
+        if kind != "gabled":
+            underside(side, side_cols, (1.0, 0.0, 0.0), identity)
+            underside(side, side_cols, (-1.0, 0.0, 0.0), flip_x)
+
+    # The triangles of a hip-gable (합각) and the end walls of a gable roof,
+    # in their own plane across the roof, under the verge that caps them.
+    if gable is not None and kind in ("hip-gable", "gabled") and lod < 2:
+        if kind == "hip-gable":
+            start, x_wall, drop = t_g, xg - 0.35, 0.12
+        else:
+            start, x_wall, drop = min(0.9, eaves.overhang / D2), length * 0.5, eaves.thickness
+        count = max(2, rows // 2)
+        steps = [start + (1.0 - start) * k / count for k in range(count + 1)]
+        ring = [(-D2 * (1.0 - v), height(1.0, v) - drop) for v in steps]
+        ring += [(D2 * (1.0 - v), height(1.0, v) - drop) for v in reversed(steps[:-1])]
+        for sign in (-1.0, 1.0):
+            slab(s, gable, ring, (cx + sign * x_wall, 0.0, cz), (0.0, 0.0, 1.0), (0.0, 1.0, 0.0), 0.3)
+
+    # Ridges: the main ridge, the hips and the verges, plastered; finials.
+    if ridge is not None:
+        width, tall = ridge_size
+        if lod:
+            width, tall = width * 1.2, tall
+        lift_up = tall * 0.5 - 0.15
+        if xg > 1e-6 and upto >= 1.0:
+            beam(s, ridge, (cx - xg - width * 0.3, top + lift_up, cz), (cx + xg + width * 0.3, top + lift_up, cz),
+                 width, tall)
+        if lod < 2:
+            # A hip is nearly straight: half the slope's rows draw its curve.
+            segments = max(2, rows // (2 + lod))
+            hip_steps = [k / segments for k in range(segments + 1)]
+            for sx in (-1.0, 1.0):
+                for sz in (-1.0, 1.0):
+                    if kind == "gabled":
+                        line = [front(1.0, v) for v in hip_steps]
+                    elif kind == "hip-gable":
+                        # The hip (추녀마루) to the gable's foot, then the verge (내림마루).
+                        line = [front(1.0, t_g * v) for v in hip_steps] + \
+                               [front(1.0, t_g + (1.0 - t_g) * v) for v in hip_steps[1:]]
+                    else:
+                        line = [front(1.0, upto * v) for v in hip_steps]
+                    line = [(sx * x, y + lift_up * 0.75, sz * z) for x, y, z in line]
+                    for a, b in zip(line, line[1:]):
+                        beam(s, ridge, placed(a), placed(b), width * 0.62, tall * 0.7)
+        highest = top + lift_up + tall * 0.5
+        if ornament is not None and lod < 2 and xg > 1e-6 and upto >= 1.0:
+            for sx in (-1.0, 1.0):
+                box(s, ornament, cx + sx * (xg + 0.1), top + lift_up - tall * 0.2, cz,
+                    0.55, tall * 1.9, width * 1.25)
+            highest = max(highest, top + lift_up + tall * 1.7)
+        return highest
+    return top
 
 
 # ── walls with openings ─────────────────────────────────────────────────────

@@ -2821,6 +2821,1900 @@
      "vertices": 1580
     }
    ]
+  },
+  {
+   "slug": "gwanghwamun",
+   "name": "광화문",
+   "wikidata": "Q485034",
+   "osm": "way/170199440",
+   "lon": 126.9768153,
+   "lat": 37.575932,
+   "bearing": 91.55,
+   "bearingSource": "osm",
+   "height": 22.6,
+   "alt": 35.0,
+   "altSource": "Copernicus DEM GLO-90 via Open-Meteo",
+   "tile": "v15_25515_48657",
+   "clearance": [
+    [
+     [
+      -25.0,
+      -6.55
+     ],
+     [
+      25.0,
+      -6.55
+     ],
+     [
+      25.0,
+      7.45
+     ],
+     [
+      -25.0,
+      7.45
+     ]
+    ]
+   ],
+   "solids": [
+    [
+     [
+      -15.55,
+      -6.05
+     ],
+     [
+      15.55,
+      -6.05
+     ],
+     [
+      15.55,
+      6.95
+     ],
+     [
+      -15.55,
+      6.95
+     ]
+    ]
+   ],
+   "levels": [
+    {
+     "path": "assets/world/landmarks/gwanghwamun-r3.glb",
+     "until": 0.0,
+     "vertices": 6600
+    },
+    {
+     "path": "assets/world/landmarks/gwanghwamun-r3-lod1.glb",
+     "until": 1800.0,
+     "vertices": 1852
+    },
+    {
+     "path": "assets/world/landmarks/gwanghwamun-r3-lod2.glb",
+     "until": 5000.0,
+     "vertices": 548
+    }
+   ]
+  },
+  {
+   "slug": "geunjeongjeon",
+   "name": "근정전",
+   "wikidata": "Q10855678",
+   "osm": "way/170199428",
+   "lon": 126.9769904,
+   "lat": 37.5785445,
+   "bearing": 92.3,
+   "bearingSource": "osm",
+   "height": 28.5,
+   "alt": 39.0,
+   "altSource": "Copernicus DEM GLO-90 via Open-Meteo",
+   "tile": "v15_25515_48657",
+   "clearance": [
+    [
+     [
+      -64.0,
+      -42.5
+     ],
+     [
+      64.0,
+      -42.5
+     ],
+     [
+      64.0,
+      96.5
+     ],
+     [
+      -64.0,
+      96.5
+     ]
+    ]
+   ],
+   "solids": [
+    [
+     [
+      -17.2,
+      -12.5
+     ],
+     [
+      17.2,
+      -12.5
+     ],
+     [
+      17.2,
+      12.5
+     ],
+     [
+      -17.2,
+      12.5
+     ]
+    ]
+   ],
+   "levels": [
+    {
+     "path": "assets/world/landmarks/geunjeongjeon-r3.glb",
+     "until": 0.0,
+     "vertices": 20478
+    },
+    {
+     "path": "assets/world/landmarks/geunjeongjeon-r3-lod1.glb",
+     "until": 1800.0,
+     "vertices": 5078
+    },
+    {
+     "path": "assets/world/landmarks/geunjeongjeon-r3-lod2.glb",
+     "until": 5000.0,
+     "vertices": 1536
+    }
+   ]
+  },
+  {
+   "slug": "gyeonghoeru",
+   "name": "경회루",
+   "wikidata": "Q12583939",
+   "osm": "way/170199469",
+   "lon": 126.9759667,
+   "lat": 37.5797502,
+   "bearing": 1.97,
+   "bearingSource": "osm",
+   "height": 22.9,
+   "alt": 42.0,
+   "altSource": "Copernicus DEM GLO-90 via Open-Meteo",
+   "tile": "v15_25515_48657",
+   "clearance": [
+    [
+     [
+      -20.75,
+      -17.75
+     ],
+     [
+      20.75,
+      -17.75
+     ],
+     [
+      20.75,
+      17.75
+     ],
+     [
+      -20.75,
+      17.75
+     ]
+    ]
+   ],
+   "solids": [
+    [
+     [
+      -20.75,
+      -17.75
+     ],
+     [
+      20.75,
+      -17.75
+     ],
+     [
+      20.75,
+      17.75
+     ],
+     [
+      -20.75,
+      17.75
+     ]
+    ]
+   ],
+   "levels": [
+    {
+     "path": "assets/world/landmarks/gyeonghoeru-r3.glb",
+     "until": 0.0,
+     "vertices": 5906
+    },
+    {
+     "path": "assets/world/landmarks/gyeonghoeru-r3-lod1.glb",
+     "until": 1800.0,
+     "vertices": 2164
+    },
+    {
+     "path": "assets/world/landmarks/gyeonghoeru-r3-lod2.glb",
+     "until": 5000.0,
+     "vertices": 144
+    }
+   ]
+  },
+  {
+   "slug": "sungnyemun",
+   "name": "숭례문",
+   "wikidata": "Q465345",
+   "osm": "relation/10647050",
+   "lon": 126.9753601,
+   "lat": 37.559988,
+   "bearing": 132.6,
+   "bearingSource": "osm",
+   "height": 23.1,
+   "alt": 37.0,
+   "altSource": "Copernicus DEM GLO-90 via Open-Meteo",
+   "tile": "v15_25511_48670",
+   "clearance": [
+    [
+     [
+      -30.5,
+      -8.0
+     ],
+     [
+      30.5,
+      -8.0
+     ],
+     [
+      30.5,
+      8.0
+     ],
+     [
+      -30.5,
+      8.0
+     ]
+    ]
+   ],
+   "solids": [
+    [
+     [
+      -15.25,
+      -7.0
+     ],
+     [
+      15.25,
+      -7.0
+     ],
+     [
+      15.25,
+      7.0
+     ],
+     [
+      -15.25,
+      7.0
+     ]
+    ]
+   ],
+   "levels": [
+    {
+     "path": "assets/world/landmarks/sungnyemun-r3.glb",
+     "until": 0.0,
+     "vertices": 9216
+    },
+    {
+     "path": "assets/world/landmarks/sungnyemun-r3-lod1.glb",
+     "until": 1800.0,
+     "vertices": 1844
+    },
+    {
+     "path": "assets/world/landmarks/sungnyemun-r3-lod2.glb",
+     "until": 5000.0,
+     "vertices": 400
+    }
+   ]
+  },
+  {
+   "slug": "heunginjimun",
+   "name": "흥인지문",
+   "wikidata": "Q482721",
+   "osm": "way/765957003",
+   "lon": 127.0096846,
+   "lat": 37.571129,
+   "bearing": 350.5,
+   "bearingSource": "osm",
+   "height": 21.3,
+   "alt": 25.0,
+   "altSource": "Copernicus DEM GLO-90 via Open-Meteo",
+   "tile": "v15_25514_48666",
+   "clearance": [
+    [
+     [
+      -28.0,
+      -24.0
+     ],
+     [
+      28.0,
+      -24.0
+     ],
+     [
+      28.0,
+      29.0
+     ],
+     [
+      -28.0,
+      29.0
+     ]
+    ]
+   ],
+   "solids": [
+    [
+     [
+      -11.0,
+      -15.9
+     ],
+     [
+      15.8,
+      -15.9
+     ],
+     [
+      15.8,
+      1.200000000000001
+     ],
+     [
+      -11.0,
+      1.200000000000001
+     ]
+    ]
+   ],
+   "levels": [
+    {
+     "path": "assets/world/landmarks/heunginjimun-r3.glb",
+     "until": 0.0,
+     "vertices": 9508
+    },
+    {
+     "path": "assets/world/landmarks/heunginjimun-r3-lod1.glb",
+     "until": 1800.0,
+     "vertices": 2206
+    },
+    {
+     "path": "assets/world/landmarks/heunginjimun-r3-lod2.glb",
+     "until": 5000.0,
+     "vertices": 582
+    }
+   ]
+  },
+  {
+   "slug": "n_seoul_tower",
+   "name": "N서울타워",
+   "wikidata": "Q69134",
+   "osm": "relation/16474080",
+   "lon": 126.9882204,
+   "lat": 37.5511977,
+   "bearing": 0.0,
+   "bearingSource": "north: the tower is round and its plaza (OSM way 1214950317) is drawn where it lies",
+   "height": 236.7,
+   "alt": 270.0,
+   "altSource": "Copernicus DEM GLO-90 via Open-Meteo",
+   "tile": "v15_25510_48675",
+   "clearance": [
+    [
+     [
+      19.82,
+      -22.68
+     ],
+     [
+      6.73,
+      -19.29
+     ],
+     [
+      4.64,
+      -26.51
+     ],
+     [
+      2.13,
+      -25.8
+     ],
+     [
+      -0.38,
+      -35.94
+     ],
+     [
+      -30.66,
+      -26.82
+     ],
+     [
+      -14.64,
+      31.52
+     ],
+     [
+      -10.19,
+      30.81
+     ],
+     [
+      -8.96,
+      35.86
+     ],
+     [
+      11.21,
+      32.33
+     ],
+     [
+      9.08,
+      23.38
+     ],
+     [
+      17.57,
+      21.31
+     ],
+     [
+      18.09,
+      23.17
+     ],
+     [
+      31.49,
+      19.67
+     ],
+     [
+      30.58,
+      15.64
+     ],
+     [
+      44.54,
+      11.8
+     ],
+     [
+      42.93,
+      5.72
+     ],
+     [
+      35.27,
+      -23.24
+     ],
+     [
+      34.26,
+      -27.04
+     ]
+    ]
+   ],
+   "solids": [
+    [
+     [
+      19.82,
+      -22.68
+     ],
+     [
+      6.73,
+      -19.29
+     ],
+     [
+      4.64,
+      -26.51
+     ],
+     [
+      2.13,
+      -25.8
+     ],
+     [
+      -0.38,
+      -35.94
+     ],
+     [
+      -30.66,
+      -26.82
+     ],
+     [
+      -14.64,
+      31.52
+     ],
+     [
+      -10.19,
+      30.81
+     ],
+     [
+      -8.96,
+      35.86
+     ],
+     [
+      11.21,
+      32.33
+     ],
+     [
+      9.08,
+      23.38
+     ],
+     [
+      17.57,
+      21.31
+     ],
+     [
+      18.09,
+      23.17
+     ],
+     [
+      31.49,
+      19.67
+     ],
+     [
+      30.58,
+      15.64
+     ],
+     [
+      44.54,
+      11.8
+     ],
+     [
+      42.93,
+      5.72
+     ],
+     [
+      35.27,
+      -23.24
+     ],
+     [
+      34.26,
+      -27.04
+     ]
+    ]
+   ],
+   "levels": [
+    {
+     "path": "assets/world/landmarks/n_seoul_tower-r3.glb",
+     "until": 0.0,
+     "vertices": 2566
+    },
+    {
+     "path": "assets/world/landmarks/n_seoul_tower-r3-lod1.glb",
+     "until": 1800.0,
+     "vertices": 1355
+    },
+    {
+     "path": "assets/world/landmarks/n_seoul_tower-r3-lod2.glb",
+     "until": 5000.0,
+     "vertices": 802
+    }
+   ]
+  },
+  {
+   "slug": "lotte_world_tower",
+   "name": "롯데월드타워",
+   "wikidata": "Q494895",
+   "osm": "way/879571752",
+   "lon": 127.1026585,
+   "lat": 37.5125414,
+   "bearing": 67.41,
+   "bearingSource": "osm",
+   "height": 554.5,
+   "alt": 14.0,
+   "altSource": "Copernicus DEM GLO-90 via Open-Meteo",
+   "tile": "v15_25502_48720",
+   "clearance": [
+    [
+     [
+      -36.0,
+      -36.0
+     ],
+     [
+      36.0,
+      -36.0
+     ],
+     [
+      36.0,
+      36.0
+     ],
+     [
+      -36.0,
+      36.0
+     ]
+    ]
+   ],
+   "solids": [
+    [
+     [
+      -35.5,
+      -35.5
+     ],
+     [
+      35.5,
+      -35.5
+     ],
+     [
+      35.5,
+      35.5
+     ],
+     [
+      -35.5,
+      35.5
+     ]
+    ]
+   ],
+   "levels": [
+    {
+     "path": "assets/world/landmarks/lotte_world_tower-r3.glb",
+     "until": 0.0,
+     "vertices": 1038
+    },
+    {
+     "path": "assets/world/landmarks/lotte_world_tower-r3-lod1.glb",
+     "until": 1800.0,
+     "vertices": 484
+    },
+    {
+     "path": "assets/world/landmarks/lotte_world_tower-r3-lod2.glb",
+     "until": 5000.0,
+     "vertices": 484
+    }
+   ]
+  },
+  {
+   "slug": "cheomseongdae",
+   "name": "첨성대",
+   "wikidata": "Q562765",
+   "osm": "way/382132601",
+   "lon": 129.2189849,
+   "lat": 35.8347022,
+   "bearing": 74.0,
+   "bearingSource": "published: the window faces 16 deg east of south; OSM traces a circle",
+   "height": 9.17,
+   "alt": 45.0,
+   "altSource": "Copernicus DEM GLO-90 via Open-Meteo",
+   "tile": "v15_25166_50138",
+   "clearance": [
+    [
+     [
+      -3.0,
+      -3.0
+     ],
+     [
+      3.0,
+      -3.0
+     ],
+     [
+      3.0,
+      3.0
+     ],
+     [
+      -3.0,
+      3.0
+     ]
+    ]
+   ],
+   "solids": [
+    [
+     [
+      -2.7,
+      -2.7
+     ],
+     [
+      2.7,
+      -2.7
+     ],
+     [
+      2.7,
+      2.7
+     ],
+     [
+      -2.7,
+      2.7
+     ]
+    ]
+   ],
+   "levels": [
+    {
+     "path": "assets/world/landmarks/cheomseongdae-r3.glb",
+     "until": 0.0,
+     "vertices": 796
+    },
+    {
+     "path": "assets/world/landmarks/cheomseongdae-r3-lod1.glb",
+     "until": 1800.0,
+     "vertices": 296
+    },
+    {
+     "path": "assets/world/landmarks/cheomseongdae-r3-lod2.glb",
+     "until": 5000.0,
+     "vertices": 193
+    }
+   ]
+  },
+  {
+   "slug": "seokgatap",
+   "name": "석가탑",
+   "wikidata": "Q626517",
+   "osm": "node/6227294714",
+   "lon": 129.331975,
+   "lat": 35.7899636,
+   "bearing": 80.7,
+   "bearingSource": "inferred: the axis of Daeungjeon (OSM way 244539247); a node has no axis",
+   "height": 10.75,
+   "alt": 240.0,
+   "altSource": "Copernicus DEM GLO-90 via Open-Meteo",
+   "tile": "v15_25157_50185",
+   "clearance": [
+    [
+     [
+      -2.5,
+      -2.5
+     ],
+     [
+      2.5,
+      -2.5
+     ],
+     [
+      2.5,
+      2.5
+     ],
+     [
+      -2.5,
+      2.5
+     ]
+    ]
+   ],
+   "solids": [
+    [
+     [
+      -2.5,
+      -2.5
+     ],
+     [
+      2.5,
+      -2.5
+     ],
+     [
+      2.5,
+      2.5
+     ],
+     [
+      -2.5,
+      2.5
+     ]
+    ]
+   ],
+   "levels": [
+    {
+     "path": "assets/world/landmarks/seokgatap-r3.glb",
+     "until": 0.0,
+     "vertices": 1767
+    },
+    {
+     "path": "assets/world/landmarks/seokgatap-r3-lod1.glb",
+     "until": 1800.0,
+     "vertices": 856
+    },
+    {
+     "path": "assets/world/landmarks/seokgatap-r3-lod2.glb",
+     "until": 5000.0,
+     "vertices": 532
+    }
+   ]
+  },
+  {
+   "slug": "dabotap",
+   "name": "다보탑",
+   "wikidata": "Q488758",
+   "osm": "node/6227294715",
+   "lon": 129.3322212,
+   "lat": 35.7899959,
+   "bearing": 80.7,
+   "bearingSource": "inferred: the axis of Daeungjeon (OSM way 244539247); a node has no axis",
+   "height": 10.4,
+   "alt": 246.0,
+   "altSource": "Copernicus DEM GLO-90 via Open-Meteo",
+   "tile": "v15_25157_50185",
+   "clearance": [
+    [
+     [
+      -3.7,
+      -3.7
+     ],
+     [
+      3.7,
+      -3.7
+     ],
+     [
+      3.7,
+      3.7
+     ],
+     [
+      -3.7,
+      3.7
+     ]
+    ]
+   ],
+   "solids": [
+    [
+     [
+      -2.2,
+      -2.2
+     ],
+     [
+      2.2,
+      -2.2
+     ],
+     [
+      2.2,
+      2.2
+     ],
+     [
+      -2.2,
+      2.2
+     ]
+    ]
+   ],
+   "levels": [
+    {
+     "path": "assets/world/landmarks/dabotap-r3.glb",
+     "until": 0.0,
+     "vertices": 4385
+    },
+    {
+     "path": "assets/world/landmarks/dabotap-r3-lod1.glb",
+     "until": 1800.0,
+     "vertices": 805
+    },
+    {
+     "path": "assets/world/landmarks/dabotap-r3-lod2.glb",
+     "until": 5000.0,
+     "vertices": 649
+    }
+   ]
+  },
+  {
+   "slug": "ryugyong_hotel",
+   "name": "류경호텔",
+   "wikidata": "Q29272",
+   "osm": "way/407995274",
+   "lon": 125.7307949,
+   "lat": 39.0365776,
+   "bearing": 77.5,
+   "bearingSource": "inferred: the three lobes of the podium's OSM outline",
+   "height": 330.0,
+   "alt": 36.0,
+   "altSource": "Copernicus DEM GLO-90 via Open-Meteo",
+   "tile": "v15_25807_47494",
+   "clearance": [
+    [
+     [
+      -55.34,
+      65.32
+     ],
+     [
+      -87.94,
+      122.43
+     ],
+     [
+      -39.36,
+      149.9
+     ],
+     [
+      -6.77,
+      92.78
+     ],
+     [
+      40.98,
+      119.79
+     ],
+     [
+      54.06,
+      127.19
+     ],
+     [
+      57.53,
+      125.19
+     ],
+     [
+      82.58,
+      109.19
+     ],
+     [
+      86.04,
+      107.19
+     ],
+     [
+      86.07,
+      92.27
+     ],
+     [
+      86.09,
+      83.58
+     ],
+     [
+      86.15,
+      40.28
+     ],
+     [
+      141.84,
+      40.54
+     ],
+     [
+      141.93,
+      -13.43
+     ],
+     [
+      86.26,
+      -13.69
+     ],
+     [
+      86.31,
+      -43.77
+     ],
+     [
+      136.95,
+      -72.89
+     ],
+     [
+      137.0,
+      -90.33
+     ],
+     [
+      149.53,
+      -97.32
+     ],
+     [
+      149.77,
+      -122.17
+     ],
+     [
+      137.09,
+      -129.64
+     ],
+     [
+      137.11,
+      -137.11
+     ],
+     [
+      125.67,
+      -144.48
+     ],
+     [
+      96.07,
+      -127.46
+     ],
+     [
+      42.4,
+      -158.4
+     ],
+     [
+      28.35,
+      -150.32
+     ],
+     [
+      27.68,
+      -88.26
+     ],
+     [
+      -8.59,
+      -67.41
+     ],
+     [
+      -21.79,
+      -89.99
+     ],
+     [
+      -24.69,
+      -93.93
+     ],
+     [
+      -28.33,
+      -97.2
+     ],
+     [
+      -32.59,
+      -99.62
+     ],
+     [
+      -37.26,
+      -101.13
+     ],
+     [
+      -42.14,
+      -101.63
+     ],
+     [
+      -47.02,
+      -101.13
+     ],
+     [
+      -51.68,
+      -99.62
+     ],
+     [
+      -55.91,
+      -97.18
+     ],
+     [
+      -59.55,
+      -93.93
+     ],
+     [
+      -62.42,
+      -89.97
+     ],
+     [
+      -64.4,
+      -85.52
+     ],
+     [
+      -65.4,
+      -80.76
+     ],
+     [
+      -65.38,
+      -75.89
+     ],
+     [
+      -64.35,
+      -71.12
+     ],
+     [
+      -62.34,
+      -66.66
+     ],
+     [
+      -49.14,
+      -44.08
+     ],
+     [
+      -85.46,
+      -23.2
+     ],
+     [
+      -139.08,
+      -54.03
+     ],
+     [
+      -152.79,
+      -46.15
+     ],
+     [
+      -153.13,
+      15.73
+     ],
+     [
+      -184.06,
+      33.52
+     ],
+     [
+      -183.94,
+      47.05
+     ],
+     [
+      -179.39,
+      49.68
+     ],
+     [
+      -179.54,
+      65.54
+     ],
+     [
+      -158.01,
+      78.24
+     ],
+     [
+      -143.74,
+      70.27
+     ],
+     [
+      -127.26,
+      79.79
+     ],
+     [
+      -77.51,
+      52.78
+     ]
+    ]
+   ],
+   "solids": [
+    [
+     [
+      -55.34,
+      65.32
+     ],
+     [
+      -87.94,
+      122.43
+     ],
+     [
+      -39.36,
+      149.9
+     ],
+     [
+      -6.77,
+      92.78
+     ],
+     [
+      40.98,
+      119.79
+     ],
+     [
+      54.06,
+      127.19
+     ],
+     [
+      57.53,
+      125.19
+     ],
+     [
+      82.58,
+      109.19
+     ],
+     [
+      86.04,
+      107.19
+     ],
+     [
+      86.07,
+      92.27
+     ],
+     [
+      86.09,
+      83.58
+     ],
+     [
+      86.15,
+      40.28
+     ],
+     [
+      141.84,
+      40.54
+     ],
+     [
+      141.93,
+      -13.43
+     ],
+     [
+      86.26,
+      -13.69
+     ],
+     [
+      86.31,
+      -43.77
+     ],
+     [
+      136.95,
+      -72.89
+     ],
+     [
+      137.0,
+      -90.33
+     ],
+     [
+      149.53,
+      -97.32
+     ],
+     [
+      149.77,
+      -122.17
+     ],
+     [
+      137.09,
+      -129.64
+     ],
+     [
+      137.11,
+      -137.11
+     ],
+     [
+      125.67,
+      -144.48
+     ],
+     [
+      96.07,
+      -127.46
+     ],
+     [
+      42.4,
+      -158.4
+     ],
+     [
+      28.35,
+      -150.32
+     ],
+     [
+      27.68,
+      -88.26
+     ],
+     [
+      -8.59,
+      -67.41
+     ],
+     [
+      -21.79,
+      -89.99
+     ],
+     [
+      -24.69,
+      -93.93
+     ],
+     [
+      -28.33,
+      -97.2
+     ],
+     [
+      -32.59,
+      -99.62
+     ],
+     [
+      -37.26,
+      -101.13
+     ],
+     [
+      -42.14,
+      -101.63
+     ],
+     [
+      -47.02,
+      -101.13
+     ],
+     [
+      -51.68,
+      -99.62
+     ],
+     [
+      -55.91,
+      -97.18
+     ],
+     [
+      -59.55,
+      -93.93
+     ],
+     [
+      -62.42,
+      -89.97
+     ],
+     [
+      -64.4,
+      -85.52
+     ],
+     [
+      -65.4,
+      -80.76
+     ],
+     [
+      -65.38,
+      -75.89
+     ],
+     [
+      -64.35,
+      -71.12
+     ],
+     [
+      -62.34,
+      -66.66
+     ],
+     [
+      -49.14,
+      -44.08
+     ],
+     [
+      -85.46,
+      -23.2
+     ],
+     [
+      -139.08,
+      -54.03
+     ],
+     [
+      -152.79,
+      -46.15
+     ],
+     [
+      -153.13,
+      15.73
+     ],
+     [
+      -184.06,
+      33.52
+     ],
+     [
+      -183.94,
+      47.05
+     ],
+     [
+      -179.39,
+      49.68
+     ],
+     [
+      -179.54,
+      65.54
+     ],
+     [
+      -158.01,
+      78.24
+     ],
+     [
+      -143.74,
+      70.27
+     ],
+     [
+      -127.26,
+      79.79
+     ],
+     [
+      -77.51,
+      52.78
+     ]
+    ]
+   ],
+   "levels": [
+    {
+     "path": "assets/world/landmarks/ryugyong_hotel-r3.glb",
+     "until": 0.0,
+     "vertices": 1887
+    },
+    {
+     "path": "assets/world/landmarks/ryugyong_hotel-r3-lod1.glb",
+     "until": 1800.0,
+     "vertices": 1150
+    },
+    {
+     "path": "assets/world/landmarks/ryugyong_hotel-r3-lod2.glb",
+     "until": 5000.0,
+     "vertices": 765
+    }
+   ]
+  },
+  {
+   "slug": "juche_tower",
+   "name": "주체사상탑",
+   "wikidata": "Q321697",
+   "osm": "way/31647011",
+   "lon": 125.7635941,
+   "lat": 39.0176362,
+   "bearing": 193.13,
+   "bearingSource": "osm",
+   "height": 170.0,
+   "alt": 14.0,
+   "altSource": "Copernicus DEM GLO-90 via Open-Meteo",
+   "tile": "v15_25803_47513",
+   "clearance": [
+    [
+     [
+      -25.5,
+      -25.5
+     ],
+     [
+      25.5,
+      -25.5
+     ],
+     [
+      25.5,
+      25.5
+     ],
+     [
+      -25.5,
+      25.5
+     ]
+    ]
+   ],
+   "solids": [
+    [
+     [
+      -24.8,
+      -24.8
+     ],
+     [
+      24.8,
+      -24.8
+     ],
+     [
+      24.8,
+      24.8
+     ],
+     [
+      -24.8,
+      24.8
+     ]
+    ]
+   ],
+   "levels": [
+    {
+     "path": "assets/world/landmarks/juche_tower-r3.glb",
+     "until": 0.0,
+     "vertices": 3923
+    },
+    {
+     "path": "assets/world/landmarks/juche_tower-r3-lod1.glb",
+     "until": 1800.0,
+     "vertices": 2500
+    },
+    {
+     "path": "assets/world/landmarks/juche_tower-r3-lod2.glb",
+     "until": 5000.0,
+     "vertices": 2269
+    }
+   ]
+  },
+  {
+   "slug": "arch_of_triumph_pyongyang",
+   "name": "개선문",
+   "wikidata": "Q209676",
+   "osm": "node/3737102551",
+   "lon": 125.7531861,
+   "lat": 39.0446761,
+   "bearing": 90.1,
+   "bearingSource": "osm",
+   "height": 60.0,
+   "alt": 13.0,
+   "altSource": "Copernicus DEM GLO-90 via Open-Meteo",
+   "tile": "v15_25808_47494",
+   "clearance": [
+    [
+     [
+      -34.2,
+      -24.25
+     ],
+     [
+      32.8,
+      -24.25
+     ],
+     [
+      32.8,
+      24.75
+     ],
+     [
+      -34.2,
+      24.75
+     ]
+    ]
+   ],
+   "solids": [
+    [
+     [
+      -25.0,
+      -19.0
+     ],
+     [
+      -8.799999999999999,
+      -19.0
+     ],
+     [
+      -8.799999999999999,
+      -6.5
+     ],
+     [
+      -25.0,
+      -6.5
+     ]
+    ],
+    [
+     [
+      -25.0,
+      6.5
+     ],
+     [
+      -8.799999999999999,
+      6.5
+     ],
+     [
+      -8.799999999999999,
+      19.0
+     ],
+     [
+      -25.0,
+      19.0
+     ]
+    ],
+    [
+     [
+      8.799999999999999,
+      -19.0
+     ],
+     [
+      25.0,
+      -19.0
+     ],
+     [
+      25.0,
+      -6.5
+     ],
+     [
+      8.799999999999999,
+      -6.5
+     ]
+    ],
+    [
+     [
+      8.799999999999999,
+      6.5
+     ],
+     [
+      25.0,
+      6.5
+     ],
+     [
+      25.0,
+      19.0
+     ],
+     [
+      8.799999999999999,
+      19.0
+     ]
+    ]
+   ],
+   "levels": [
+    {
+     "path": "assets/world/landmarks/arch_of_triumph_pyongyang-r3.glb",
+     "until": 0.0,
+     "vertices": 3346
+    },
+    {
+     "path": "assets/world/landmarks/arch_of_triumph_pyongyang-r3-lod1.glb",
+     "until": 1800.0,
+     "vertices": 900
+    },
+    {
+     "path": "assets/world/landmarks/arch_of_triumph_pyongyang-r3-lod2.glb",
+     "until": 5000.0,
+     "vertices": 368
+    }
+   ]
+  },
+  {
+   "slug": "taedongmun",
+   "name": "대동문",
+   "wikidata": "Q708619",
+   "osm": "way/398135432",
+   "lon": 125.7567506,
+   "lat": 39.0225767,
+   "bearing": 13.01,
+   "bearingSource": "osm",
+   "height": 18.2,
+   "alt": 18.0,
+   "altSource": "Copernicus DEM GLO-90 via Open-Meteo",
+   "tile": "v15_25804_47508",
+   "clearance": [
+    [
+     [
+      -14.9,
+      -8.3
+     ],
+     [
+      14.9,
+      -8.3
+     ],
+     [
+      14.9,
+      8.3
+     ],
+     [
+      -14.9,
+      8.3
+     ]
+    ]
+   ],
+   "solids": [
+    [
+     [
+      -14.65,
+      -8.0
+     ],
+     [
+      14.65,
+      -8.0
+     ],
+     [
+      14.65,
+      8.0
+     ],
+     [
+      -14.65,
+      8.0
+     ]
+    ]
+   ],
+   "levels": [
+    {
+     "path": "assets/world/landmarks/taedongmun-r3.glb",
+     "until": 0.0,
+     "vertices": 8184
+    },
+    {
+     "path": "assets/world/landmarks/taedongmun-r3-lod1.glb",
+     "until": 1800.0,
+     "vertices": 1580
+    },
+    {
+     "path": "assets/world/landmarks/taedongmun-r3-lod2.glb",
+     "until": 5000.0,
+     "vertices": 318
+    }
+   ]
+  },
+  {
+   "slug": "party_founding_monument",
+   "name": "당창건기념탑",
+   "wikidata": "Q1490655",
+   "osm": "way/1066389749",
+   "lon": 125.7764825,
+   "lat": 39.0278529,
+   "bearing": 90.0,
+   "bearingSource": "osm: the parts' survey, drawn north-up",
+   "height": 50.0,
+   "alt": 15.0,
+   "altSource": "Copernicus DEM GLO-90 via Open-Meteo",
+   "tile": "v15_25805_47508",
+   "clearance": [
+    [
+     [
+      26.0,
+      0.0
+     ],
+     [
+      25.114071483515776,
+      6.729295172665539
+     ],
+     [
+      22.516660498395407,
+      12.999999999999998
+     ],
+     [
+      18.38477631085024,
+      18.38477631085024
+     ],
+     [
+      13.000000000000004,
+      22.516660498395403
+     ],
+     [
+      6.729295172665539,
+      25.114071483515776
+     ],
+     [
+      1.592040838891559e-15,
+      26.0
+     ],
+     [
+      -6.729295172665537,
+      25.114071483515776
+     ],
+     [
+      -12.999999999999995,
+      22.516660498395407
+     ],
+     [
+      -18.384776310850235,
+      18.38477631085024
+     ],
+     [
+      -22.516660498395407,
+      12.999999999999998
+     ],
+     [
+      -25.114071483515772,
+      6.729295172665546
+     ],
+     [
+      -26.0,
+      3.184081677783118e-15
+     ],
+     [
+      -25.114071483515776,
+      -6.729295172665541
+     ],
+     [
+      -22.51666049839541,
+      -12.999999999999993
+     ],
+     [
+      -18.384776310850246,
+      -18.384776310850224
+     ],
+     [
+      -13.00000000000001,
+      -22.5166604983954
+     ],
+     [
+      -6.729295172665537,
+      -25.114071483515776
+     ],
+     [
+      -4.776122516674677e-15,
+      -26.0
+     ],
+     [
+      6.729295172665528,
+      -25.11407148351578
+     ],
+     [
+      13.000000000000004,
+      -22.516660498395403
+     ],
+     [
+      18.38477631085023,
+      -18.38477631085024
+     ],
+     [
+      22.516660498395396,
+      -13.00000000000001
+     ],
+     [
+      25.11407148351577,
+      -6.7292951726655605
+     ]
+    ]
+   ],
+   "solids": [
+    [
+     [
+      25.6,
+      0.0
+     ],
+     [
+      24.72770115300015,
+      6.625767554624531
+     ],
+     [
+      22.170250336881633,
+      12.799999999999999
+     ],
+     [
+      18.10193359837562,
+      18.10193359837562
+     ],
+     [
+      12.800000000000004,
+      22.17025033688163
+     ],
+     [
+      6.625767554624531,
+      24.72770115300015
+     ],
+     [
+      1.5675479029086122e-15,
+      25.6
+     ],
+     [
+      -6.625767554624528,
+      24.72770115300015
+     ],
+     [
+      -12.799999999999995,
+      22.170250336881633
+     ],
+     [
+      -18.101933598375616,
+      18.10193359837562
+     ],
+     [
+      -22.170250336881633,
+      12.799999999999999
+     ],
+     [
+      -24.727701153000147,
+      6.625767554624538
+     ],
+     [
+      -25.6,
+      3.1350958058172244e-15
+     ],
+     [
+      -24.72770115300015,
+      -6.625767554624533
+     ],
+     [
+      -22.170250336881637,
+      -12.799999999999994
+     ],
+     [
+      -18.101933598375627,
+      -18.101933598375606
+     ],
+     [
+      -12.800000000000011,
+      -22.170250336881626
+     ],
+     [
+      -6.625767554624528,
+      -24.72770115300015
+     ],
+     [
+      -4.702643708725836e-15,
+      -25.6
+     ],
+     [
+      6.62576755462452,
+      -24.727701153000154
+     ],
+     [
+      12.800000000000004,
+      -22.17025033688163
+     ],
+     [
+      18.101933598375613,
+      -18.10193359837562
+     ],
+     [
+      22.170250336881622,
+      -12.800000000000011
+     ],
+     [
+      24.727701153000144,
+      -6.625767554624552
+     ]
+    ]
+   ],
+   "levels": [
+    {
+     "path": "assets/world/landmarks/party_founding_monument-r3.glb",
+     "until": 0.0,
+     "vertices": 1490
+    },
+    {
+     "path": "assets/world/landmarks/party_founding_monument-r3-lod1.glb",
+     "until": 1800.0,
+     "vertices": 735
+    },
+    {
+     "path": "assets/world/landmarks/party_founding_monument-r3-lod2.glb",
+     "until": 5000.0,
+     "vertices": 617
+    }
+   ]
+  },
+  {
+   "slug": "paldalmun",
+   "name": "팔달문",
+   "wikidata": "Q12621565",
+   "osm": "way/1024560873",
+   "lon": 127.016761,
+   "lat": 37.2776003,
+   "bearing": 89.1,
+   "bearingSource": "osm",
+   "height": 20.1,
+   "alt": 52.0,
+   "altSource": "Copernicus DEM GLO-90 via Open-Meteo",
+   "tile": "v15_25455_48859",
+   "clearance": [
+    [
+     [
+      -24.5,
+      -6.5
+     ],
+     [
+      24.5,
+      -6.5
+     ],
+     [
+      24.5,
+      30.5
+     ],
+     [
+      -24.5,
+      30.5
+     ]
+    ]
+   ],
+   "solids": [
+    [
+     [
+      -13.1,
+      -6.05
+     ],
+     [
+      13.1,
+      -6.05
+     ],
+     [
+      13.1,
+      6.05
+     ],
+     [
+      -13.1,
+      6.05
+     ]
+    ]
+   ],
+   "levels": [
+    {
+     "path": "assets/world/landmarks/paldalmun-r3.glb",
+     "until": 0.0,
+     "vertices": 9180
+    },
+    {
+     "path": "assets/world/landmarks/paldalmun-r3-lod1.glb",
+     "until": 1800.0,
+     "vertices": 2228
+    },
+    {
+     "path": "assets/world/landmarks/paldalmun-r3-lod2.glb",
+     "until": 5000.0,
+     "vertices": 764
+    }
+   ]
   }
  ]
 }

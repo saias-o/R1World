@@ -959,4 +959,31 @@ bool World::Impl::checkPhysics() {
     testFailed=true;engine.sceneTree().quit();return true;
 }
 
+bool World::Impl::checkAssetBudget() {
+    // A full budget only makes requests wait (AssetLoader back-pressure).
+    // What is left to say: an asset that can never fit, and a wait that ran
+    // out because live assets kept the budget full -- the engine logs both
+    // with what holds it.
+    const auto& loader=engine.resources().assetLoader();
+    if(!assetBudgetFullSaid&&std::chrono::steady_clock::now()>=assetBudgetLook) {
+        // Once a session, what fills the budget when it first makes decodes
+        // wait: the measure behind kDecodedAssetBudget.
+        assetBudgetLook=std::chrono::steady_clock::now()+std::chrono::seconds(1);
+        if(const auto waiting=loader.stats().waitingForBudget) {
+            assetBudgetFullSaid=true;
+            saida::Log::info("[World assets] decoded-asset budget full, ",waiting," requests wait: ",loader.describeResident());
+        }
+    }
+    if(loader.budgetRefusedTotal()==assetsRefused&&loader.budgetExhaustions()==assetBudgetExhaustions)return false;
+    const auto stats=loader.stats();
+    assetsRefused=stats.budgetRefusedTotal;assetBudgetExhaustions=stats.budgetExhaustions;
+    saida::Log::error("[World assets] decoded-asset budget (kDecodedAssetBudget, ",stats.budgetBytes>>20," MiB): ",
+                      assetsRefused," assets refused as larger than it, ",assetBudgetExhaustions,
+                      " waits ran out with nothing released; ",stats.waitingForBudget," requests waiting");
+    if(!smoke)return false;
+    saida::Log::error("[World E2E] FAIL assets: the decoded-asset budget refused ",assetsRefused,
+                      " assets and ran out ",assetBudgetExhaustions," times");
+    testFailed=true;engine.sceneTree().quit();return true;
+}
+
 } // namespace r1::world

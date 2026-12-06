@@ -24,6 +24,9 @@ constexpr double kRectifyToleranceDeg = 7.0;
 // fills it; wider than one ridge can span, the roof is flat.
 constexpr double kRectangularityForPitch = 0.82;
 constexpr double kMaxRidgeSpan = 19.0;
+// A hip-gable roof's hips climb this share of the run before its gable
+// stands up: `sculpt.eaved_roof`'s gable_run for the Joseon halls.
+constexpr double kHipGableRun = 0.42;
 constexpr double kMaxRoofOverWall = 1.0;
 constexpr double kPartyWallDistance = 0.7, kPartyWallOverlap = 1.2, kPartyWallCell = 8.0;
 
@@ -272,7 +275,7 @@ Gabarit planGabarit(const Tags& tags, int64_t osmId, const RegionProfile& profil
     for (char c : tagOr(tags, "roof:shape")) tagged += char(std::tolower((unsigned char)c));
     while (!tagged.empty() && std::isspace((unsigned char)tagged.back())) tagged.pop_back();
     while (!tagged.empty() && std::isspace((unsigned char)tagged.front())) tagged.erase(tagged.begin());
-    static const char* known[] = {"flat", "gabled", "hipped", "pyramidal", "skillion",
+    static const char* known[] = {"flat", "gabled", "hipped", "pyramidal", "skillion", "hipped-and-gabled",
                                   "half-hipped", "gambrel", "mansard", "round", "dome"};
     bool isKnown = false;
     for (const char* k : known) isKnown |= tagged == k;
@@ -632,6 +635,19 @@ std::vector<std::vector<P3>> roofLoops(const OrientedBox& box, const std::string
                 {at(-hu, hv, yEave), at(-hu, -hv, yEave), at(-ridge, 0.0, yRidge)},
                 {at(hu, -hv, yEave), at(hu, hv, yEave), at(ridge, 0.0, yRidge)}};
     }
+    if (shape == "hipped-and-gabled") {
+        // 팔작 / irimoya: hips up to the gable's foot, then an upright gable,
+        // every slope at the same pitch (docs/KOREA_UPDATE.md).
+        const double zg = hv * (1.0 - kHipGableRun), xg = hu - kHipGableRun * hv;
+        if (xg < 0.05) return roofLoops(box, "pyramidal", eave, yEave, yRidge, direction);
+        const double yGable = yEave + (yRidge - yEave) * kHipGableRun;
+        return {{at(-hu, -hv, yEave), at(hu, -hv, yEave), at(xg, -zg, yGable), at(xg, 0.0, yRidge),
+                 at(-xg, 0.0, yRidge), at(-xg, -zg, yGable)},
+                {at(hu, hv, yEave), at(-hu, hv, yEave), at(-xg, zg, yGable), at(-xg, 0.0, yRidge),
+                 at(xg, 0.0, yRidge), at(xg, zg, yGable)},
+                {at(-hu, hv, yEave), at(-hu, -hv, yEave), at(-xg, -zg, yGable), at(-xg, zg, yGable)},
+                {at(hu, -hv, yEave), at(hu, hv, yEave), at(xg, zg, yGable), at(xg, -zg, yGable)}};
+    }
     if (shape == "pyramidal") {
         const P3 apex = at(0.0, 0.0, yRidge);
         const P3 c[4] = {at(-hu, -hv, yEave), at(hu, -hv, yEave), at(hu, hv, yEave), at(-hu, hv, yEave)};
@@ -647,9 +663,19 @@ std::vector<std::vector<P3>> roofLoops(const OrientedBox& box, const std::string
 }
 
 std::vector<std::array<P3, 3>> gableWalls(const OrientedBox& box, const std::string& shape, double yEave,
-                                          double yRidge, double direction) {
+                                          double yRidge, double direction, double eave) {
     const double hu = box.halfU, hv = box.halfV;
     auto at = [&](double a, double b, double y) { P2 p = box.point(a, b); return P3{p.x, y, p.y}; };
+    if (shape == "hipped-and-gabled") {
+        // The upright triangles between the hips and the ridge, set back
+        // from the ends where `roofLoops` stops the hips.
+        const double he = hu + eave, ve = hv + eave;
+        const double zg = ve * (1.0 - kHipGableRun), xg = he - kHipGableRun * ve;
+        if (xg < 0.05) return {};
+        const double yGable = yEave + (yRidge - yEave) * kHipGableRun;
+        return {{at(-xg, -zg, yGable), at(-xg, zg, yGable), at(-xg, 0.0, yRidge)},
+                {at(xg, zg, yGable), at(xg, -zg, yGable), at(xg, 0.0, yRidge)}};
+    }
     if (shape == "gabled")
         return {{at(-hu, -hv, yEave), at(-hu, hv, yEave), at(-hu, 0.0, yRidge)},
                 {at(hu, hv, yEave), at(hu, -hv, yEave), at(hu, 0.0, yRidge)}};
@@ -667,6 +693,8 @@ std::vector<std::array<P3, 3>> gableWalls(const OrientedBox& box, const std::str
 void footprintRoof(Mesh& roof,Mesh& walls,const Ring& ring,const OrientedBox& box,
                    const std::string& shape,double eave,double low,double high,double sign,double thickness) {
     const auto loops=roofLoops(box,shape,eave,low,high,sign);
+    for(const auto& gable:gableWalls(box,shape,low,high,sign,eave))
+        if(shape=="hipped-and-gabled")walls.addTriangle(gable[0],gable[1],gable[2]);
     struct Plane {P3 at,n;double y(P2 p)const{return at.y-(n.x*(p.x-at.x)+n.z*(p.y-at.z))/n.y;}};
     std::vector<Plane> planes;
     const auto outline=eave>0?clip::bufferRing(ring,eave):clip::Paths64{clip::kMetres.path(ring)};
@@ -1170,8 +1198,15 @@ std::vector<Planned> planBuildings(const std::vector<const OsmWay*>& ways,
     }
     return planned;
 }
+// A place of worship whose height OSM does not give gets a steeple, unless
+// its style builds none (a Korean temple hall: gen/heritage.cpp).
+bool steepled(const Tags& tags, const Gabarit& g) {
+    if (!isWorship(tags) || g.heightSource == "tag:height") return false;
+    const auto* style = residentialStyle(tagOr(tags, "r1:residential"));
+    return !style || style->steeple;
+}
 double plannedHeight(const Planned& b) {
-    return isWorship(*b.tags) && b.gabarit.heightSource!="tag:height"
+    return steepled(*b.tags, b.gabarit)
         ? std::max(12.,b.gabarit.wallHeight*2.8)*1.6 : b.gabarit.totalHeight();
 }
 }  // namespace
@@ -1308,7 +1343,7 @@ BuildingOutput buildBuildings(const std::vector<const OsmWay*>& ways,
         const double yEave = b.ground + g.wallHeight;
         // A steeple rises to about 2.8 walls and its spire above that
         // (emitSteeple); an estimate that errs tall, since it is a clearance.
-        const bool inferSteeple=isWorship(*b.tags) && g.heightSource!="tag:height";
+        const bool inferSteeple=steepled(*b.tags,g);
         out.tops.push_back(b.ground+plannedHeight(b));
         // Very tall buildings keep their full height and floor count. Above this
         // detail budget, their existing facade textures replace modelled windows.
@@ -1477,13 +1512,16 @@ BuildingOutput buildBuildings(const std::vector<const OsmWay*>& ways,
             const auto family=roofFamily(roofSwatch.name);
             const bool laid=family=="slate"||family=="tile_flat"||family=="tile_canal"||family=="tile_grey"||family=="concrete_tile";
             const double halfRidge=g.roofShape=="gabled"?box.halfU+facadeProfile.eaveOverhang:
-                                   g.roofShape=="hipped"?box.halfU-box.halfV:0;
+                                   g.roofShape=="hipped"?box.halfU-box.halfV:
+                                   g.roofShape=="hipped-and-gabled"?box.halfU+facadeProfile.eaveOverhang-
+                                       kHipGableRun*(box.halfV+facadeProfile.eaveOverhang):0;
             const auto kind=tagOr(*b.tags,"building");
             const bool house=homeProfile||kind=="house"||kind=="detached"||kind=="bungalow";
             const bool cap=solidWalls&&house&&laid&&halfRidge>.2&&g.roofHeight>.3;
             const double planePeak=ridge-(cap?.07:0.);
             for(auto& loop:roofLoops(box,g.roofShape,facadeProfile.eaveOverhang,yEave,planePeak,sign))addSlab(roofMesh,loop,slabThickness);
-            for(const auto& gable:gableWalls(box,g.roofShape,yEave,planePeak,sign))masonry.addTriangle(gable[0],gable[1],gable[2]);
+            for(const auto& gable:gableWalls(box,g.roofShape,yEave,planePeak,sign,facadeProfile.eaveOverhang))
+                masonry.addTriangle(gable[0],gable[1],gable[2]);
             if(cap)ridgeCap(roofMesh,box,halfRidge,ridge);
         };
         if(b.roofBoxes.empty() && homeProfile && std::abs(polygonArea(b.ring))/b.box.area()<.98)
@@ -1602,7 +1640,7 @@ BuildingOutput buildBuildings(const std::vector<const OsmWay*>& ways,
             const double sign = slopeSign(tagOr(*b.tags,"roof:direction"));
             auto midPitch = [&](const OrientedBox& box,double ridge) {
                 for (auto loop : roofLoops(box,g.roofShape,0.0,yEave,ridge,sign)) addSlab(midRoof,std::move(loop),0.0);
-                for (const auto& gable : gableWalls(box,g.roofShape,yEave,ridge,sign))
+                for (const auto& gable : gableWalls(box,g.roofShape,yEave,ridge,sign,0.0))
                     midWalls.addTriangle(gable[0],gable[1],gable[2]);
             };
             if(b.roofBoxes.empty() && homeProfile && std::abs(polygonArea(b.ring))/b.box.area()<.98)

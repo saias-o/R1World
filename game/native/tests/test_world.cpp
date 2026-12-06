@@ -833,8 +833,8 @@ TEST(Traffic, the_cap_holds_against_any_density) {
 
 // ── landmarks ───────────────────────────────────────────────────────────────
 
-TEST(Landmarks, twenty_places_each_under_its_budgets) {
-    CHECK(landmarks().size() == 22);  // Giza is three pyramids
+TEST(Landmarks, every_place_under_its_budgets) {
+    CHECK(landmarks().size() == 38);  // Giza is three pyramids; Korea adds sixteen
     const size_t budget[] = {32768, 12288, 4096};
     for (const Landmark& l : landmarks()) {
         CHECK(l.levels.size() == 3);

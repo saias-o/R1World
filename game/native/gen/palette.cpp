@@ -1,6 +1,10 @@
 #include "palette.hpp"
 
+#include "fuel.hpp"
+
+#include <cmath>
 #include <fstream>
+#include <limits>
 #include <memory>
 #include <set>
 #include <stdexcept>
@@ -63,6 +67,7 @@ void loadPalette(const std::string& gameRoot) {
         s.enclosure=j.value("enclosure",std::string("wire"));s.plotGround=j.value("plotGround",std::string("lawn"));
         s.villageRows=j.value("villageRows",false);
         s.architectureOnly=j.value("architectureOnly",false);s.maxArea=j.value("maxArea",350.);
+        s.steeple=j.value("steeple",true);s.homes=j.value("homes",true);
         s.setback=j.value("setback",3.);s.frontOffset=j.value("frontOffset",2.1);
         s.lotPadding=j.value("lotPadding",3.5);s.returns=j.value("returns",12.);s.accessWidth=j.value("accessWidth",3.3);
         auto optional=[&](const char* key,std::optional<double>& value){if(j.contains(key))value=j.at(key).get<double>();};
@@ -108,9 +113,11 @@ void loadPalette(const std::string& gameRoot) {
         const RegionProfile* found = nullptr;
         for (const auto& r : p->profiles) if (r.key == key) found = &r;
         if (!found) throw std::runtime_error("atlas.json region names unknown profile " + key);
-        std::array<double, 4> box{};
-        for (int i = 0; i < 4; ++i) box[i] = j.at("box")[i].get<double>();
-        p->regions.push_back({box, found});
+        Palette::Region region;
+        for (int i = 0; i < 4; ++i) region.box[i] = j.at("box")[i].get<double>();
+        region.profile = found;
+        region.countries = j.value("countries", std::vector<std::string>{});
+        p->regions.push_back(std::move(region));
     }
     for (const auto& j : atlas.at("ground").at("classes"))
         p->groundClasses.push_back({j.at("name"), swatchFrom(j.at("swatch")), selectors(j.at("tags"))});
@@ -245,10 +252,38 @@ bool RegionProfile::isCommercial(const Tags& tags) const {
     return contains(commercialBuildingValues, tagOr(tags, "building"));
 }
 
-const RegionProfile& profileFor(double lon, double lat) {
+namespace {
+// The bundled borders are Natural Earth's, coarse to a few kilometres: they
+// answer for the centre of a 0.02-degree cell, so the answer depends on the
+// cell alone (the same for every caller, in any order) and a far-relief pass
+// asks once per cell rather than once per sample.
+std::string borderCountry(double lon, double lat) {
+    constexpr double kCell = 0.02;
+    const double i = std::floor(lon / kCell), j = std::floor(lat / kCell);
+    thread_local double lastI = std::numeric_limits<double>::quiet_NaN(), lastJ = lastI;
+    thread_local std::string last;
+    if (i != lastI || j != lastJ) {
+        last = countryAt((i + 0.5) * kCell, (j + 0.5) * kCell);
+        lastI = i; lastJ = j;
+    }
+    return last;
+}
+}  // namespace
+
+const RegionProfile& profileFor(double lon, double lat, std::string_view country) {
     const Palette& p = palette();
-    for (const auto& [box, profile] : p.regions)
-        if (box[0] <= lon && lon <= box[2] && box[1] <= lat && lat <= box[3]) return *profile;
+    std::string known(country);
+    bool asked = !country.empty();
+    for (const auto& region : p.regions) {
+        const auto& box = region.box;
+        if (!(box[0] <= lon && lon <= box[2] && box[1] <= lat && lat <= box[3])) continue;
+        if (!region.countries.empty()) {
+            // A region that names countries never matches an unknown one.
+            if (!asked) { known = borderCountry(lon, lat); asked = true; }
+            if (known.empty() || !contains(region.countries, known)) continue;
+        }
+        return *region.profile;
+    }
     return *p.generic;
 }
 

@@ -228,6 +228,11 @@ class World::Impl : public Rml::EventListener {
     // engine logs the first of each run, the game names the budget, the
     // player is told and the smoke fails.
     uint64_t physicsRefused=0;
+    // The decoded-asset budget (kDecodedAssetBudget): assets larger than it,
+    // refused, and waits that ran out because live assets held it full. The
+    // engine names what holds it; the player is told and the smoke fails.
+    uint64_t assetsRefused=0,assetBudgetExhaustions=0;
+    bool assetBudgetFullSaid=false; std::chrono::steady_clock::time_point assetBudgetLook{};
     std::vector<saida::ImpactModifier*> playerImpacts;
     double footEast=0,footNorth=0,stagger=0; size_t playerBumps=0;
     double jumpOffset=0,jumpVelocity=0,followDistance=kOnFootFollow;
@@ -1851,13 +1856,6 @@ private:
     // Each shared model parsed once: instances share its mesh and material
     // pointers, avoiding thousands of repeated GLB and texture decodes.
     std::map<std::string,saida::AssetHandle> prototypeLoads;
-    // A model the decoder's budget refused is not a model that does not
-    // load: the budget was full of decoded images waiting their turn for the
-    // GPU (one is prepared a frame). It is asked for again a second later, up
-    // to kBudgetRetries times; then the refusal stands and is said.
-    static constexpr int kBudgetRetries=30;
-    struct BudgetRetry { std::chrono::steady_clock::time_point at; int tries=0; };
-    std::map<std::string,BudgetRetry> budgetRetries;
     saida::Node* prototype(const std::string& path);
     bool modelsReady(const json& doc);
     saida::Node* prototypeForStartup(const std::string& path);
@@ -2074,6 +2072,9 @@ public:
     bool seamsClosed();
     // True when the smoke has just failed on a refused body.
     bool checkPhysics();
+    // True when the smoke has just failed on the decoded-asset budget: an
+    // asset larger than it, or a wait that ran out with nothing released.
+    bool checkAssetBudget();
     void update(float delta);
 private:
     // False stops the frame exactly where the former monolithic update returned.

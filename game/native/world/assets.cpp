@@ -52,19 +52,10 @@ void World::Impl::collectMeshes(saida::Node& source,const saida::Transform& abov
 saida::Node* World::Impl::prototype(const std::string& path) {
     auto& found=naturePrototypes[path];
     if(!found) {
-        const auto retry=budgetRetries.find(path);
-        if(retry!=budgetRetries.end()&&std::chrono::steady_clock::now()<retry->second.at)return nullptr;
+        // A full decode budget makes the request wait in the engine's queue,
+        // not fail (AssetLoader back-pressure): a failure here is final.
         auto& handle=prototypeLoads[path];
         if(!handle)handle=saida::GLTFLoader::request((game/path).string(),engine.resources());
-        if(handle&&handle.failed()&&handle.error().find("budget exceeded")!=std::string::npos) {
-            auto& again=budgetRetries[path];
-            if(again.tries<kBudgetRetries) {
-                if(again.tries==0)saida::Log::info("[World streaming] ",path," refused by the decode budget for now; asked again each second");
-                ++again.tries;again.at=std::chrono::steady_clock::now()+std::chrono::seconds(1);
-                prototypeLoads.erase(path);
-                return nullptr;
-            }
-        }
         if(!handle||handle.failed())throw std::runtime_error("Model load failed: "+path+" "+handle.error());
         if(!handle.ready())return nullptr;
         auto imported=std::make_unique<saida::Node>(fs::path(path).stem().string());
@@ -118,10 +109,16 @@ bool World::Impl::modelsReady(const json& doc) {
 
 saida::Node* World::Impl::prototypeForStartup(const std::string& path) {
     // Before the frame loop only: CPU decoding still uses the worker,
-    // while GPU publication waits for the normal resource pump.
+    // while GPU publication waits for the normal resource pump. Nothing
+    // releases decoded memory here, so a budget that stays full is a
+    // refusal, not a wait.
+    auto& loader=engine.resources().assetLoader();
     for(;;) {
         if(auto* node=prototype(path))return node;
-        engine.resources().assetLoader().pump();
+        if(loader.budgetExhausted())
+            throw std::runtime_error("Model load refused at startup: "+path+": the decoded-asset budget stayed full ("
+                                     +loader.describeResident()+")");
+        loader.pump();
         std::this_thread::yield();
     }
 }

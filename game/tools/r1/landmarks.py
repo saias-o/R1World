@@ -1,4 +1,5 @@
-"""The twenty places that must look like themselves.
+"""The places that must look like themselves: twenty around the world and
+sixteen in Korea (docs/KOREA_UPDATE.md).
 
 Everything else in this world is generated from a description: a footprint, a
 height, a roof shape, a region. That is the thesis and it is why Paris looks
@@ -45,6 +46,7 @@ from pathlib import Path
 from typing import Callable
 
 from . import landmark_recipes as recipes
+from . import landmark_recipes_korea as korea
 from . import surfaces
 from .mesh import Material, MeshPart, write_glb
 from .sculpt import Finish, Sculpt, detail
@@ -255,6 +257,95 @@ LANDMARKS: tuple[Landmark, ...] = (
         recipe=recipes.petronas_towers, clearance=_box(76.0, 26.0),
         solids=tuple(tuple((x + cx, z) for x, z in _circle(22.0)) for cx in (-50.0, 50.0)),
         view=150.0),
+    # Korea (docs/KOREA_UPDATE.md). A Joseon building has no published total
+    # height: its height is its recipe's, the ridge proportioned on dated
+    # photographs at the scale of a measured dimension.
+    Landmark(
+        "gwanghwamun", "광화문", "Q485034", "way/170199440",
+        126.9768153, 37.575932, bearing=91.55, height=22.6, ground=(35.0, GLO90),
+        recipe=korea.gwanghwamun, clearance=_box(25.0, 7.0, 0.0, 0.45),
+        solids=(_box(15.55, 6.5, 0.0, 0.45),), view=180.0),
+    Landmark(
+        "geunjeongjeon", "근정전", "Q10855678", "way/170199428",
+        # The hall, its terraces, the courtyard's gallery and Geunjeongmun:
+        # the gallery's and the gate's OSM outlines are drawn by the recipe.
+        126.9769904, 37.5785445, bearing=92.3, height=28.5, ground=(39.0, GLO90),
+        recipe=korea.geunjeongjeon, clearance=_box(64.0, 69.5, 0.0, 27.0),
+        solids=(_box(17.2, 12.5),), view=160.0),
+    Landmark(
+        "gyeonghoeru", "경회루", "Q12583939", "way/170199469",
+        126.9759667, 37.5797502, bearing=1.97, height=22.9, ground=(42.0, GLO90),
+        recipe=korea.gyeonghoeru, clearance=_box(20.75, 17.75), solids=(_box(20.75, 17.75),),
+        view=110.0),
+    Landmark(
+        "sungnyemun", "숭례문", "Q465345", "relation/10647050",
+        126.9753601, 37.5599880, bearing=132.6, height=23.1, ground=(37.0, GLO90),
+        recipe=korea.sungnyemun, clearance=_box(30.5, 8.0), solids=(_box(15.25, 7.0),),
+        view=220.0),
+    Landmark(
+        "heunginjimun", "흥인지문", "Q482721", "way/765957003",
+        127.0096846, 37.571129, bearing=350.5, height=21.3, ground=(25.0, GLO90),
+        recipe=korea.heunginjimun, clearance=_box(28.0, 26.5, 0.0, 2.5),
+        solids=(_box(13.4, 8.55, 2.4, -7.35),), view=80.0),
+    Landmark(
+        "n_seoul_tower", "N서울타워", "Q69134", "relation/16474080",
+        126.9882204, 37.5511977, bearing=0.0, height=236.7, ground=(270.0, GLO90),
+        recipe=korea.n_seoul_tower, clearance=korea._NAMSAN_PLAZA, solids=(korea._NAMSAN_PLAZA,),
+        view=200.0, bearing_source="north: the tower is round and its plaza (OSM way 1214950317) "
+                                   "is drawn where it lies"),
+    Landmark(
+        "lotte_world_tower", "롯데월드타워", "Q494895", "way/879571752",
+        127.1026585, 37.5125414, bearing=67.41, height=554.5, ground=(14.0, GLO90),
+        recipe=korea.lotte_world_tower, clearance=_box(36.0, 36.0), solids=(_box(35.5, 35.5),),
+        view=250.0),
+    Landmark(
+        "cheomseongdae", "첨성대", "Q562765", "way/382132601",
+        129.2189849, 35.8347022, bearing=74.0, height=9.17, ground=(45.0, GLO90),
+        recipe=korea.cheomseongdae, clearance=_square(3.0), solids=(_square(2.7),), view=164.0,
+        bearing_source="published: the window faces 16 deg east of south; OSM traces a circle"),
+    Landmark(
+        "seokgatap", "석가탑", "Q626517", "node/6227294714",
+        129.3319750, 35.7899636, bearing=80.7, height=10.75, ground=(240.0, GLO90),
+        recipe=korea.seokgatap, clearance=_square(2.5), solids=(_square(2.5),), view=170.0,
+        bearing_source="inferred: the axis of Daeungjeon (OSM way 244539247); a node has no axis"),
+    Landmark(
+        "dabotap", "다보탑", "Q488758", "node/6227294715",
+        129.3322212, 35.7899959, bearing=80.7, height=10.4, ground=(246.0, GLO90),
+        recipe=korea.dabotap, clearance=_square(3.7), solids=(_square(2.2),), view=135.0,
+        bearing_source="inferred: the axis of Daeungjeon (OSM way 244539247); a node has no axis"),
+    Landmark(
+        "ryugyong_hotel", "류경호텔", "Q29272", "way/407995274",
+        125.7307949, 39.0365776, bearing=77.5, height=330.0, ground=(36.0, GLO90),
+        recipe=korea.ryugyong_hotel, clearance=korea._RYUGYONG_PODIUM,
+        solids=(korea._RYUGYONG_PODIUM,), view=200.0,
+        bearing_source="inferred: the three lobes of the podium's OSM outline"),
+    Landmark(
+        "juche_tower", "주체사상탑", "Q321697", "way/31647011",
+        125.7635941, 39.0176362, bearing=193.13, height=170.0, ground=(14.0, GLO90),
+        recipe=korea.juche_tower, clearance=_square(25.5), solids=(_square(24.8),), view=290.0),
+    Landmark(
+        "arch_of_triumph_pyongyang", "개선문", "Q209676", "node/3737102551",
+        # The arch's own building (way 104308581) carries no wikidata: the
+        # clearance takes it, and the node with the wikidata is the anchor.
+        125.7531861, 39.0446761, bearing=90.1, height=60.0, ground=(13.0, GLO90),
+        recipe=korea.arch_of_triumph_pyongyang, clearance=_box(33.5, 24.5, -0.7, 0.25),
+        solids=tuple(_box(8.1, 6.25, sx * 16.9, sz * 12.75) for sx in (-1, 1) for sz in (-1, 1)),
+        view=200.0),
+    Landmark(
+        "taedongmun", "대동문", "Q708619", "way/398135432",
+        125.7567506, 39.0225767, bearing=13.01, height=18.2, ground=(18.0, GLO90),
+        recipe=korea.taedongmun, clearance=_box(14.9, 8.3), solids=(_box(14.65, 8.0),), view=103.0),
+    Landmark(
+        "party_founding_monument", "당창건기념탑", "Q1490655", "way/1066389749",
+        125.7764825, 39.0278529, bearing=90.0, height=50.0, ground=(15.0, GLO90),
+        recipe=korea.party_founding_monument, clearance=_circle(26.0), solids=(_circle(25.6),),
+        view=270.0, bearing_source="osm: the parts' survey, drawn north-up"),
+    Landmark(
+        "paldalmun", "팔달문", "Q12621565", "way/1024560873",
+        # OSM's gate carries no wikidata: the clearance takes it.
+        127.016761, 37.2776003, bearing=89.1, height=20.1, ground=(52.0, GLO90),
+        recipe=korea.paldalmun, clearance=_box(24.5, 18.5, 0.0, 12.0), solids=(_box(13.1, 6.05),),
+        view=180.0),
 )
 
 BY_SLUG = {landmark.slug: landmark for landmark in LANDMARKS}

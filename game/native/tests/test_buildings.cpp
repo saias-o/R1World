@@ -167,6 +167,29 @@ TEST(Orientation, the_ridge_is_a_single_straight_line) {
     for (const Tri& t : tris) for (const P3& p : {t.a, t.b, t.c}) if (std::abs(p.y - peak) < 1e-6) across.insert(std::lround(p.z * 1e4));
     CHECK_MSG(across.size() == 1, across.size());
 }
+TEST(Orientation, a_hip_gable_roof_stands_its_gables_between_hips_and_ridge) {
+    // 팔작: the ridge is longer than a hipped roof's and shorter than a gabled
+    // one's, and an upright gable closes each end above the hips.
+    CHECK(gabarit({{"roof:shape", "hipped-and-gabled"}}).roofShape == "hipped-and-gabled");
+    auto ridge = [](const char* shape) {
+        const auto tris = triangles(build({{0, 0}, {16, 0}, {16, 9}, {0, 9}},
+                                          {{"building:levels", "1"}, {"roof:shape", shape}}), "Roofs");
+        double peak = -1e300, lo = 1e300, hi = -1e300;
+        for (const Tri& t : tris) for (const P3& p : {t.a, t.b, t.c}) peak = std::max(peak, p.y);
+        for (const Tri& t : tris) for (const P3& p : {t.a, t.b, t.c})
+            if (std::abs(p.y - peak) < 1e-6) { lo = std::min(lo, p.x); hi = std::max(hi, p.x); }
+        return hi - lo;
+    };
+    const double hipped = ridge("hipped"), hipGable = ridge("hipped-and-gabled"), gabled = ridge("gabled");
+    CHECK_MSG(hipped < hipGable && hipGable < gabled, hipped << " " << hipGable << " " << gabled);
+    int upright = 0;
+    const auto out = build({{0, 0}, {16, 0}, {16, 9}, {0, 9}}, {{"building:levels", "1"}, {"roof:shape", "hipped-and-gabled"}});
+    double low = 1e300;
+    for (const Tri& t : triangles(out, "Roofs")) for (const P3& p : {t.a, t.b, t.c}) low = std::min(low, p.y);
+    for (const Tri& t : triangles(out, "Walls"))
+        if (std::abs(t.n().y) < 0.05 && std::min({t.a.y, t.b.y, t.c.y}) > low + 0.3) ++upright;
+    CHECK_MSG(upright >= 2, upright);
+}
 
 // ── height and roof ─────────────────────────────────────────────────────────
 
@@ -379,13 +402,42 @@ TEST(Region, a_named_region_beats_the_band_it_sits_in) {
     CHECK(profileFor(7.5, 46.5).tier == "band");
 }
 TEST(Region, outside_every_rectangle_admits_it) { CHECK(profileFor(-150.0, -60.0).tier == "none"); }
+TEST(Region, the_two_koreas_follow_their_border_not_a_box) {
+    CHECK(profileFor(126.978, 37.566).key == "SEOUL");
+    CHECK(profileFor(126.983, 37.582).key == "KR_BUKCHON");
+    CHECK(profileFor(129.075, 35.18).key == "BUSAN");
+    CHECK(profileFor(125.754, 39.033).key == "PYONGYANG");
+    // Gyeongju lies in the Japanese band's rectangle: Korea is listed first.
+    CHECK(profileFor(129.22, 35.84).key == "KOREA_SOUTH");
+    // Kaesong is inside the southern band's rectangle, north of the line.
+    CHECK(profileFor(126.55, 37.97).key == "KOREA_NORTH");
+    // Chongjin is inside Siberia's rectangle; Yanji, in China, still is Siberia's.
+    CHECK(profileFor(129.78, 41.80).key == "KOREA_NORTH");
+    CHECK(profileFor(129.5, 42.9).key == "RUSSIA_SIBERIA");
+    // Fukuoka is inside the southern band's rectangle, in Japan.
+    CHECK(profileFor(130.40, 33.59).key == "JAPAN");
+    // OSM's own country beats the bundled borders.
+    CHECK(profileFor(126.55, 37.97, "KR").key == "KOREA_SOUTH");
+}
 TEST(Region, every_roof_shape_a_profile_can_draw_is_one_the_generator_builds) {
     for (const auto& p : palette().profiles)
         for (const auto& [shape, weight] : p.roofShapeWeights)
-            CHECK_MSG(shape == "flat" || shape == "gabled" || shape == "hipped" || shape == "pyramidal" || shape == "skillion",
+            CHECK_MSG(shape == "flat" || shape == "gabled" || shape == "hipped" || shape == "pyramidal" ||
+                      shape == "skillion" || shape == "hipped-and-gabled",
                       p.key << " draws " << shape);
 }
 TEST(Region, a_place_of_worship_gets_its_steeple) {
     const auto out = build({{0, 0}, {30, 0}, {30, 12}, {0, 12}}, {{"building", "church"}, {"religion", "christian"}});
     CHECK(out.stats.steeples == 1);
+}
+TEST(Region, a_korean_temple_hall_is_a_hall_not_a_church) {
+    // gen/heritage.cpp: inside a Buddhist compound, a bare building takes
+    // the heritage style; that style builds no steeple and a tiled roof.
+    const auto hall = build({{0, 0}, {20, 0}, {20, 12}, {0, 12}},
+                            {{"building", "temple"}, {"amenity", "place_of_worship"}, {"religion", "buddhist"},
+                             {"r1:residential", "kr.heritage"}});
+    CHECK(hall.stats.steeples == 0);
+    const auto* style = residentialStyle("kr.heritage");
+    CHECK(style && !style->steeple && !style->homes && style->architectureOnly);
+    CHECK(residentialStyle("kp.heritage") && !residentialStyle("kp.heritage")->homes);
 }

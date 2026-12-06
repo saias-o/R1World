@@ -46,11 +46,12 @@ def _face_normal(mesh, k):
 
 
 class TheList(unittest.TestCase):
-    def test_twenty_places(self):
-        # Giza's three pyramids are one place and three models.
+    def test_the_places(self):
+        # Giza's three pyramids are one place and three models; the twenty
+        # places of the first list and the sixteen of Korea (docs/KOREA_UPDATE.md).
         places = {l.slug.split("_of_")[0] if l.slug.startswith("pyramid") else l.slug
                   for l in LANDMARKS}
-        self.assertEqual(len(places), 20)
+        self.assertEqual(len(places), 36)
 
     def test_identifiers_are_unique(self):
         self.assertEqual(len({l.slug for l in LANDMARKS}), len(LANDMARKS))

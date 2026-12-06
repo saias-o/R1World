@@ -18,6 +18,7 @@
 #include "waterways.hpp"
 #include "retail.hpp"
 #include "fuel.hpp"
+#include "heritage.hpp"
 #include "spatial.hpp"
 #include "gardens.hpp"
 #include "ground.hpp"
@@ -198,7 +199,7 @@ CookedTile cookTile(const Observations& in) {
         }
         buildings = std::move(kept);
     }
-    // The twenty places an extrusion cannot draw: their own trace is not
+    // The places an extrusion cannot draw: their own trace is not
     // extruded, and their model stands in its place.
     LandmarkPlacement landmarks = placeLandmarks(bounds, ground, buildings);
     buildings = landmarks.kept;
@@ -211,7 +212,7 @@ CookedTile cookTile(const Observations& in) {
     auto fuelWays=fuelCanopies(buildings,osm,tile,fuelCountry,fuelManifest);
     buildings.clear();for(auto& w:fuelWays)buildings.push_back(&w);
 
-    const RegionProfile& profile = profileFor(center.x, center.y);
+    const RegionProfile& profile = profileFor(center.x, center.y, fuelCountry);
     const ResidentialPlan residential = planResidential(osm, anchor);
     std::map<int64_t,std::string> homeStyles;
     for(const auto& h:residential.homes)homeStyles[h.id]=h.style->key;
@@ -224,6 +225,9 @@ CookedTile cookTile(const Observations& in) {
     };
     applyHomeStyles(fuelWays);
     auto residentialWays=osm.buildings;applyHomeStyles(residentialWays);
+    // Korea: the halls of temple and palace compounds (gen/heritage.cpp).
+    const size_t heritageHalls=applyHeritageStyles(fuelWays,osm.landcover,fuelCountry);
+    applyHeritageStyles(residentialWays,osm.landcover,fuelCountry);
     const bool denseResidentialCore=residential.homes.empty() && residential.stats.value("rejectedDense",0)>0;
     const auto busShelters=denseResidentialCore ? nlohmann::json::array() :
         classifyBusShelters(fuelWays,osm,anchor,residential.stats.value("country",std::string())=="FR");
@@ -774,6 +778,8 @@ CookedTile cookTile(const Observations& in) {
     for(const auto& l:totemLettering)lettering.push_back(l);
     out.manifest["lettering"]=lettering;
     out.manifest["busShelters"]=busShelters;
+    out.manifest["heritageHalls"]={{"style",heritageStyleKey(fuelCountry)},{"buildings",heritageHalls},
+        {"source","inferred: Korean heritage compound or dated building (gen/heritage.cpp)"}};
     // The land animals living here: drawn from the ground as it is drawn,
     // the buildings, the country and the climate (gen/fauna.hpp).
     {

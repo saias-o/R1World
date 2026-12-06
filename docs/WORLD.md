@@ -380,10 +380,14 @@ inside a building. The player and the car push the blades aside.
 ### Architectural priors
 
 Fallback heights, façade materials and roof forms come from the Atlas
-(`assets/world/atlas.json`, read by `native/gen/palette.cpp`): **twelve named
-regions and twenty-two continental bands**. Rectangles overlap and the table is
+(`assets/world/atlas.json`, read by `native/gen/palette.cpp`): **nineteen named
+regions and twenty-three continental bands**. Rectangles overlap and the table is
 written most-specific first: the first match wins, so a region goes above the
-band it refines.
+band it refines. A region may also name countries (`"countries": ["KR"]`): it
+then only holds points of those countries, which is how the two Koreas'
+bands follow the demarcation line that no rectangle can. The country is OSM's
+when the tile's answer carries one, else the bundled borders'; an unknown
+country never satisfies such a region ([KOREA_UPDATE.md](KOREA_UPDATE.md)).
 
 | Tier | What it claims |
 |---|---|
@@ -413,6 +417,14 @@ their taller residential references.
 The full cached OSM neighbourhood participates, including adjacent tiles;
 inferred heights never become references. Distance ties are resolved by OSM ID.
 No additional data source or download is needed.
+
+In Korea, a building inside a heritage compound (a Buddhist or Confucian place
+of worship, a historic site dated to Korea) or one OSM dates to a Korean
+dynasty takes the Atlas style `kr.heritage` or `kp.heritage` when nothing
+about it is measured: one storey of posts and lattice under a tiled hip-gable
+roof (`roof:shape=hipped-and-gabled`, which the generator now draws: hips to
+42 % of the run, then an upright gable), and no inferred steeple
+(`native/gen/heritage.cpp`, [KOREA_UPDATE.md](KOREA_UPDATE.md)).
 
 Attached French homes
 receive the regional home profile when an observed village or hamlet lies
@@ -556,18 +568,27 @@ model replaces the surveyed outline.
 
 ### Landmarks
 
-Twenty places have their own models (`r1/landmarks.py`): the Eiffel Tower,
+Thirty-six places have their own models (`r1/landmarks.py`): the Eiffel Tower,
 Statue of Liberty, Big Ben, Colosseum, Taj Mahal, Giza pyramids, Christ the
 Redeemer, Sydney Opera House, Burj Khalifa, Empire State Building, Leaning
 Tower of Pisa, Arc de Triomphe, Notre-Dame, Sagrada Família, Brandenburg Gate,
-St Peter's, St Basil's, Parthenon, Tokyo Tower and Petronas Towers.
+St Peter's, St Basil's, Parthenon, Tokyo Tower and Petronas Towers; and in
+Korea ([KOREA_UPDATE.md](KOREA_UPDATE.md)) Gwanghwamun, Geunjeongjeon with its
+courtyard, Gyeonghoeru, Sungnyemun, Heunginjimun, N Seoul Tower, Lotte World
+Tower, Cheomseongdae, Seokgatap, Dabotap, Paldalmun, the Ryugyong Hotel, the
+Juche Tower, Pyongyang's Arch of Triumph, Taedongmun and the Monument to Party
+Founding. The Korean recipes (`r1/landmark_recipes_korea.py`) share timber
+parts -- posts, bracket bands, lattice walls, gate bases, parapets -- and
+`sculpt.eaved_roof`, the tiled roof with corners that rise and reach out.
 
 Each is a recipe of a few dozen lines in the vocabulary of `r1/sculpt.py`
 (lathe, lattice, arcaded wall), regenerated identically everywhere. Anchor and
 bearing are measured on the OSM element found by its `wikidata` tag, the height
-is official, the ground is the tile's; three bearings (Liberty, Christ,
-St Basil's) are inferred and the manifest says so. The OSM trace is not
-extruded; its neighbours are.
+is official, the ground is the tile's; the bearings that are not an OSM
+element's own axis (Liberty, Christ, St Basil's, Cheomseongdae, the Bulguksa
+pagodas, the Ryugyong Hotel...) say where they come from in the manifest. A
+Joseon building has no published total height: its recipe's, proportioned on
+dated photographs, stands in. The OSM trace is not extruded; its neighbours are.
 
 | Level | Drawn | Budget (vertices) |
 |---|---|---|

@@ -123,6 +123,14 @@ bool World::Impl::updateCapture(double dt) {
                 }
                 if(missingLods)why+=" "+t.key()+" building LODs "+std::to_string(missingLods)+" pending;";
             }
+            // Textures and models still decoding or uploading, some of
+            // them queued behind the decoded-asset budget (kDecodedAssetBudget).
+            if(!engine.resources().assetLoadsSettled()) {
+                const auto assets=engine.resources().assetLoader().stats();
+                why+=" assets queued "+std::to_string(assets.queued)+", loading "+std::to_string(assets.loading)+
+                     ", waiting for the decoded budget "+std::to_string(assets.waitingForBudget)+
+                     " ("+std::to_string(assets.residentBytes>>20)+" of "+std::to_string(assets.budgetBytes>>20)+" MiB);";
+            }
             saida::Log::info("[World capture wait] ",int(captureWait)," s, not settled:",why.empty()?" every tile is in":why);
         }
         // Summits refine a relief that is already there: a minute less.
